@@ -75,3 +75,15 @@ export const articles = [
   ['The Quiet Power of Neutral Tones','Beige, camel, cream and black — building a wardrobe that always works.'],
   ['Gift Guide: Bags She Will Actually Love','Thoughtful picks for birthdays, anniversaries and just because.'],
 ].map(([title, text], i) => ({ title, text, img: blogImgs[i] }));
+
+export const slugify = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const productSlug = (p: Product) => slugify(p.name);
+export const productBySlug = (slug: string) => products.find(p => productSlug(p) === slug);
+export const money = (n: number) => `£${n.toFixed(2)}`;
+export const colorNames: Record<string, string> = {
+  '#111': 'Black', '#fff': 'White', '#8a6f5c': 'Taupe', '#d8ccbc': 'Beige', '#5b2a2a': 'Burgundy',
+  '#c19a6b': 'Camel', '#efe6da': 'Cream', '#e8dccb': 'Sand', '#f4f2ef': 'Ivory', '#cdbba4': 'Stone',
+  '#b07d4f': 'Tan', '#d8b48f': 'Gold Tan', '#e6c9b8': 'Blush Tan', '#f3d9d7': 'Pale Pink',
+  '#f6d7da': 'Light Pink', '#2a211c': 'Espresso', '#a63a2e': 'Ruby', '#c9d66b': 'Lime',
+};
+export const colorName = (hex: string) => colorNames[hex] || hex;
