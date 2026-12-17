@@ -175,7 +175,7 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 border-b border-[#E6E6E6] ${solid ? 'bg-white' : 'bg-transparent'}`} onMouseLeave={() => setMega(false)}>
       <div className="relative flex items-center justify-between px-5 md:px-8 h-[72px]">
-        <nav className="hidden lg:flex gap-9 text-[13px] font-medium tracking-[.02em] uppercase flex-1 text-[#111]">
+        <nav className="hidden lg:flex gap-6 xl:gap-9 text-[13px] font-medium tracking-[.02em] uppercase flex-1 text-[#111]">
           <Link className="link-underline" href="/">Home</Link>
           <Link className="link-underline" href="/shop" onMouseEnter={() => { setMega(true); setSearch(false); }}>Shop <span className="text-[10px]">⌄</span></Link>
           <Link className="link-underline" href="/collections">Collections</Link>
@@ -184,7 +184,7 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
           <Link className="link-underline" href="/contact">Contact</Link>
         </nav>
         <button className="lg:hidden text-[13px] font-medium uppercase" onClick={() => setMobileMenu(!mobileMenu)}>Menu</button>
-        <Link href="/" aria-label="Aesty home" className="font-display text-[44px] leading-[1] absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 overflow-visible">A</Link>
+        <Link href="/" aria-label="Aesty home" className="font-display uppercase whitespace-nowrap text-[24px] md:text-[32px] tracking-[.08em] leading-[1] absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 overflow-visible">Aesty</Link>
         <div className="flex items-center gap-5 md:gap-7 text-[13px] font-medium tracking-[.02em] uppercase flex-1 justify-end text-[#111]">
           <span className="hidden md:inline text-[#666]">BDT ৳</span>
           <button className="link-underline uppercase" onClick={() => { setSearch(!search); setMega(false); }}>Search</button>

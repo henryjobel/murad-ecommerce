@@ -66,7 +66,7 @@ export default function CheckoutPage() {
       {/* Simplified checkout header */}
       <header className="border-b border-[#E6E6E6]">
         <div className="max-w-[1300px] mx-auto px-5 md:px-8 h-[72px] flex items-center justify-between">
-          <Link href="/" className="leading-none"><span className="font-display uppercase text-[26px] tracking-[.18em] block">Aesty</span><span className="text-[9px] font-semibold uppercase tracking-[.24em] text-[#666] block mt-1">Where aesthetic meets everyday</span></Link>
+          <Link href="/" className="leading-none"><span className="font-display uppercase text-[30px] md:text-[32px] tracking-[.08em] block">Aesty</span><span className="text-[9px] font-semibold uppercase tracking-[.24em] text-[#666] block mt-1">Where aesthetic meets everyday</span></Link>
           <Link href="/cart" aria-label="Cart" className="relative">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>
             {count > 0 && <span className="absolute -top-2 -right-2 bg-black text-white text-[10px] font-bold w-[18px] h-[18px] rounded-full grid place-items-center">{count}</span>}
