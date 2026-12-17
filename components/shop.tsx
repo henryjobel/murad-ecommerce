@@ -41,7 +41,8 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     try {
       const raw = localStorage.getItem('tannora-cart');
       if (raw) setCart(JSON.parse(raw).filter((i: CartItem) => products.some(p => p.id === i.id)));
-      setDiscount(localStorage.getItem('tannora-discount') || '');
+      const savedCode = localStorage.getItem('tannora-discount') || '';
+      setDiscount(savedCode === 'TANNORA10' ? 'AESTY10' : savedCode);
     } catch {}
     setLoaded(true);
   }, []);
@@ -50,7 +51,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
 
   const count = cart.reduce((a, i) => a + i.qty, 0);
   const subtotal = cart.reduce((a, i) => a + i.qty * itemProduct(i).price, 0);
-  const discountAmount = discount === 'TANNORA10' ? subtotal * 0.1 : 0;
+  const discountAmount = discount === 'AESTY10' ? subtotal * 0.1 : 0;
 
   const add = useCallback((p: Product, qty = 1, color?: string, size = 'M', openDrawer = true) => {
     const item: CartItem = { id: p.id, qty, color: color || p.swatches[0], size };
@@ -68,7 +69,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const removeItem = useCallback((key: string) => setCart(c => c.filter(i => cartKey(i) !== key)), []);
   const clearCart = useCallback(() => { setCart([]); setDiscount(''); }, []);
   const applyDiscount = useCallback((code: string) => {
-    if (code.trim().toUpperCase() === 'TANNORA10') { setDiscount('TANNORA10'); return true; }
+    if (code.trim().toUpperCase() === 'AESTY10') { setDiscount('AESTY10'); return true; }
     return false;
   }, []);
   const openQuick = useCallback((p: Product) => setQuick(p), []);
@@ -178,7 +179,8 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   useEffect(() => { setMega(false); setSearch(false); setMobileMenu(false); }, [pathname]);
-  const results = query.trim() ? products.filter(p => p.name.toLowerCase().includes(query.trim().toLowerCase())).slice(0, 6) : [];
+  const q = query.trim().toLowerCase();
+  const results = q ? products.filter(p => p.name.toLowerCase().includes(q) || 'aesty'.startsWith(q) || q === 'aesty').slice(0, 6) : [];
   const solid = !transparent || scrolled || mega || search;
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 border-b border-[#E6E6E6] ${solid ? 'bg-white' : 'bg-transparent'}`} onMouseLeave={() => setMega(false)}>
@@ -191,7 +193,7 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
           <Link className="link-underline" href="/#blog">Blog</Link>
         </nav>
         <button className="lg:hidden text-[13px] font-medium uppercase" onClick={() => setMobileMenu(!mobileMenu)}>Menu</button>
-        <Link href="/" aria-label="Tannora home" className="font-display text-[44px] leading-[1] absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 overflow-visible">T</Link>
+        <Link href="/" aria-label="Aesty home" className="font-display text-[44px] leading-[1] absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 overflow-visible">A</Link>
         <div className="flex items-center gap-5 md:gap-7 text-[13px] font-medium tracking-[.02em] uppercase flex-1 justify-end text-[#111]">
           <span className="hidden md:inline">English <span className="text-[10px]">⌄</span></span>
           <button className="link-underline uppercase" onClick={() => { setSearch(!search); setMega(false); }}>Search</button>
@@ -231,7 +233,7 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
             </div>
             <p className="text-[13px] font-medium uppercase mt-7 text-[#555]">Popular Searches</p>
             <div className="flex flex-wrap gap-x-8 gap-y-2 mt-3">
-              {['Tote', 'Shoulder', 'Crossbody', 'Clutch', 'Mini'].map(t => <button key={t} onClick={() => setQuery(t)} className="text-[15px] font-medium link-underline">{t}</button>)}
+              {['Aesty', 'Tote', 'Shoulder', 'Crossbody', 'Clutch', 'Mini'].map(t => <button key={t} onClick={() => setQuery(t)} className="text-[15px] font-medium link-underline">{t}</button>)}
             </div>
             {query.trim() && (
               <div className="mt-7 divide-y divide-line border-t border-line">
@@ -269,8 +271,9 @@ export function Footer() {
       <div className="grid md:grid-cols-12 gap-10 px-5 md:px-8 pt-16 pb-12">
         <div className="md:col-span-5">
           <h3 className="font-serif-d uppercase text-[24px] leading-snug">Sign up to receive our promotions and news</h3>
-          <p className="text-[13px] font-medium uppercase tracking-[.08em] mt-4 text-white/80">Sign up to our newsletter</p>
-          {subscribed ? <p className="mt-8 text-[18px] font-semibold uppercase">Thank you — welcome to Tannora.</p> : (
+          <p className="text-[12px] font-semibold uppercase tracking-[.28em] mt-4 text-white/70">Where aesthetic meets everyday</p>
+          <p className="text-[13px] font-medium uppercase tracking-[.08em] mt-3 text-white/80">Sign up to our newsletter</p>
+          {subscribed ? <p className="mt-8 text-[18px] font-semibold uppercase">Thank you — welcome to Aesty.</p> : (
             <form className="mt-8 flex items-center border-b border-white/50 pb-3" onSubmit={e => { e.preventDefault(); setSubscribed(true); }}>
               <input required type="email" placeholder="YOUR EMAIL ADDRESS" className="flex-1 bg-transparent outline-none text-[13px] font-medium uppercase tracking-[.08em] placeholder:text-white/60 min-w-0" />
               <button aria-label="Subscribe" className="text-[22px] hover:translate-x-1 transition">→</button>
@@ -288,11 +291,12 @@ export function Footer() {
           <button className="mt-5 bg-white text-black text-[13px] font-semibold uppercase tracking-[.08em] px-7 py-3 hover:bg-beige transition">Find Us</button>
         </div>
       </div>
+      <p className="text-center text-[12px] md:text-[13px] font-semibold uppercase tracking-[.35em] text-white/60 px-5">Where aesthetic meets everyday</p>
       <motion.h2 initial={{ y: '45%', opacity: 0.5 }} whileInView={{ y: '16%', opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1.1, ease }}
-        style={{ fontSize: 'clamp(72px,19vw,365px)', letterSpacing: '-.02em' }}
-        className="font-display uppercase text-center leading-[0.8] whitespace-nowrap select-none">Tannora</motion.h2>
+        style={{ fontSize: 'clamp(88px,27vw,520px)', letterSpacing: '-.02em' }}
+        className="font-display uppercase text-center leading-[0.8] whitespace-nowrap select-none">Aesty</motion.h2>
       <div className="border-t border-white/15 px-5 md:px-8 pt-5 pb-8 flex flex-wrap gap-4 items-center justify-between text-[13px] font-medium uppercase">
-        <span>© 2026 Tannora. All rights reserved.</span>
+        <span>© 2026 AESTY — Where aesthetic meets everyday. All rights reserved.</span>
         <span className="flex items-center gap-3"><span>Bangladesh</span><span className="text-white/40">|</span><span>BDT ৳ ⌄</span><span className="text-white/40">|</span><span>English ⌄</span></span>
         <span className="flex flex-wrap gap-2">{['bKash', 'Nagad', 'COD', 'VISA', 'Mastercard', 'AMEX'].map(pay => <span key={pay} className="bg-white text-black text-[10px] font-bold px-2 py-1">{pay}</span>)}</span>
       </div>
@@ -412,7 +416,7 @@ function CartDrawer() {
                   </div>))}
               </motion.div></div>
               <div className="mt-8 divide-y divide-line border-y border-line">
-                {([['Add Order Note', 'Add a note on the cart page.'], ['Discount Code', 'Use TANNORA10 on the cart page for 10% off.']] as [string, string][]).map(([h, body], i) => (
+                {([['Add Order Note', 'Add a note on the cart page.'], ['Discount Code', 'Use AESTY10 on the cart page for 10% off.']] as [string, string][]).map(([h, body], i) => (
                   <div key={h}>
                     <button className="w-full flex justify-between py-4 text-[13px] font-semibold uppercase" onClick={() => setCartAcc(cartAcc === i ? -1 : i)}>{h}<span>{cartAcc === i ? '−' : '+'}</span></button>
                     <AnimatePresence initial={false}>{cartAcc === i && <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden text-[14px] pb-4">{body}</motion.p>}</AnimatePresence>

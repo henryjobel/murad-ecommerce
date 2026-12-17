@@ -49,7 +49,7 @@ export default function CheckoutPage() {
     setPlacing(true);
     setTimeout(() => {
       setOrder({
-        number: `TAN-${Math.floor(100000 + Math.random() * 900000)}`,
+        number: `AES-${Math.floor(100000 + Math.random() * 900000)}`,
         total, email: form.email,
         items: cart.map(i => { const p = itemProduct(i); return { name: p.name, qty: i.qty, price: p.price, variant: `${colorName(i.color)} / Size ${i.size}` }; }),
       });
@@ -66,7 +66,7 @@ export default function CheckoutPage() {
       {/* Simplified checkout header */}
       <header className="border-b border-[#E6E6E6]">
         <div className="max-w-[1300px] mx-auto px-5 md:px-8 h-[72px] flex items-center justify-between">
-          <Link href="/" className="font-display uppercase text-[26px] tracking-[.18em]">Tannora</Link>
+          <Link href="/" className="leading-none"><span className="font-display uppercase text-[26px] tracking-[.18em] block">Aesty</span><span className="text-[9px] font-semibold uppercase tracking-[.24em] text-[#666] block mt-1">Where aesthetic meets everyday</span></Link>
           <Link href="/cart" aria-label="Cart" className="relative">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>
             {count > 0 && <span className="absolute -top-2 -right-2 bg-black text-white text-[10px] font-bold w-[18px] h-[18px] rounded-full grid place-items-center">{count}</span>}
@@ -197,14 +197,14 @@ export default function CheckoutPage() {
               </div>
               <div className="flex gap-2 mt-7">
                 <input value={code} onChange={e => setCode(e.target.value)} placeholder="Discount code" className="flex-1 border border-line px-4 py-3 outline-none focus:border-black text-[14px] min-w-0 uppercase bg-white" />
-                <button type="button" onClick={() => setCodeMsg(applyDiscount(code) ? 'TANNORA10 applied — 10% off.' : 'That code is not valid. Try TANNORA10.')}
+                <button type="button" onClick={() => setCodeMsg(applyDiscount(code) ? 'AESTY10 applied — 10% off.' : 'That code is not valid. Try AESTY10.')}
                   className="border border-black text-[12px] font-semibold uppercase tracking-[.08em] px-5 bg-white hover:bg-black hover:text-white transition">Apply</button>
               </div>
-              {discount && <p className="text-[13px] text-[#1E7B34] font-semibold mt-3">✓ TANNORA10 — 10% off applied</p>}
+              {discount && <p className="text-[13px] text-[#1E7B34] font-semibold mt-3">✓ AESTY10 — 10% off applied</p>}
               {codeMsg && !discount && <p className="text-[13px] text-sale mt-3">{codeMsg}</p>}
               <dl className="mt-7 space-y-3 text-[15px] border-t border-line pt-6">
                 <div className="flex justify-between"><dt>Subtotal</dt><dd className="font-semibold">{money(subtotal)}</dd></div>
-                {discountAmount > 0 && <div className="flex justify-between text-[#1E7B34]"><dt>Discount (TANNORA10)</dt><dd className="font-semibold">−{money(discountAmount)}</dd></div>}
+                {discountAmount > 0 && <div className="flex justify-between text-[#1E7B34]"><dt>Discount (AESTY10)</dt><dd className="font-semibold">−{money(discountAmount)}</dd></div>}
                 <div className="flex justify-between"><dt>Shipping ({delivery})</dt><dd className="font-semibold">{shipping === 0 ? 'Free' : money(shipping)}</dd></div>
                 <div className="flex justify-between border-t border-line pt-4"><dt className="font-semibold uppercase text-[14px] tracking-[.06em]">Total (BDT)</dt><dd className="text-[20px] font-bold">{money(total)}</dd></div>
               </dl>

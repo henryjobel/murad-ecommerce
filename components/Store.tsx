@@ -59,9 +59,11 @@ export default function Store() {
             </motion.div>
           </motion.div>
         </AnimatePresence>
+        <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.7, ease }} className="hidden xl:block absolute top-[110px] left-8 z-30 text-[11px] font-semibold uppercase tracking-[.32em] leading-[2.1] text-[#333]">Where aesthetic<br />meets everyday</motion.p>
+        <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.8, ease }} className="hidden xl:block absolute top-[110px] right-8 z-30 text-right text-[11px] font-semibold uppercase tracking-[.32em] leading-[2.1] text-[#333]">Luxury handbags<br />Dhaka, Bangladesh</motion.p>
         <motion.h1 initial={{ y: '55%', opacity: 0.4 }} animate={{ y: '16%', opacity: 1 }} transition={{ duration: 1.15, ease }}
-          style={{ fontSize: 'clamp(72px,19vw,365px)', letterSpacing: '-.02em' }}
-          className="absolute bottom-0 left-0 right-0 text-center z-20 font-display uppercase leading-[0.8] whitespace-nowrap select-none pointer-events-none">Tannora</motion.h1>
+          style={{ fontSize: 'clamp(88px,27vw,520px)', letterSpacing: '-.02em' }}
+          className="absolute bottom-0 left-0 right-0 text-center z-20 font-display uppercase leading-[0.8] whitespace-nowrap select-none pointer-events-none">Aesty</motion.h1>
         <div className="absolute inset-y-0 left-3 right-3 md:left-8 md:right-8 flex items-center justify-between z-30 pointer-events-none">
           {[-1, 1].map(d => <button key={d} aria-label={d < 0 ? 'Previous slide' : 'Next slide'} onClick={() => setSlide(s => (s + d + 2) % 2)} className="pointer-events-auto w-11 h-11 bg-white grid place-items-center text-[18px] leading-none shadow hover:bg-black hover:text-white transition">{d < 0 ? '←' : '→'}</button>)}
         </div>
@@ -200,7 +202,7 @@ export default function Store() {
 
       {/* INSTAGRAM */}
       <section className="pb-[72px] md:pb-[96px] overflow-hidden relative">
-        <SectionTitle title="@Tannora" sub="Follow our everyday luxury" />
+        <SectionTitle title="@AESTY" sub="Where aesthetic meets everyday" />
         <span className="absolute right-5 md:right-8 top-2 text-[12px] font-semibold uppercase tracking-[.2em] text-[#555] hidden sm:block">Drag →</span>
         <div className="mt-10">
           <Carousel label="instagram" arrows={false} className="items-end pb-8">
@@ -222,8 +224,9 @@ export default function Store() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[70] bg-black/50 grid place-items-center p-4" onClick={closeNewsletter}>
             <motion.div initial={{ opacity: 0, scale: 0.94, y: 24 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 12 }} transition={{ duration: 0.5, ease }} onClick={e => e.stopPropagation()} className="relative bg-white w-full max-w-[900px] md:h-[560px] grid md:grid-cols-2 overflow-hidden">
               <button aria-label="Close newsletter" onClick={closeNewsletter} className="absolute top-3 left-3 z-10 w-10 h-10 rounded-full bg-white border border-line grid place-items-center hover:bg-black hover:text-white transition">✕</button>
-              <img src={models.newsletter} alt="Tannora model" className="hidden md:block w-full h-full object-cover" />
+              <img src={models.newsletter} alt="Aesty model" className="hidden md:block w-full h-full object-cover" />
               <div className="p-8 md:p-12 flex flex-col justify-center">
+                <p className="text-[12px] font-semibold uppercase tracking-[.28em] text-[#666] mb-4">Where aesthetic meets everyday</p>
                 <h3 className="font-serif-d uppercase text-[36px] leading-tight">Sign Up and Save</h3>
                 <p className="text-[15px] font-normal mt-4 leading-relaxed">Sign up today and enjoy 20% off your first purchase.</p>
                 {subscribed ? <p className="text-[18px] font-semibold uppercase mt-8">Thank you for joining.</p> : (

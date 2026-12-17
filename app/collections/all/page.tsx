@@ -24,7 +24,7 @@ export default function CollectionPage() {
         <nav className="text-[13px] font-medium uppercase tracking-[.04em] text-[#666] flex gap-2">
           <Link href="/" className="hover:text-black">Home</Link><span>/</span><span className="text-black">All Bags</span>
         </nav>
-        <div className="mt-8"><SectionTitle title="All Bags" sub="The complete Tannora collection" /></div>
+        <div className="mt-8"><SectionTitle title="All Bags" sub="The complete Aesty collection" /></div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 mt-12 border-y border-line py-4">
           <p className="text-[13px] font-semibold uppercase tracking-[.08em]">{list.length} Products</p>

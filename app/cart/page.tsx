@@ -15,8 +15,8 @@ export default function CartPage() {
   const related = products.filter(p => !cart.some(i => i.id === p.id) && !p.soldOut).slice(0, 4);
 
   const apply = () => {
-    if (applyDiscount(code)) setCodeMsg('TANNORA10 applied — 10% off.');
-    else setCodeMsg('That code is not valid. Try TANNORA10.');
+    if (applyDiscount(code)) setCodeMsg('AESTY10 applied — 10% off.');
+    else setCodeMsg('That code is not valid. Try AESTY10.');
   };
 
   return (
@@ -91,11 +91,11 @@ export default function CartPage() {
                       className="flex-1 border border-line px-4 py-3 outline-none focus:border-black text-[14px] min-w-0 uppercase" />
                     <button onClick={apply} className="border border-black text-[12px] font-semibold uppercase tracking-[.08em] px-5 hover:bg-black hover:text-white transition">Apply</button>
                   </div>
-                  {discount && <p className="text-[13px] text-[#1E7B34] font-semibold mt-3">✓ TANNORA10 — 10% off applied</p>}
+                  {discount && <p className="text-[13px] text-[#1E7B34] font-semibold mt-3">✓ AESTY10 — 10% off applied</p>}
                   {codeMsg && !discount && <p className="text-[13px] text-sale mt-3">{codeMsg}</p>}
                   <dl className="mt-7 space-y-3 text-[15px]">
                     <div className="flex justify-between"><dt>Subtotal</dt><dd className="font-semibold">{money(subtotal)}</dd></div>
-                    {discountAmount > 0 && <div className="flex justify-between text-[#1E7B34]"><dt>Discount (TANNORA10)</dt><dd className="font-semibold">−{money(discountAmount)}</dd></div>}
+                    {discountAmount > 0 && <div className="flex justify-between text-[#1E7B34]"><dt>Discount (AESTY10)</dt><dd className="font-semibold">−{money(discountAmount)}</dd></div>}
                     <div className="flex justify-between"><dt>Shipping</dt><dd className="font-semibold">{shipping === 0 ? 'Free' : money(shipping)}</dd></div>
                     <div className="flex justify-between border-t border-line pt-4 text-[18px]"><dt className="font-semibold uppercase text-[14px] tracking-[.06em]">Total</dt><dd className="font-bold">{money(total)}</dd></div>
                   </dl>

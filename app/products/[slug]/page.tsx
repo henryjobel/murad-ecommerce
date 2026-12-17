@@ -9,7 +9,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = productBySlug(slug);
-  return p ? { title: `${p.name} — TANNORA`, description: p.desc } : { title: 'TANNORA — Luxury Handbags' };
+  return p ? { title: `${p.name} — AESTY`, description: p.desc } : { title: 'AESTY — Where aesthetic meets everyday' };
 }
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

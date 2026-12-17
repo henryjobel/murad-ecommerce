@@ -27,7 +27,7 @@ export const products: Product[] = [
   { id:'p17', name:'Evercolor Tote Bag', price:4200, img:u('1614179689702-355944cd0918'), img2:p(5999943), swatches:['#111','#8a6f5c'], desc:'Architectural tote that holds a laptop, notebook and everything in between.' },
   { id:'p18', name:'Lime Mini Bag', price:1800, soldOut:true, badge:'SOLD OUT', img:u('1587467512961-120760940315'), img2:p(27835299), swatches:['#c9d66b','#fff'], desc:'A playful mini in fresh lime — join the waitlist for the next drop.' },
   { id:'p19', name:'Ruby Top Handle Bag', price:2900, compare:3600, badge:'19% OFF', img:u('1584917865442-de89df76afd3'), img2:p(23440284), swatches:['#a63a2e','#111'], desc:'A confident top-handle silhouette in rich ruby leather.' },
-  { id:'p20', name:'Tannora Gift Card', price:1000, giftCard:true, img:p(9218538), img2:p(8396731), swatches:['#111','#d8ccbc'], desc:'Give the gift of choice — delivered by email, redeemable on any piece.' },
+  { id:'p20', name:'Aesty Gift Card', price:1000, giftCard:true, img:p(9218538), img2:p(8396731), swatches:['#111','#d8ccbc'], desc:'Give the gift of choice — delivered by email, redeemable on any piece.' },
 ];
 
 export const handpickedIds = ['p8','p3','p1','p7','p5','p6','p2','p10','p9','p11','p12','p13','p14','p15','p18','p19','p20'];
@@ -62,13 +62,13 @@ export const categories = [
 
 const blogImgs = [p(14039949,900), p(7760017,900), p(10815474,900), p(14071241,900), p(27127408,900), p(31529647,900), p(8762159,900), p(15045199,900), p(19354524,900), p(7679471,900), p(9218538,900), u('1524498250077-390f9e378fc0',900)];
 export const articles = [
-  ['Why Tannora Bags Define Everyday Luxury','Luxury should feel effortless. Our bags are designed for daily use without compromising elegance.'],
+  ['Why Aesty Bags Define Everyday Luxury','Luxury should feel effortless. Our bags are designed for daily use without compromising elegance.'],
   ['Where Timeless Leather Meets Modern Luxury','Luxury is more than a statement — it is a craft perfected over time, stitch by stitch.'],
   ['Crafted for Those Who Choose Quiet Luxury','Designed for those who appreciate understated elegance over loud trends, with rich natural grain.'],
   ['How to Care for Full-Grain Leather','A soft cloth, a little conditioner, and proper storage keep leather beautiful for decades.'],
   ['The Return of the Structured Top Handle','Polished, architectural, unmistakable — the top handle is this season’s defining silhouette.'],
   ['Five Ways to Style a Camel Flap Bag','From tailored coats to weekend denim, camel is the neutral that lifts everything.'],
-  ['Inside the Atelier: How a Bag Is Born','Sketch, pattern, cut, stitch — a look at the hands behind every Tannora piece.'],
+  ['Inside the Atelier: How a Bag Is Born','Sketch, pattern, cut, stitch — a look at the hands behind every Aesty piece.'],
   ['Mini Bags, Maximum Impact','Small in size, big in character: how to carry only what matters, beautifully.'],
   ['Choosing Your First Investment Bag','Shape, leather, hardware, versatility — the four checks before you commit.'],
   ['Day to Evening: The Chain Strap Edit','One bag, two moods. Chain straps that transition with you.'],

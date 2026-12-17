@@ -66,7 +66,7 @@ export default function ProductDetail({ product }: { product: Product }) {
 
           {/* Details */}
           <div>
-            <p className="text-[13px] font-semibold uppercase tracking-[.14em] text-[#666]">Tannora</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[.14em] text-[#666]">Aesty</p>
             <h1 className="font-serif-d uppercase text-[34px] md:text-[42px] leading-tight mt-2">{product.name}</h1>
             <p className="mt-3 text-[15px]"><span className="text-[#C9A227] tracking-[.2em]">★★★★★</span> <span className="font-semibold">4.9</span> <span className="text-[#666]">(128 reviews)</span></p>
             <p className="mt-5 flex items-center gap-3 flex-wrap">
@@ -79,7 +79,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                 ? <span className="text-sale">● Sold out — join the waitlist</span>
                 : <span className="text-[#1E7B34]">● In stock, ready to ship</span>}
             </p>
-            <p className="text-[16px] font-normal text-[#444] leading-relaxed mt-5 max-w-[560px]">{product.desc} Crafted from premium leather with polished hardware, a soft lined interior and the quiet confidence Tannora is known for.</p>
+            <p className="text-[16px] font-normal text-[#444] leading-relaxed mt-5 max-w-[560px]">{product.desc} Crafted from premium leather with polished hardware, a soft lined interior and the quiet confidence Aesty is known for.</p>
 
             <p className="text-[13px] font-semibold uppercase tracking-[.1em] mt-8 mb-3">Color — {colorName(product.swatches[color])}</p>
             <div className="flex gap-2">{product.swatches.map((c, i) => (
@@ -118,7 +118,7 @@ export default function ProductDetail({ product }: { product: Product }) {
 
             <div className="flex items-center gap-6 mt-7 text-[13px] font-medium uppercase">
               <button onClick={share} className="link-underline">{copied ? 'Link Copied ✓' : 'Share'}</button>
-              <span className="text-[#666] normal-case tracking-normal">SKU: TAN-{product.id.toUpperCase()} · Type: Handbag · Tags: Leather, Luxury</span>
+              <span className="text-[#666] normal-case tracking-normal">SKU: AES-{product.id.toUpperCase()} · Type: Handbag · Tags: Leather, Luxury</span>
             </div>
 
             <div className="mt-9 divide-y divide-line border-y border-line">
