@@ -17,12 +17,14 @@ function Reveal({ children, delay = 0, className = '' }: { children: React.React
 
 function SectionTitle({ plain, accent, sub }: { plain: string; accent?: string; sub?: string }) {
   return (
-    <Reveal className="text-center px-6">
-      <h2 className="font-serif-d uppercase tracking-[0.08em] text-[26px] md:text-[34px] leading-tight">
-        {plain} {accent && <span className="font-accent normal-case text-[1.25em]">{accent}</span>}
-      </h2>
-      {sub && <p className="ui text-[10px] md:text-[11px] text-muted mt-3">{sub}</p>}
-    </Reveal>
+    <div className="text-center px-6 overflow-hidden">
+      <motion.h2 initial={{ y: '110%' }} whileInView={{ y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.9, ease }}
+        className="font-serif-d uppercase tracking-[0.06em] text-[19px] md:text-[25px] leading-tight">
+        {plain} {accent && <span className="font-accent normal-case text-[1.3em]">{accent}</span>}
+      </motion.h2>
+      {sub && <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.25 }}
+        className="ui text-[8.5px] md:text-[9.5px] text-muted mt-2.5">{sub}</motion.p>}
+    </div>
   );
 }
 
@@ -43,21 +45,21 @@ function ProductCard({ p, onAdd, onQuick, index = 0 }: { p: Product; onAdd: (p: 
   return (
     <motion.article initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.75, delay: (index % 4) * 0.1, ease }} className="group shrink-0">
-      <div className="relative bg-backdrop aspect-square overflow-hidden cursor-pointer" onClick={() => onQuick(p)}>
+      <div className="relative bg-white aspect-[4/4.4] overflow-hidden cursor-pointer" onClick={() => onQuick(p)}>
         {p.badge && <span className="absolute top-3 left-3 z-10 ui text-[10px] text-sale">{p.badge}</span>}
-        <img src={p.img} alt={p.name} className="absolute inset-0 w-full h-full object-cover transition-all duration-700 group-hover:opacity-0 group-hover:scale-105" loading="lazy" />
-        <img src={p.img2} alt="" className="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-700 group-hover:opacity-100 group-hover:scale-100" loading="lazy" />
+        <img src={p.img} alt={p.name} className="absolute inset-0 w-full h-full object-cover object-center p-[7%] transition-all duration-700 group-hover:opacity-0 group-hover:scale-[1.04] [filter:saturate(.88)]" loading="lazy" />
+        <img src={p.img2} alt="" className="absolute inset-0 w-full h-full object-cover object-center p-[7%] opacity-0 scale-[1.04] transition-all duration-700 group-hover:opacity-100 group-hover:scale-100 [filter:saturate(.88)]" loading="lazy" />
         <button onClick={(e) => { e.stopPropagation(); onQuick(p); }}
           className="absolute bottom-0 left-0 right-0 bg-white/95 ui text-[11px] py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300 hover:bg-ink hover:text-white">
           Quick View
         </button>
       </div>
-      <div className="pt-4 flex items-start justify-between gap-3">
-        <h3 className="font-serif-d uppercase text-[13px] tracking-wide truncate">{p.name}</h3>
+      <div className="pt-3 flex items-start justify-between gap-3">
+        <h3 className="font-serif-d uppercase text-[10.5px] md:text-[11px] tracking-[0.04em] truncate pt-[2px]">{p.name}</h3>
         <div className="relative h-6 min-w-[110px] text-right overflow-hidden">
           <div className="transition-transform duration-300 group-hover:-translate-y-6">
-            <span className="text-[13px] font-medium">{money(p.price)}</span>
-            {p.compare && <span className="text-[12px] text-muted line-through ml-2">{money(p.compare)}</span>}
+            <span className="text-[11px] font-semibold">{money(p.price)}</span>
+            {p.compare && <span className="text-[10px] text-muted line-through ml-1.5">{money(p.compare)}</span>}
           </div>
           <button onClick={() => onAdd(p)} className="absolute right-0 top-6 ui text-[11px] transition-transform duration-300 group-hover:-translate-y-6 hover:opacity-60">+ Add to Cart</button>
         </div>
@@ -67,6 +69,19 @@ function ProductCard({ p, onAdd, onQuick, index = 0 }: { p: Product; onAdd: (p: 
       </div>
       {p.countdown && <Countdown />}
     </motion.article>
+  );
+}
+
+function DragRow({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
+  return (
+    <div className={`relative ${className}`}
+      onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setPos({ x: e.clientX - r.left, y: e.clientY - r.top }); }}
+      onMouseLeave={() => setPos(null)}>
+      {children}
+      {pos && <span className="pointer-events-none absolute z-20 ui text-[9px] bg-ink text-white px-2.5 py-1.5 rounded-full -translate-x-1/2 -translate-y-1/2 hidden md:block"
+        style={{ left: pos.x, top: pos.y }}>Drag</span>}
+    </div>
   );
 }
 
@@ -97,7 +112,7 @@ export default function Store() {
 
   useEffect(() => {
     if (!sessionStorage.getItem('tannora-news-closed')) {
-      const t = setTimeout(() => setNewsletter(true), 1200);
+      const t = setTimeout(() => setNewsletter(true), 2600);
       return () => clearTimeout(t);
     }
   }, []);
@@ -107,7 +122,7 @@ export default function Store() {
     return () => clearInterval(t);
   }, [reduce]);
   useEffect(() => {
-    const show = setTimeout(() => setToastOn(true), 3500);
+    const show = setTimeout(() => setToastOn(true), 6500);
     const cycle = setInterval(() => { setToastOn(false); setTimeout(() => { setToastIdx(i => (i + 1) % 4); setToastOn(true); }, 600); }, 9000);
     const onScroll = () => setShowTop(window.scrollY > 700);
     window.addEventListener('scroll', onScroll);
@@ -132,8 +147,8 @@ export default function Store() {
     <main className="overflow-x-clip bg-white text-ink">
       {/* HEADER */}
       <header className="absolute top-0 left-0 right-0 z-40" onMouseLeave={() => setMega(false)}>
-        <div className="flex items-center justify-between px-5 md:px-10 h-[72px]">
-          <nav className="hidden lg:flex gap-8 ui text-[11px] flex-1">
+        <div className="flex items-center justify-between px-4 md:px-7 h-[54px]">
+          <nav className="hidden lg:flex gap-7 ui text-[9.5px] flex-1">
             <a className="link-underline" href="#">Home</a>
             <a className="link-underline" href="#shop" onMouseEnter={() => setMega(true)}>Shop</a>
             <a className="link-underline" href="#crafted">Product Style</a>
@@ -141,8 +156,8 @@ export default function Store() {
             <a className="link-underline" href="#blog">Blog</a>
           </nav>
           <button className="lg:hidden ui text-[11px]" onClick={() => setMobileMenu(!mobileMenu)}>Menu</button>
-          <a href="#" className="font-serif-d text-[34px] leading-none absolute left-1/2 -translate-x-1/2">T</a>
-          <div className="flex items-center gap-5 md:gap-7 ui text-[11px] flex-1 justify-end">
+          <a href="#" className="font-display text-[27px] leading-none absolute left-1/2 -translate-x-1/2">T</a>
+          <div className="flex items-center gap-4 md:gap-6 ui text-[9.5px] flex-1 justify-end">
             <span className="hidden md:inline">English</span>
             <button className="link-underline" onClick={() => setSearch(!search)}>Search</button>
             <button aria-label="Account" className="hidden sm:block">
@@ -200,55 +215,56 @@ export default function Store() {
       </header>
 
       {/* HERO */}
-      <section className="relative h-[100svh] min-h-[640px] overflow-hidden" style={{ background: 'linear-gradient(180deg,#E7DED2 0%,#D8CCBC 55%,#CDBBA4 100%)' }}>
+      <section className="relative h-[100svh] min-h-[620px] overflow-hidden bg-[#efedea]">
+        <div className="absolute inset-y-0 left-0 w-1/2 bg-[#f4f2ef]" />
+        <div className="absolute inset-y-0 right-0 w-1/2 bg-[#e8e4de]" />
         <AnimatePresence mode="sync">
           <motion.div key={slide} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.1, ease }} className="absolute inset-0">
             <motion.img src={heroSlides[slide].left} alt="Model with handbag" initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.15, ease }}
-              className="absolute left-[2%] md:left-[7%] bottom-[16%] h-[68%] w-[44%] md:w-[26%] object-cover object-top" />
+              className="absolute left-0 md:left-[5%] bottom-0 h-[94%] w-[52%] md:w-[31%] object-cover object-top [filter:saturate(.82)_sepia(.12)]" />
             <motion.img src={heroSlides[slide].right} alt="Model with handbag" initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.3, ease }}
-              className="absolute right-[2%] md:right-[7%] bottom-[16%] h-[68%] w-[44%] md:w-[26%] object-cover object-top" />
+              className="absolute right-0 md:right-[5%] bottom-0 h-[94%] w-[52%] md:w-[31%] object-cover object-top [filter:saturate(.82)_sepia(.12)]" />
             <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.45, ease }}
-              className="absolute left-1/2 -translate-x-1/2 top-[13%] w-[210px] md:w-[280px] bg-white p-4 pb-5 shadow-[0_25px_60px_rgba(0,0,0,0.12)] cursor-pointer z-10"
+              className="absolute left-1/2 -translate-x-1/2 top-[9%] w-[190px] md:w-[300px] bg-white cursor-pointer z-30"
               onClick={() => setQuick(heroSlides[slide].product)}>
-              <div className="bg-backdrop aspect-square overflow-hidden"><img src={heroSlides[slide].product.img} alt={heroSlides[slide].product.name} className="w-full h-full object-cover hover:scale-105 transition duration-700" /></div>
-              <div className="flex justify-between items-end mt-4">
+              <div className="bg-white aspect-[4/4.3] overflow-hidden"><img src={heroSlides[slide].product.img} alt={heroSlides[slide].product.name} className="w-full h-full object-cover p-[9%] hover:scale-105 transition duration-700" /></div>
+              <div className="flex justify-between items-end px-4 pb-4">
                 <div>
-                  <p className="font-serif-d uppercase text-[11px] leading-snug">{heroSlides[slide].product.name}</p>
+                  <p className="font-serif-d uppercase text-[9.5px] leading-snug">{heroSlides[slide].product.name}</p>
                   <div className="flex gap-1 mt-2">{heroSlides[slide].product.swatches.map(c => <span key={c} className="w-2.5 h-2.5 rounded-full border border-line" style={{ background: c }} />)}</div>
                 </div>
-                <span className="text-[13px] font-medium">{money(heroSlides[slide].product.price)}</span>
+                <span className="text-[11px] font-semibold">{money(heroSlides[slide].product.price)}</span>
               </div>
             </motion.div>
           </motion.div>
         </AnimatePresence>
-        <motion.h1 initial={{ y: '60%', opacity: 0.4 }} animate={{ y: '18%', opacity: 1 }} transition={{ duration: 1.1, ease }}
-          className="absolute bottom-0 left-1/2 -translate-x-1/2 font-serif-d font-semibold uppercase leading-[0.82] tracking-[-0.02em] text-[19.5vw] whitespace-nowrap select-none pointer-events-none">
+        <motion.h1 initial={{ y: '65%', opacity: 0.4 }} animate={{ y: '24%', opacity: 1 }} transition={{ duration: 1.15, ease }}
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 z-20 font-display uppercase leading-[0.8] tracking-[0.01em] text-[18.6vw] whitespace-nowrap select-none pointer-events-none">
           Tannora
         </motion.h1>
-        <div className="absolute inset-y-0 left-4 right-4 flex items-center justify-between opacity-0 hover:opacity-100 transition z-20 pointer-events-none">
+        <div className="absolute inset-y-0 left-3 right-3 flex items-center justify-between z-40 pointer-events-none">
           {[-1, 1].map(d => (
             <button key={d} aria-label={d < 0 ? 'Previous slide' : 'Next slide'} onClick={() => setSlide(s => (s + d + 2) % 2)}
-              className="pointer-events-auto w-11 h-11 bg-white grid place-items-center hover:bg-ink hover:text-white transition">{d < 0 ? '←' : '→'}</button>
+              className="pointer-events-auto w-8 h-8 bg-white/90 text-[13px] grid place-items-center hover:bg-ink hover:text-white transition">{d < 0 ? '←' : '→'}</button>
           ))}
         </div>
-        <div className="absolute bottom-[21%] left-1/2 -translate-x-1/2 flex gap-2 z-20">
+        <div className="hidden">
           {[0,1].map(i => <button key={i} aria-label={`Slide ${i+1}`} onClick={() => setSlide(i)} className={`h-[2px] transition-all ${slide===i?'w-10 bg-ink':'w-5 bg-ink/30'}`} />)}
         </div>
       </section>
 
       {/* HANDPICKED */}
-      <section id="shop" className="py-24 md:py-32">
+      <section id="shop" className="pt-14 md:pt-20 pb-20 md:pb-28">
         <SectionTitle plain="Handpicked" accent="essentials" sub="Customer favorites you'll reach for every day" />
-        <motion.div drag="x" dragConstraints={{ left: -700, right: 0 }} className="mt-14 flex gap-6 overflow-x-auto no-scrollbar pl-6 md:pl-[6vw] pr-6 cursor-grab active:cursor-grabbing">
+        <DragRow><motion.div drag="x" dragConstraints={{ left: -900, right: 0 }} dragElastic={0.06} className="mt-10 flex gap-4 overflow-x-auto no-scrollbar pl-5 md:pl-[3vw] pr-5 cursor-grab active:cursor-grabbing">
           {products.slice(0, 7).map((p, i) => (
-            <div key={p.id} className="w-[72vw] sm:w-[340px] lg:w-[22vw]"><ProductCard p={p} index={i} onAdd={add} onQuick={(x) => { setQuick(x); setQty(1); }} /></div>
+            <div key={p.id} className="w-[68vw] sm:w-[300px] lg:w-[21.5vw]"><ProductCard p={p} index={i} onAdd={add} onQuick={(x) => { setQuick(x); setQty(1); }} /></div>
           ))}
-        </motion.div>
-        <p className="ui text-[10px] text-muted text-center mt-8">Drag to explore</p>
+        </motion.div></DragRow>
       </section>
 
       {/* EDITORIAL */}
-      <section className="px-6 md:px-[6vw] pb-24 md:pb-36">
+      <section className="px-5 md:px-[3vw] pb-20 md:pb-28">
         <div className="grid md:grid-cols-12 gap-6 items-start">
           <Reveal className="md:col-span-3 overflow-hidden">
             <motion.img src={models.editorial1} alt="Editorial model" initial={{ scale: 1.12 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease }} className="w-full aspect-[3/4] object-cover" />
@@ -257,7 +273,7 @@ export default function Store() {
             <motion.img src={models.editorial2} alt="Editorial model" initial={{ scale: 1.12 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease }} className="w-full aspect-[3/4] object-cover" />
           </Reveal>
           <Reveal delay={0.2} className="md:col-span-6 md:pl-16">
-            <p className="ui text-[11px] leading-[1.9] max-w-md md:ml-auto">
+            <p className="ui text-[9.5px] leading-[1.95] max-w-[430px] md:ml-auto md:text-right">
               Explore a curated collection of premium handbags crafted with exceptional attention to detail,
               designed for modern lifestyles. Each piece combines elegance, durability and functionality.
             </p>
@@ -265,20 +281,20 @@ export default function Store() {
         </div>
         <div className="grid md:grid-cols-12 gap-6 items-end mt-16 md:-mt-10">
           <Reveal className="md:col-span-6">
-            <h2 className="font-serif-d uppercase text-[30px] md:text-[44px] leading-[1.15]">
+            <h2 className="font-serif-d uppercase text-[24px] md:text-[34px] leading-[1.28] max-w-[620px]">
               Experience the perfect blend of style, functionality, and timeless elegance <span className="font-accent normal-case">luxury bags</span>
             </h2>
             <a href="#crafted" className="ui text-[11px] link-underline inline-block mt-8">Read More</a>
           </Reveal>
           <Reveal delay={0.15} className="md:col-span-6 overflow-hidden">
-            <motion.img src={models.editorialTall} alt="Model seated with bag" initial={{ scale: 1.12 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease }} className="w-full aspect-[4/3] object-cover" />
+            <motion.img src={models.editorialTall} alt="Model seated with bag" initial={{ scale: 1.12 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease }} className="w-full aspect-[4/3.1] object-cover object-top" />
           </Reveal>
         </div>
       </section>
 
       {/* STORY / VIDEO-STYLE */}
-      <section className="relative h-[78vh] min-h-[520px] overflow-hidden">
-        <img src={models.story} alt="Behind every beautiful bag" className="absolute inset-0 w-full h-full object-cover object-top slow-zoom" />
+      <section className="relative h-[92vh] min-h-[560px] overflow-hidden">
+        <video src={models.storyVideo} poster={models.story} autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/25" />
         <div className="relative z-10 h-full flex flex-col items-center justify-center text-white text-center px-6">
           <button aria-label="Play story" className="relative w-[76px] h-[76px] rounded-full bg-white text-ink grid place-items-center hover:scale-105 transition">
@@ -287,7 +303,7 @@ export default function Store() {
           </button>
           <Reveal className="mt-10">
             <p className="ui text-[10px] tracking-[0.25em]">Behind every beautiful bag</p>
-            <h2 className="font-serif-d uppercase text-[26px] md:text-[42px] leading-tight mt-4 max-w-3xl">
+            <h2 className="font-serif-d uppercase text-[20px] md:text-[30px] leading-[1.3] mt-4 max-w-2xl">
               From thoughtful design to premium craftsmanship, discover the <span className="font-accent normal-case">story</span>
             </h2>
             <a href="#blog" className="ui text-[11px] link-underline inline-block mt-6">Explore More</a>
@@ -296,22 +312,22 @@ export default function Store() {
       </section>
 
       {/* CRAFTED GRID */}
-      <section id="crafted" className="py-24 md:py-32 px-6 md:px-[6vw]">
+      <section id="crafted" className="py-20 md:py-28 px-5 md:px-[3vw]">
         <SectionTitle plain="Crafted for modern" accent="women" sub="Make every outfit stand out with elegant handbags" />
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14 mt-16">
-          {products.slice(4, 12).map((p, i) => <ProductCard key={p.id} p={p} index={i} onAdd={add} onQuick={(x) => { setQuick(x); setQty(1); }} />)}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-12 mt-12">
+          {products.slice(4, 16).map((p, i) => <ProductCard key={p.id} p={p} index={i} onAdd={add} onQuick={(x) => { setQuick(x); setQty(1); }} />)}
         </div>
       </section>
 
       {/* CATEGORIES */}
-      <section id="journey" className="pb-24 md:pb-32">
+      <section id="journey" className="pb-20 md:pb-28">
         <SectionTitle plain="Designed for every" accent="journey" sub="From workdays to weekends, explore stylish bags" />
-        <motion.div drag="x" dragConstraints={{ left: -500, right: 0 }} className="mt-14 flex gap-8 overflow-x-auto no-scrollbar px-6 md:px-[6vw] cursor-grab active:cursor-grabbing">
+        <motion.div drag="x" dragConstraints={{ left: -500, right: 0 }} className="mt-10 flex gap-2 overflow-x-auto no-scrollbar px-5 md:px-[3vw] cursor-grab active:cursor-grabbing">
           {categories.map((c, i) => (
             <motion.a key={c.name} href="#crafted" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: i * 0.08, ease }} className="group shrink-0 w-[200px] text-center">
-              <div className="bg-white aspect-square overflow-hidden"><img src={c.img} alt={c.name} className="w-full h-full object-cover group-hover:scale-105 transition duration-700" loading="lazy" /></div>
-              <h3 className="font-serif-d uppercase text-[13px] mt-5">{c.name}</h3>
+              transition={{ duration: 0.7, delay: i * 0.08, ease }} className="group shrink-0 w-[46vw] sm:w-[220px] lg:w-[15.2vw] text-center">
+              <div className="bg-white aspect-square overflow-hidden p-[10%]"><img src={c.img} alt={c.name} className="w-full h-full object-cover group-hover:scale-105 transition duration-700 [filter:saturate(.85)]" loading="lazy" /></div>
+              <h3 className="font-serif-d uppercase text-[11px] mt-4">{c.name}</h3>
               <p className="font-accent text-muted text-[15px]">{c.items} items</p>
             </motion.a>
           ))}
@@ -320,9 +336,9 @@ export default function Store() {
       </section>
 
       {/* LOOKBOOK */}
-      <section ref={lookRef} className="px-6 md:px-[6vw] pb-24 md:pb-36 overflow-hidden">
+      <section ref={lookRef} className="px-5 md:px-[3vw] pb-20 md:pb-28 overflow-hidden">
         <Reveal className="text-center">
-          <h2 className="font-serif-d uppercase text-[30px] md:text-[54px] leading-[1.25]">
+          <h2 className="font-serif-d uppercase text-[24px] md:text-[40px] leading-[1.35]">
             Carry confidence{' '}
             <img src={products[0].img} alt="" className="inline-block h-[0.9em] w-[1.5em] object-cover align-[-0.12em]" />{' '}
             for the modern woman
@@ -331,7 +347,7 @@ export default function Store() {
             iconic <span className="font-accent normal-case">handbags</span>
           </h2>
         </Reveal>
-        <motion.div style={{ y: parallax }} className="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-16">
+        <motion.div style={{ y: parallax }} className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
           {models.lookbook.map((src, i) => (
             <Reveal key={i} delay={i * 0.1} className={i % 2 ? 'lg:mt-16' : ''}>
               <div className="relative overflow-hidden group">
@@ -347,15 +363,15 @@ export default function Store() {
       </section>
 
       {/* SHOPPABLE */}
-      <section className="pb-24 md:pb-32">
+      <section className="pb-20 md:pb-28">
         <SectionTitle plain="Crafted for every" accent="journey" sub="Watch our featured bag from every angle" />
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 px-6 md:px-[6vw] mt-14">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 px-5 md:px-[3vw] mt-10">
           {models.shoppable.map((src, i) => {
             const p = products[i + 1];
             return (
               <Reveal key={i} delay={i * 0.1}>
                 <div className="relative overflow-hidden group">
-                  <img src={src} alt="Featured bag worn" className="w-full aspect-[3/4.4] object-cover group-hover:scale-105 transition duration-[1200ms]" loading="lazy" />
+                  <img src={src} alt="Featured bag worn" className="w-full aspect-[3/4.5] object-cover object-top group-hover:scale-105 transition duration-[1200ms] [filter:saturate(.85)_sepia(.08)]" loading="lazy" />
                   <div className="absolute bottom-4 left-4 right-4 bg-white flex items-center gap-3 p-2.5">
                     <img src={p.img} alt="" className="w-10 h-10 object-cover bg-backdrop" />
                     <div className="flex-1 min-w-0">
@@ -374,12 +390,12 @@ export default function Store() {
       {/* BLOG */}
       <section id="blog" className="pb-24 md:pb-32">
         <SectionTitle plain="The art of" accent="handbags" sub="Discover style inspiration, fashion tips" />
-        <motion.div drag="x" dragConstraints={{ left: -600, right: 0 }} className="mt-14 flex gap-6 overflow-x-auto no-scrollbar pl-6 md:pl-[6vw] pr-6 cursor-grab active:cursor-grabbing">
+        <motion.div drag="x" dragConstraints={{ left: -600, right: 0 }} className="mt-10 flex gap-4 overflow-x-auto no-scrollbar pl-5 md:pl-[3vw] pr-5 cursor-grab active:cursor-grabbing">
           {articles.map((a, i) => (
             <motion.article key={a.title} initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              transition={{ duration: 0.75, delay: i * 0.1, ease }} className="group shrink-0 w-[78vw] sm:w-[420px]">
+              transition={{ duration: 0.75, delay: i * 0.1, ease }} className="group shrink-0 w-[78vw] sm:w-[380px] lg:w-[30vw]">
               <div className="overflow-hidden"><img src={a.img} alt={a.title} className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition duration-[1100ms]" loading="lazy" /></div>
-              <h3 className="font-serif-d uppercase text-[15px] leading-snug mt-6">{a.title}</h3>
+              <h3 className="font-serif-d uppercase text-[12.5px] leading-snug mt-5">{a.title}</h3>
               <p className="text-muted text-[14px] leading-relaxed mt-3">{a.text}</p>
               <a href="#blog" className="ui text-[10px] link-underline inline-block mt-4">Read More</a>
             </motion.article>
@@ -412,7 +428,7 @@ export default function Store() {
 
       {/* FOOTER */}
       <footer className="bg-[#0A0A0A] text-white overflow-hidden">
-        <div className="grid md:grid-cols-12 gap-12 px-6 md:px-[6vw] pt-20 pb-14">
+        <div className="grid md:grid-cols-12 gap-12 px-5 md:px-[3vw] pt-16 pb-10">
           <div className="md:col-span-5">
             <h3 className="font-serif-d uppercase text-[20px] leading-snug">Sign up to receive our promotions and news</h3>
             <p className="ui text-[10px] text-white/60 mt-4">Sign up to our newsletter</p>
@@ -436,8 +452,8 @@ export default function Store() {
             <button className="mt-5 bg-white text-ink ui text-[10px] px-6 py-2.5 rounded-full hover:bg-beige transition">Find Us</button>
           </div>
         </div>
-        <motion.h2 initial={{ y: '45%', opacity: 0.5 }} whileInView={{ y: '16%', opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1.1, ease }}
-          className="font-serif-d font-semibold uppercase text-center leading-[0.82] text-[19.5vw] whitespace-nowrap select-none">Tannora</motion.h2>
+        <motion.h2 initial={{ y: '50%', opacity: 0.5 }} whileInView={{ y: '22%', opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1.1, ease }}
+          className="font-display uppercase text-center leading-[0.8] text-[18.6vw] whitespace-nowrap select-none">Tannora</motion.h2>
         <div className="border-t border-white/15 px-6 md:px-[6vw] py-5 flex flex-wrap gap-4 items-center justify-between ui text-[10px] text-white/60">
           <span>© 2026 Tannora. All rights reserved.</span>
           <span>United Kingdom / GBP £ &nbsp;·&nbsp; English</span>
