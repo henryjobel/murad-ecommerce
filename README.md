@@ -32,7 +32,12 @@ Build check: `npm run build`
 3. Set env vars from `.env.example` (`DB_*`, `ADMIN_*`). Generate password hash: `node scripts/hash-password.mjs "YourPassword"`.
 4. Restart Node app. Open `/admin/login`.
 
-### Deploy notes (mrtrims.info / cPanel)
-- Requires cPanel **Setup Node.js App** (Node 18+). App root = this repo, startup file via `npm start` (Next.js), build with `npm run build` (run build before/at deploy; cPanel Node apps usually need the `.next` build present).
-- Point the domain/subdomain to the Node app in cPanel, set env vars there, enable SSL (AutoSSL).
+### Deploy notes (mrtrims.info / cPanel CloudLinux Node Selector)
+1. Upload/extract the deploy zip into the app root (e.g. `~/aesty-app`, outside `public_html` if possible).
+2. cPanel → **Setup Node.js App** → Create Application: Node.js **20 or 22**, Application mode **Production**, Application root = that folder, Application URL = `mrtrims.info`, Application startup file = **`server.js`**.
+3. In the app screen, add environment variables from `.env.example` (`DB_*`, `ADMIN_*`, `NODE_ENV=production`, `NEXT_PUBLIC_SITE_URL=https://mrtrims.info`). Do NOT set `PORT` — Passenger provides it.
+4. Click **Run NPM Install**, then run `npm run build` (cPanel Terminal in the app root, after activating the Node virtualenv command shown in the Node app screen).
+5. Create the MySQL database/user and import `database/schema.sql` + `database/seed.sql` (see Database setup above).
+6. **Restart** the Node app, enable SSL (AutoSSL), open `https://mrtrims.info` and `/admin/login`.
+- `npm start` runs `NODE_ENV=production node server.js` (custom Next.js server, respects `PORT`, binds `0.0.0.0`). Vercel ignores `server.js`.
 - Do not commit `.env` files or real passwords.
