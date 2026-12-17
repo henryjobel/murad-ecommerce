@@ -9,23 +9,21 @@ const byId = (id: string) => products.find(p => p.id === id)!;
 
 export default function Store() {
   const reduce = useReducedMotion();
-  const { add, openQuick, quick, cartOpen } = useShop();
+  const { add, openQuick } = useShop();
   const [slide, setSlide] = useState(0);
   const [newsletter, setNewsletter] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
-  const [toastIdx, setToastIdx] = useState(0);
-  const [toastOn, setToastOn] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [miniVideo, setMiniVideo] = useState(true);
+  const [storyPlaying, setStoryPlaying] = useState(true);
+  const storyRef = useRef<HTMLVideoElement>(null);
   useEffect(() => { if (!sessionStorage.getItem('tannora-news-closed')) { const t = setTimeout(() => setNewsletter(true), 2600); return () => clearTimeout(t); } }, []);
   useEffect(() => { if (reduce) return; const t = setInterval(() => setSlide(s => (s + 1) % 2), 5500); return () => clearInterval(t); }, [reduce]);
   useEffect(() => {
-    const show = setTimeout(() => setToastOn(true), 6500);
-    const cycle = setInterval(() => { setToastOn(false); setTimeout(() => { setToastIdx(i => (i + 1) % 4); setToastOn(true); }, 600); }, 9000);
     const onScroll = () => { setShowTop(window.scrollY > 700); setScrolled(window.scrollY > 80); };
     window.addEventListener('scroll', onScroll);
-    return () => { clearTimeout(show); clearInterval(cycle); window.removeEventListener('scroll', onScroll); };
+    return () => { window.removeEventListener('scroll', onScroll); };
   }, []);
   const closeNewsletter = () => { setNewsletter(false); sessionStorage.setItem('tannora-news-closed', '1'); };
   const heroSlides = [
@@ -35,7 +33,6 @@ export default function Store() {
   const lookRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: lookRef, offset: ['start end', 'end start'] });
   const parallax = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [16, -16]);
-  const cities = ['Bangalore, India', 'Dhaka, Bangladesh', 'London, United Kingdom', 'New York, United States'];
 
   return (
     <main className="overflow-x-clip bg-white text-ink">
@@ -91,7 +88,7 @@ export default function Store() {
         <div className="grid md:grid-cols-12 gap-5 items-end mt-14">
           <Reveal className="md:col-span-6">
             <h2 className="h2 max-w-[720px]">Experience the perfect blend of style, functionality, and timeless elegance luxury bags</h2>
-            <a href="/collections/all" className="text-[13px] font-medium uppercase tracking-[.08em] link-underline inline-block mt-8">Read More</a>
+            <Link href="/about" className="text-[13px] font-medium uppercase tracking-[.08em] link-underline inline-block mt-8">Our Story</Link>
           </Reveal>
           <Reveal delay={0.15} className="md:col-span-6 overflow-hidden"><motion.img src={models.editorialTall} alt="Model with bag" initial={{ scale: 1.12 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease }} className="w-full aspect-[4/3] object-cover object-top" /></Reveal>
         </div>
@@ -99,17 +96,21 @@ export default function Store() {
 
       {/* VIDEO STORY */}
       <section className="relative h-[100svh] min-h-[560px] overflow-hidden scroll-mt-[72px]">
-        <video src={models.storyVideo} poster={models.story} autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover" />
+        <video ref={storyRef} src={models.storyVideo} poster={models.story} autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/25" />
         <div className="relative z-10 h-full flex flex-col items-center justify-center text-white text-center px-5 pt-[72px]">
-          <button aria-label="Play story" className="relative w-[72px] h-[72px] rounded-full border-2 border-white grid place-items-center hover:scale-105 transition shrink-0">
+          <button aria-label={storyPlaying ? 'Pause story video' : 'Play story video'}
+            onClick={() => { const v = storyRef.current; if (!v) return; if (v.paused) { v.play(); setStoryPlaying(true); } else { v.pause(); setStoryPlaying(false); } }}
+            className="relative w-[72px] h-[72px] rounded-full border-2 border-white grid place-items-center hover:scale-105 transition shrink-0">
             <span className="absolute inset-0 rounded-full border border-white pulse-ring" />
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>
+            {storyPlaying
+              ? <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+              : <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>}
           </button>
           <Reveal className="mt-10">
             <p className="text-[13px] font-medium uppercase tracking-[.1em]">Behind every beautiful bag</p>
             <h2 className="h2 mt-4 max-w-3xl">From thoughtful design to premium craftsmanship, discover the story</h2>
-            <a href="#blog" className="text-[13px] font-medium uppercase tracking-[.08em] link-underline inline-block mt-6">Explore More</a>
+            <Link href="/blog" className="text-[13px] font-medium uppercase tracking-[.08em] link-underline inline-block mt-6">Explore More</Link>
           </Reveal>
         </div>
       </section>
@@ -128,7 +129,7 @@ export default function Store() {
         <div className="mt-8">
           <Carousel label="categories" arrows={false}>
             {categories.map((c, i) => (
-              <motion.a key={c.name} href="/collections/all" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: i * 0.08, ease }} className="group shrink-0 w-[52vw] sm:w-[260px] lg:w-[calc((100%-100px)/6)] text-center">
+              <motion.a key={c.name} href={`/shop?collection=${c.slug}`} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: i * 0.08, ease }} className="group shrink-0 w-[52vw] sm:w-[260px] lg:w-[calc((100%-100px)/6)] text-center">
                 <div className="bg-white aspect-square overflow-hidden p-8"><img src={c.img} alt={c.name} loading="lazy" draggable={false} className="w-full h-full object-contain bg-white group-hover:scale-105 transition duration-700" /></div>
                 <h3 className="font-serif-d uppercase text-[18px] mt-4 leading-tight">{c.name}</h3>
                 <p className="text-[13px] text-[#666] mt-1">{c.items} items</p>
@@ -190,10 +191,10 @@ export default function Store() {
           <Carousel label="articles">
             {articles.map((a, i) => (
               <motion.article key={a.title} initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.75, delay: (i % 3) * 0.1, ease }} className="group shrink-0 w-[80vw] sm:w-[400px] lg:w-[calc((100%-40px)/3)]">
-                <div className="overflow-hidden"><img src={a.img} alt={a.title} loading="lazy" draggable={false} className="w-full aspect-[4/3] object-cover object-top group-hover:scale-105 transition duration-[1100ms]" /></div>
-                <h3 className="font-serif-d uppercase text-[20px] leading-snug mt-5">{a.title}</h3>
+                <Link href={`/blog/${a.slug}`} className="block overflow-hidden"><img src={a.img} alt={a.title} loading="lazy" draggable={false} className="w-full aspect-[4/3] object-cover object-top group-hover:scale-105 transition duration-[1100ms]" /></Link>
+                <h3 className="font-serif-d uppercase text-[20px] leading-snug mt-5"><Link href={`/blog/${a.slug}`} className="hover:opacity-60">{a.title}</Link></h3>
                 <p className="text-[14px] font-normal text-[#666] leading-relaxed mt-3">{a.text}</p>
-                <a href="#blog" className="text-[13px] font-medium uppercase tracking-[.08em] link-underline inline-block mt-4">Read More</a>
+                <Link href={`/blog/${a.slug}`} className="text-[13px] font-medium uppercase tracking-[.08em] link-underline inline-block mt-4">Read More</Link>
               </motion.article>
             ))}
           </Carousel>
@@ -228,8 +229,8 @@ export default function Store() {
               <div className="p-8 md:p-12 flex flex-col justify-center">
                 <p className="text-[12px] font-semibold uppercase tracking-[.28em] text-[#666] mb-4">Where aesthetic meets everyday</p>
                 <h3 className="font-serif-d uppercase text-[36px] leading-tight">Sign Up and Save</h3>
-                <p className="text-[15px] font-normal mt-4 leading-relaxed">Sign up today and enjoy 20% off your first purchase.</p>
-                {subscribed ? <p className="text-[18px] font-semibold uppercase mt-8">Thank you for joining.</p> : (
+                <p className="text-[15px] font-normal mt-4 leading-relaxed">Join the Aesty list and use code AESTY10 for 10% off your order.</p>
+                {subscribed ? <p className="text-[18px] font-semibold uppercase mt-8">Thank you — use AESTY10 for 10% off.</p> : (
                   <form onSubmit={e => { e.preventDefault(); setSubscribed(true); setTimeout(closeNewsletter, 1400); }} className="mt-8">
                     <input required type="email" placeholder="Your email address" className="w-full border-b-2 border-black px-1 py-3.5 outline-none text-[16px] bg-transparent" />
                     <button className="w-full bg-black text-white text-[13px] font-semibold uppercase tracking-[.1em] py-4 mt-5 hover:bg-black/80 transition">Subscribe</button>
@@ -237,22 +238,6 @@ export default function Store() {
                 <button onClick={closeNewsletter} className="text-[13px] font-medium uppercase mt-6 link-underline self-start">No thanks</button>
               </div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* TOAST */}
-      <AnimatePresence>
-        {toastOn && !cartOpen && !quick && (
-          <motion.div initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.55, ease }} className="fixed bottom-5 left-5 z-[60] bg-white shadow-[0_18px_45px_rgba(0,0,0,0.18)] flex items-center gap-4 p-3 w-[340px] max-w-[calc(100vw-40px)] h-[110px]">
-            <img src={products[toastIdx].img} alt="" className="w-[70px] h-[84px] object-contain bg-white" />
-            <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase text-muted">Product Notification</p>
-              <p className="font-serif-d uppercase text-[14px] mt-1 truncate">{products[toastIdx].name}</p>
-              <p className="text-[12px] font-medium uppercase mt-1">In {cities[toastIdx]}</p>
-              <p className="text-[11px] font-medium uppercase text-muted">Just now</p>
-            </div>
-            <button aria-label="Dismiss" onClick={() => setToastOn(false)} className="absolute top-2 right-3">✕</button>
           </motion.div>
         )}
       </AnimatePresence>

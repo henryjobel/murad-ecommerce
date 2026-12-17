@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { colorName, models, money, productSlug, products, type Product } from './data';
+import { collectionCount, collections, colorName, models, money, productSlug, products, styleCount, styles, type Product } from './data';
 
 export const ease = [0.22, 1, 0.36, 1] as const;
 export const FREE_SHIPPING_THRESHOLD = 5000;
@@ -93,15 +93,6 @@ export function SectionTitle({ title, sub }: { title: string; sub?: string }) {
     {sub && <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="sub mt-3">{sub}</motion.p>}
   </div>);
 }
-export function Countdown() {
-  const [left, setLeft] = useState(526 * 86400 + 8 * 3600 + 16 * 60 + 54);
-  useEffect(() => { const t = setInterval(() => setLeft(s => s - 1), 1000); return () => clearInterval(t); }, []);
-  const d = Math.floor(left / 86400), h = Math.floor(left / 3600) % 24, m = Math.floor(left / 60) % 60, s = left % 60;
-  const cell = (v: number, l: string, red = false) => (
-    <span className={`text-center ${red ? 'text-sale' : ''}`}><b className="block text-[15px] font-bold leading-none">{v}</b><span className="text-[10px] font-semibold tracking-wider">{l}</span></span>);
-  return <div className="flex justify-center gap-4 pt-4" aria-label="Sale countdown">{cell(d, 'DAYS')}{cell(h, 'HRS')}{cell(m, 'MIN')}{cell(s, 'SEC', true)}</div>;
-}
-
 export function Carousel({ children, className = '', arrows = true, label }: { children: React.ReactNode; className?: string; arrows?: boolean; label: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; sl: number; moved: boolean } | null>(null);
@@ -144,11 +135,10 @@ export function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
           Quick View
         </button>
       </div>
-      {p.countdown && <Countdown />}
       <div className="pt-3 flex items-start justify-between gap-3">
         <h3 className="font-serif-d uppercase text-[15px] leading-snug truncate"><Link href={href} className="hover:opacity-60">{p.name}</Link></h3>
         {p.soldOut ? (
-          <button onClick={() => openQuick(p)} className="text-[13px] font-semibold uppercase whitespace-nowrap border border-black px-3 py-1.5 hover:bg-black hover:text-white transition shrink-0">Notify Me</button>
+          <span className="text-[13px] font-semibold uppercase whitespace-nowrap text-sale shrink-0 py-1.5">Sold Out</span>
         ) : (
           <div className="relative h-6 min-w-[150px] text-right overflow-hidden shrink-0">
             <div className="transition-transform duration-300 group-hover:-translate-y-6">
@@ -186,18 +176,18 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
     <header className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 border-b border-[#E6E6E6] ${solid ? 'bg-white' : 'bg-transparent'}`} onMouseLeave={() => setMega(false)}>
       <div className="relative flex items-center justify-between px-5 md:px-8 h-[72px]">
         <nav className="hidden lg:flex gap-9 text-[13px] font-medium tracking-[.02em] uppercase flex-1 text-[#111]">
-          <Link className="link-underline" href="/">Home <span className="text-[10px]">⌄</span></Link>
-          <Link className="link-underline" href="/collections/all" onMouseEnter={() => { setMega(true); setSearch(false); }}>Shop <span className="text-[10px]">⌄</span></Link>
-          <Link className="link-underline" href="/#crafted">Product Style <span className="text-[10px]">⌄</span></Link>
-          <Link className="link-underline" href="/#journey">Pages <span className="text-[10px]">⌄</span></Link>
-          <Link className="link-underline" href="/#blog">Blog</Link>
+          <Link className="link-underline" href="/">Home</Link>
+          <Link className="link-underline" href="/shop" onMouseEnter={() => { setMega(true); setSearch(false); }}>Shop <span className="text-[10px]">⌄</span></Link>
+          <Link className="link-underline" href="/collections">Collections</Link>
+          <Link className="link-underline" href="/about">About</Link>
+          <Link className="link-underline" href="/blog">Blog</Link>
+          <Link className="link-underline" href="/contact">Contact</Link>
         </nav>
         <button className="lg:hidden text-[13px] font-medium uppercase" onClick={() => setMobileMenu(!mobileMenu)}>Menu</button>
         <Link href="/" aria-label="Aesty home" className="font-display text-[44px] leading-[1] absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 overflow-visible">A</Link>
         <div className="flex items-center gap-5 md:gap-7 text-[13px] font-medium tracking-[.02em] uppercase flex-1 justify-end text-[#111]">
-          <span className="hidden md:inline">English <span className="text-[10px]">⌄</span></span>
+          <span className="hidden md:inline text-[#666]">BDT ৳</span>
           <button className="link-underline uppercase" onClick={() => { setSearch(!search); setMega(false); }}>Search</button>
-          <button aria-label="Account" className="hidden sm:block"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button>
           <button aria-label="Cart" className="relative" onClick={() => setCartOpen(true)}>
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>
             <AnimatePresence>{count > 0 && <motion.span key={badgePop} initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 500, damping: 15 }} className="absolute -top-2 -right-2 bg-black text-white text-[10px] font-bold w-[18px] h-[18px] rounded-full grid place-items-center">{count}</motion.span>}</AnimatePresence>
@@ -208,14 +198,21 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
         {mega && !search && (
           <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35, ease }} className="hidden lg:block absolute top-full left-0 right-0 bg-white border-t border-[#E6E6E6] shadow-[0_30px_60px_rgba(0,0,0,0.08)] z-50">
             <div className="grid grid-cols-6 gap-0 px-8 py-10">
-              {([['Shop by Style', ['Totes', 'Shoulder Bags', 'Crossbody', 'Clutches', 'Mini Bags']], ['Collections', ['Timeless Designer', 'Iconic Luxury', 'Premium Leather', 'Classic Elegance']], ['Discover', ['New Arrivals', 'Best Sellers', 'Sale', 'Gift Guide']]] as [string, string[]][]).map(([h, links], ci) => (
-                <div key={h} className={ci > 0 ? 'border-l border-[#E6E6E6] pl-8' : 'pr-8'}><h4 className="font-serif-d uppercase text-[18px] mb-4">{h}</h4>
-                  {links.map(l => <Link key={l} href="/collections/all" className="block text-[13px] font-medium uppercase tracking-[.02em] py-1.5 hover:opacity-60">{l}</Link>)}</div>
-              ))}
-              {models.mega.map((src, i) => (
-                <Link key={i} href="/collections/all" className="group relative overflow-hidden aspect-[4/5] ml-5">
-                  <img src={src} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent text-white font-serif-d uppercase text-[20px] px-4 pt-10 pb-3">{['The Edit', 'New Season', 'Icons'][i]}</span>
+              <div className="pr-8"><h4 className="font-serif-d uppercase text-[18px] mb-4">Shop by Style</h4>
+                <Link href="/shop" className="block text-[13px] font-medium uppercase tracking-[.02em] py-1.5 hover:opacity-60">All Bags ({products.length})</Link>
+                {styles.filter(st => styleCount(st.slug) > 0).map(st => <Link key={st.slug} href={`/shop?style=${st.slug}`} className="block text-[13px] font-medium uppercase tracking-[.02em] py-1.5 hover:opacity-60">{st.name} ({styleCount(st.slug)})</Link>)}</div>
+              <div className="border-l border-[#E6E6E6] pl-8"><h4 className="font-serif-d uppercase text-[18px] mb-4">Collections</h4>
+                {collections.map(c => <Link key={c.slug} href={`/shop?collection=${c.slug}`} className="block text-[13px] font-medium uppercase tracking-[.02em] py-1.5 hover:opacity-60">{c.name} ({collectionCount(c.slug)})</Link>)}</div>
+              <div className="border-l border-[#E6E6E6] pl-8"><h4 className="font-serif-d uppercase text-[18px] mb-4">Discover</h4>
+                <Link href="/shop?sort=newest" className="block text-[13px] font-medium uppercase tracking-[.02em] py-1.5 hover:opacity-60">New Arrivals</Link>
+                <Link href="/shop?filter=bestseller" className="block text-[13px] font-medium uppercase tracking-[.02em] py-1.5 hover:opacity-60">Best Sellers</Link>
+                <Link href="/shop?sale=1" className="block text-[13px] font-medium uppercase tracking-[.02em] py-1.5 hover:opacity-60">Sale</Link>
+                <Link href="/shop?style=gift" className="block text-[13px] font-medium uppercase tracking-[.02em] py-1.5 hover:opacity-60">Gift Cards</Link>
+                <Link href="/blog" className="block text-[13px] font-medium uppercase tracking-[.02em] py-1.5 hover:opacity-60">Journal</Link></div>
+              {([['/shop?sort=newest', 'New Arrivals'], ['/shop?filter=bestseller', 'Best Sellers'], ['/shop?sale=1', 'Sale']] as [string, string][]).map(([href, label], i) => (
+                <Link key={label} href={href} className="group relative overflow-hidden aspect-[4/5] ml-5">
+                  <img src={models.mega[i]} alt={label} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent text-white font-serif-d uppercase text-[20px] px-4 pt-10 pb-3">{label}</span>
                 </Link>
               ))}
             </div>
@@ -252,10 +249,11 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
         {mobileMenu && (
           <motion.nav initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="lg:hidden bg-white border-t border-line px-5 py-6 flex flex-col gap-4 text-[15px] font-medium uppercase">
             <Link href="/" onClick={() => setMobileMenu(false)}>Home</Link>
-            <Link href="/collections/all" onClick={() => setMobileMenu(false)}>Shop</Link>
-            <Link href="/#crafted" onClick={() => setMobileMenu(false)}>Product Style</Link>
-            <Link href="/#journey" onClick={() => setMobileMenu(false)}>Pages</Link>
-            <Link href="/#blog" onClick={() => setMobileMenu(false)}>Blog</Link>
+            <Link href="/shop" onClick={() => setMobileMenu(false)}>Shop</Link>
+            <Link href="/collections" onClick={() => setMobileMenu(false)}>Collections</Link>
+            <Link href="/about" onClick={() => setMobileMenu(false)}>About</Link>
+            <Link href="/blog" onClick={() => setMobileMenu(false)}>Blog</Link>
+            <Link href="/contact" onClick={() => setMobileMenu(false)}>Contact</Link>
             <Link href="/cart" onClick={() => setMobileMenu(false)}>Cart ({count})</Link>
           </motion.nav>
         )}
@@ -279,16 +277,16 @@ export function Footer() {
               <button aria-label="Subscribe" className="text-[22px] hover:translate-x-1 transition">→</button>
             </form>)}
         </div>
-        {([['The Company', ['About Us', 'Contact Us', 'FAQs', 'Privacy Policy', 'Refund Policy', 'Terms of Service']], ['General', ['Order Status', 'Gift Cards', 'Profile', 'Settings', 'Non-Toxic']]] as [string, string[]][]).map(([h, links]) => (
+        {([['The Company', [['About Us', '/about'], ['Contact Us', '/contact'], ['FAQs', '/faq'], ['Privacy Policy', '/privacy'], ['Refund Policy', '/shipping-returns'], ['Terms of Service', '/terms']]], ['Shop', [['All Bags', '/shop'], ['Collections', '/collections'], ['New Arrivals', '/shop?sort=newest'], ['Best Sellers', '/shop?filter=bestseller'], ['Sale', '/shop?sale=1'], ['Gift Cards', '/shop?style=gift']]]] as [string, [string, string][]][]).map(([h, links]) => (
           <div key={h} className="md:col-span-2">
             <h4 className="font-serif-d uppercase text-[24px] mb-5">{h}</h4>
-            {links.map(l => <a key={l} href="#" className="block text-[15px] font-normal uppercase leading-[2.2] text-white hover:opacity-60">{l}</a>)}
+            {links.map(([l, href]) => <Link key={l} href={href} className="block text-[15px] font-normal uppercase leading-[2.2] text-white hover:opacity-60">{l}</Link>)}
           </div>
         ))}
         <div className="md:col-span-3">
           <h4 className="font-serif-d uppercase text-[24px] mb-5">Contact Us</h4>
-          <p className="text-[15px] font-normal uppercase leading-[2.2]">Dhaka<br />Bangladesh<br />+880 1XXX-XXXXXX<br />hello@example.com</p>
-          <button className="mt-5 bg-white text-black text-[13px] font-semibold uppercase tracking-[.08em] px-7 py-3 hover:bg-beige transition">Find Us</button>
+          <p className="text-[15px] font-normal uppercase leading-[2.2]">Dhaka<br />Bangladesh<br />Cash on Delivery<br />Nationwide</p>
+          <Link href="/contact" className="inline-block mt-5 bg-white text-black text-[13px] font-semibold uppercase tracking-[.08em] px-7 py-3 hover:bg-beige transition">Contact Us</Link>
         </div>
       </div>
       <p className="text-center text-[12px] md:text-[13px] font-semibold uppercase tracking-[.35em] text-white/60 px-5">Where aesthetic meets everyday</p>
@@ -297,7 +295,7 @@ export function Footer() {
         className="font-display uppercase text-center leading-[0.8] whitespace-nowrap select-none">Aesty</motion.h2>
       <div className="border-t border-white/15 px-5 md:px-8 pt-5 pb-8 flex flex-wrap gap-4 items-center justify-between text-[13px] font-medium uppercase">
         <span>© 2026 AESTY — Where aesthetic meets everyday. All rights reserved.</span>
-        <span className="flex items-center gap-3"><span>Bangladesh</span><span className="text-white/40">|</span><span>BDT ৳ ⌄</span><span className="text-white/40">|</span><span>English ⌄</span></span>
+        <span className="flex items-center gap-3"><span>Bangladesh</span><span className="text-white/40">|</span><span>Prices in BDT ৳</span></span>
         <span className="flex flex-wrap gap-2">{['bKash', 'Nagad', 'COD', 'VISA', 'Mastercard', 'AMEX'].map(pay => <span key={pay} className="bg-white text-black text-[10px] font-bold px-2 py-1">{pay}</span>)}</span>
       </div>
     </footer>
@@ -330,7 +328,7 @@ function QuickView() {
             <Link href={`/products/${productSlug(quick)}`} onClick={closeQuick} className="bg-white min-h-[320px] block"><img src={quick.img} alt={quick.name} className="w-full h-full object-contain bg-white p-8 md:p-10" /></Link>
             <div className="p-7 md:p-10 flex flex-col justify-center">
               <h3 className="font-serif-d uppercase text-[28px] md:text-[32px] leading-tight">{quick.name}</h3>
-              <p className="mt-3 text-[15px]"><span className="text-[#C9A227] tracking-[.2em]">★★★★★</span> <span className="font-semibold">4.9</span> <span className="text-[#666]">(128 reviews)</span></p>
+              <p className="mt-3 text-[13px] font-semibold uppercase tracking-[.12em] text-[#666]">Premium Leather · Crafted in Bangladesh</p>
               <p className="mt-4"><span className="text-[20px] font-bold">{money(quick.price)}</span>{quick.compare && <span className="text-[#888] line-through ml-3 text-[17px]">{money(quick.compare)}</span>}</p>
               <p className="text-[15px] font-normal text-[#444] leading-relaxed mt-4">{quick.desc}</p>
               <p className="text-[13px] font-semibold uppercase tracking-[.1em] mt-7 mb-3">Color — {colorName(quick.swatches[qColor])}</p>
@@ -342,7 +340,7 @@ function QuickView() {
                   <button className="px-4 py-3.5" onClick={() => setQty(Math.max(1, qty - 1))}>−</button><span className="w-8 text-center font-semibold">{qty}</span><button className="px-4 py-3.5" onClick={() => setQty(qty + 1)}>+</button>
                 </div>
                 {quick.soldOut
-                  ? <button className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.1em] rounded-full hover:bg-black/80 transition">Notify Me</button>
+                  ? <Link href="/shop" onClick={closeQuick} className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.1em] rounded-full hover:bg-black/80 transition grid place-items-center">Sold Out — Shop Similar</Link>
                   : <button onClick={() => add(quick, qty, quick.swatches[qColor], qSize)} className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.1em] rounded-full hover:bg-black/80 transition">Add to Cart</button>}
               </div>
               <Link href={`/products/${productSlug(quick)}`} onClick={closeQuick} className="text-[13px] font-semibold uppercase tracking-[.08em] link-underline self-start mt-6">View Full Details</Link>
@@ -379,7 +377,7 @@ function CartDrawer() {
             <div className="flex-1 overflow-y-auto px-6 py-6">
               {cart.length === 0 ? (
                 <div className="text-center pt-14"><p className="font-serif-d uppercase text-[24px]">Your cart is empty</p>
-                  <button onClick={() => go('/collections/all')} className="text-[13px] font-semibold uppercase link-underline mt-5">Continue Shopping</button></div>
+                  <button onClick={() => go('/shop')} className="text-[13px] font-semibold uppercase link-underline mt-5">Continue Shopping</button></div>
               ) : cart.map(item => {
                 const p = itemProduct(item);
                 return (

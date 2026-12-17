@@ -29,7 +29,7 @@ export default function CartPage() {
             <svg className="mx-auto" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>
             <p className="font-serif-d uppercase text-[28px] mt-8">Your cart is empty</p>
             <p className="text-[15px] text-[#666] mt-3">Beautiful bags are waiting for you.</p>
-            <Link href="/collections/all" className="inline-block bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] px-10 py-4 mt-8 hover:bg-black/80 transition">Continue Shopping</Link>
+            <Link href="/shop" className="inline-block bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] px-10 py-4 mt-8 hover:bg-black/80 transition">Continue Shopping</Link>
           </div>
         ) : (
           <>
@@ -80,7 +80,7 @@ export default function CartPage() {
                   <textarea id="note" value={note} onChange={e => setNote(e.target.value)} rows={3} placeholder="Add a note for our team (optional)"
                     className="w-full border border-line px-4 py-3 mt-3 outline-none focus:border-black text-[15px] font-normal" />
                 </div>
-                <Link href="/collections/all" className="text-[13px] font-semibold uppercase tracking-[.1em] link-underline inline-block mt-8">← Continue Shopping</Link>
+                <Link href="/shop" className="text-[13px] font-semibold uppercase tracking-[.1em] link-underline inline-block mt-8">← Continue Shopping</Link>
               </div>
 
               <aside className="lg:col-span-4">

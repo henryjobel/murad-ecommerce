@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { colorName, money, productSlug, products, type Product } from './data';
+import { collectionBySlug, colorName, money, productSlug, products, styles, type Product } from './data';
 import { PageShell, ProductCard, Reveal, SectionTitle, ease, useShop } from './shop';
 
 export default function ProductDetail({ product }: { product: Product }) {
@@ -19,7 +19,7 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [qty, setQty] = useState(1);
   const [acc, setAcc] = useState(0);
   const [copied, setCopied] = useState(false);
-  const related = products.filter(p => p.id !== product.id && !p.soldOut).slice(0, 4);
+  const related = [...products.filter(p => p.id !== product.id && !p.soldOut && p.collection === product.collection), ...products.filter(p => p.id !== product.id && !p.soldOut && p.collection !== product.collection)].slice(0, 4);
   const save = product.compare ? product.compare - product.price : 0;
   const savePct = product.compare ? Math.round(save / product.compare * 100) : 0;
 
@@ -34,7 +34,8 @@ export default function ProductDetail({ product }: { product: Product }) {
       <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }} className="px-5 md:px-8 pt-8 pb-20 max-w-[1500px] mx-auto w-full">
         <nav className="text-[13px] font-medium uppercase tracking-[.04em] text-[#666] flex flex-wrap gap-2">
           <Link href="/" className="hover:text-black">Home</Link><span>/</span>
-          <Link href="/collections/all" className="hover:text-black">All Bags</Link><span>/</span>
+          <Link href="/shop" className="hover:text-black">Shop</Link><span>/</span>
+          <Link href={`/shop?collection=${product.collection}`} className="hover:text-black">{collectionBySlug(product.collection)?.name}</Link><span>/</span>
           <span className="text-black">{product.name}</span>
         </nav>
 
@@ -68,7 +69,7 @@ export default function ProductDetail({ product }: { product: Product }) {
           <div>
             <p className="text-[13px] font-semibold uppercase tracking-[.14em] text-[#666]">Aesty</p>
             <h1 className="font-serif-d uppercase text-[34px] md:text-[42px] leading-tight mt-2">{product.name}</h1>
-            <p className="mt-3 text-[15px]"><span className="text-[#C9A227] tracking-[.2em]">★★★★★</span> <span className="font-semibold">4.9</span> <span className="text-[#666]">(128 reviews)</span></p>
+            <p className="mt-3 text-[13px] font-semibold uppercase tracking-[.12em] text-[#666]">{styles.find(st => st.slug === product.category)?.name} · Premium Leather</p>
             <p className="mt-5 flex items-center gap-3 flex-wrap">
               <span className="text-[26px] font-bold">{money(product.price)}</span>
               {product.compare && <span className="text-[#888] line-through text-[20px]">{money(product.compare)}</span>}
@@ -76,7 +77,7 @@ export default function ProductDetail({ product }: { product: Product }) {
             </p>
             <p className="mt-4 text-[14px] font-semibold uppercase tracking-[.06em]">
               {product.soldOut
-                ? <span className="text-sale">● Sold out — join the waitlist</span>
+                ? <span className="text-sale">● Sold out</span>
                 : <span className="text-[#1E7B34]">● In stock, ready to ship</span>}
             </p>
             <p className="text-[16px] font-normal text-[#444] leading-relaxed mt-5 max-w-[560px]">{product.desc} Crafted from premium leather with polished hardware, a soft lined interior and the quiet confidence Aesty is known for.</p>
@@ -99,7 +100,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                 <button className="px-4 py-4" onClick={() => setQty(qty + 1)} aria-label="Increase quantity">+</button>
               </div>
               {product.soldOut
-                ? <button className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] hover:bg-black/80 transition">Notify Me</button>
+                ? <Link href={`/shop?collection=${product.collection}`} className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] hover:bg-black/80 transition grid place-items-center">Sold Out — Shop Similar</Link>
                 : <button onClick={() => add(product, qty, product.swatches[color], size)} className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] hover:bg-black/80 transition">Add to Cart — {money(product.price * qty)}</button>}
             </div>
             {!product.soldOut && (
@@ -107,7 +108,7 @@ export default function ProductDetail({ product }: { product: Product }) {
             )}
 
             <div className="grid grid-cols-3 gap-3 mt-9 text-center">
-              {[['✦', 'Free Shipping', 'Over ৳5,000'], ['⬢', 'Secure Payment', '256-bit SSL'], ['↩', 'Easy Returns', '30 days']].map(([icon, h, s]) => (
+              {[['✦', 'Free Shipping', 'Over ৳5,000'], ['⬢', 'Cash on Delivery', 'All over Bangladesh'], ['↩', 'Easy Returns', '30 days']].map(([icon, h, s]) => (
                 <div key={h} className="border border-line py-4 px-2">
                   <p className="text-[18px]">{icon}</p>
                   <p className="text-[12px] font-semibold uppercase tracking-[.06em] mt-1">{h}</p>
@@ -145,7 +146,7 @@ export default function ProductDetail({ product }: { product: Product }) {
           {related.map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}
         </div>
         <Reveal className="text-center mt-14">
-          <Link href="/collections/all" className="text-[13px] font-semibold uppercase tracking-[.1em] link-underline">View All Bags</Link>
+          <Link href="/shop" className="text-[13px] font-semibold uppercase tracking-[.1em] link-underline">View All Bags</Link>
         </Reveal>
       </section>
     </PageShell>

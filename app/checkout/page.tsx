@@ -79,7 +79,7 @@ export default function CheckoutPage() {
           <div className="w-[76px] h-[76px] rounded-full bg-black text-white grid place-items-center mx-auto text-[30px]">✓</div>
           <h1 className="h2 mt-9">Thank You</h1>
           <p className="text-[16px] font-normal text-[#444] mt-4 leading-relaxed">
-            Your order <b className="text-black">{order.number}</b> is confirmed. A confirmation email is on its way to <b className="text-black">{order.email}</b>.
+            Your order <b className="text-black">{order.number}</b> is confirmed. We will call to confirm your order. Your email: <b className="text-black">{order.email}</b>.
           </p>
           <div className="border border-line text-left mt-10 p-7">
             <h2 className="font-serif-d uppercase text-[20px] mb-5">Order Summary</h2>
@@ -89,16 +89,16 @@ export default function CheckoutPage() {
                 <span className="font-semibold">{money(i.price * i.qty)}</span>
               </div>
             ))}
-            <div className="flex justify-between pt-5 text-[17px]"><span className="font-semibold uppercase text-[13px] tracking-[.08em]">Total Paid</span><span className="font-bold">{money(order.total)}</span></div>
+            <div className="flex justify-between pt-5 text-[17px]"><span className="font-semibold uppercase text-[13px] tracking-[.08em]">Total</span><span className="font-bold">{money(order.total)}</span></div>
           </div>
-          <Link href="/collections/all" className="inline-block bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] px-10 py-4 mt-10 hover:bg-black/80 transition">Continue Shopping</Link>
+          <Link href="/shop" className="inline-block bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] px-10 py-4 mt-10 hover:bg-black/80 transition">Continue Shopping</Link>
         </motion.div>
       ) : cart.length === 0 ? (
         <div className="max-w-[640px] mx-auto px-5 py-24 text-center">
           <h1 className="h2">Checkout</h1>
           <p className="font-serif-d uppercase text-[24px] mt-10">Your cart is empty</p>
           <p className="text-[15px] text-[#666] mt-3">Add a bag first, then come back to checkout.</p>
-          <Link href="/collections/all" className="inline-block bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] px-10 py-4 mt-8 hover:bg-black/80 transition">Shop All Bags</Link>
+          <Link href="/shop" className="inline-block bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] px-10 py-4 mt-8 hover:bg-black/80 transition">Shop All Bags</Link>
         </div>
       ) : (
         <motion.form onSubmit={placeOrder} noValidate initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }}
@@ -108,7 +108,7 @@ export default function CheckoutPage() {
 
             <h2 className="font-serif-d uppercase text-[22px] mt-12 mb-5">Contact</h2>
             <label className={labelCls} htmlFor="email">Email</label>
-            <input id="email" type="email" value={form.email} onChange={e => set('email', e.target.value)} placeholder="you@example.com" className={inputCls} />
+            <input id="email" type="email" value={form.email} onChange={e => set('email', e.target.value)} placeholder="Your email address" className={inputCls} />
             {errors.email && <p className="text-sale text-[13px] mt-2">{errors.email}</p>}
 
             <h2 className="font-serif-d uppercase text-[22px] mt-12 mb-5">Shipping Address</h2>
@@ -122,7 +122,7 @@ export default function CheckoutPage() {
                 <select value={form.country} onChange={e => set('country', e.target.value)} className={inputCls}>
                   {['Bangladesh'].map(c => <option key={c}>{c}</option>)}
                 </select></div>
-              <div><label className={labelCls}>Phone</label><input value={form.phone} onChange={e => set('phone', e.target.value)} placeholder="+8801XXXXXXXXX" className={inputCls} />{errors.phone && <p className="text-sale text-[13px] mt-2">{errors.phone}</p>}</div>
+              <div><label className={labelCls}>Phone</label><input value={form.phone} onChange={e => set('phone', e.target.value)} placeholder="01XXXXXXXXX" className={inputCls} />{errors.phone && <p className="text-sale text-[13px] mt-2">{errors.phone}</p>}</div>
             </div>
 
             <h2 className="font-serif-d uppercase text-[22px] mt-12 mb-5">Delivery Method</h2>
@@ -140,7 +140,7 @@ export default function CheckoutPage() {
             </div>
 
             <h2 className="font-serif-d uppercase text-[22px] mt-12 mb-2">Payment</h2>
-            <p className="text-[13px] text-[#666] mb-5">Demo checkout — no real payment is processed.</p>
+            <p className="text-[13px] text-[#666] mb-5">Cash on Delivery is available nationwide. Card payment will be confirmed by our team after you place the order.</p>
             <div className="space-y-3">
               <label className={`flex items-center gap-4 border-2 px-5 py-5 cursor-pointer transition ${payment === 'cod' ? 'border-black' : 'border-line hover:border-black/50'}`}>
                 <input type="radio" name="payment" checked={payment === 'cod'} onChange={() => setPayment('cod')} className="accent-black w-4 h-4" />
