@@ -10,9 +10,12 @@ export const FREE_SHIPPING_THRESHOLD = 5000;
 export const STANDARD_SHIPPING = 120;
 export const EXPRESS_SHIPPING = 240;
 
-export type CartItem = { id: string; qty: number; color: string; size: string };
+export type CartItem = { id: string; qty: number; color: string; size: string; name?: string; price?: number; img?: string; slug?: string };
 export const cartKey = (i: CartItem) => `${i.id}|${i.color}|${i.size}`;
-export const itemProduct = (i: CartItem) => products.find(p => p.id === i.id)!;
+export const itemProduct = (i: CartItem): Product => products.find(p => p.id === i.id) || {
+  id: i.id, name: i.name || 'AESTY Bag', price: i.price || 0, img: i.img || '', img2: i.img || '',
+  swatches: [i.color], desc: '', category: 'shoulder', collection: 'classic', added: 0,
+};
 
 type ShopCtx = {
   cart: CartItem[]; count: number; subtotal: number;
@@ -40,7 +43,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem('tannora-cart');
-      if (raw) setCart(JSON.parse(raw).filter((i: CartItem) => products.some(p => p.id === i.id)));
+      if (raw) setCart(JSON.parse(raw).filter((i: CartItem) => products.some(p => p.id === i.id) || (i.name && typeof i.price === 'number')));
       const savedCode = localStorage.getItem('tannora-discount') || '';
       setDiscount(savedCode === 'TANNORA10' ? 'AESTY10' : savedCode);
     } catch {}
@@ -54,7 +57,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const discountAmount = discount === 'AESTY10' ? subtotal * 0.1 : 0;
 
   const add = useCallback((p: Product, qty = 1, color?: string, size = 'M', openDrawer = true) => {
-    const item: CartItem = { id: p.id, qty, color: color || p.swatches[0], size };
+    const item: CartItem = { id: p.id, qty, color: color || p.swatches[0], size, name: p.name, price: p.price, img: p.img, slug: productSlug(p) };
     setCart(c => {
       const f = c.find(i => cartKey(i) === cartKey(item));
       return f ? c.map(i => cartKey(i) === cartKey(item) ? { ...i, qty: i.qty + qty } : i) : [...c, item];

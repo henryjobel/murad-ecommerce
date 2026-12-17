@@ -3,16 +3,17 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { collectionBySlug, colorName, money, productSlug, products, styles, type Product } from './data';
+import { collectionBySlug, colorName, money, productSlug, products as staticProducts, styles, type Product } from './data';
 import { PageShell, ProductCard, Reveal, SectionTitle, ease, useShop } from './shop';
 
-export default function ProductDetail({ product }: { product: Product }) {
+export default function ProductDetail({ product, allProducts }: { product: Product; allProducts?: Product[] }) {
+  const products = allProducts?.length ? allProducts : staticProducts;
   const { add } = useShop();
   const router = useRouter();
   const gallery = useMemo(() => {
     const others = products.filter(p => p.id !== product.id).slice(0, 2).map(p => p.img);
     return [product.img, product.img2, ...others];
-  }, [product]);
+  }, [product, products]);
   const [active, setActive] = useState(0);
   const [color, setColor] = useState(0);
   const [size, setSize] = useState('M');
