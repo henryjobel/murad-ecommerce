@@ -9,8 +9,8 @@ body{background:#fff;color:#111;font-family:'Jost',sans-serif;font-weight:500;-w
 .font-display{font-family:'Italiana','Playfair Display',serif}
 .font-accent{font-family:'Cormorant Garamond',serif;font-style:italic}
 .ui{font-family:'Jost',sans-serif;text-transform:uppercase;letter-spacing:.02em;font-weight:600}
-.h2{font-family:'Playfair Display',serif;text-transform:uppercase;letter-spacing:0;font-weight:600;font-size:clamp(28px,2.4vw,46px);line-height:1.15}
-.sub{font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.01em;color:#111}
+.h2{font-family:'Playfair Display',serif;text-transform:uppercase;letter-spacing:0;font-weight:600;font-size:clamp(30px,2.9vw,44px);line-height:1.15}
+.sub{font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:#555}
 .no-scrollbar::-webkit-scrollbar{display:none}
 .no-scrollbar{scrollbar-width:none}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
