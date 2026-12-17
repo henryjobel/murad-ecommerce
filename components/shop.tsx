@@ -6,7 +6,9 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { colorName, models, money, productSlug, products, type Product } from './data';
 
 export const ease = [0.22, 1, 0.36, 1] as const;
-export const FREE_SHIPPING_THRESHOLD = 900;
+export const FREE_SHIPPING_THRESHOLD = 5000;
+export const STANDARD_SHIPPING = 120;
+export const EXPRESS_SHIPPING = 240;
 
 export type CartItem = { id: string; qty: number; color: string; size: string };
 export const cartKey = (i: CartItem) => `${i.id}|${i.color}|${i.size}`;
@@ -216,7 +218,7 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
               ))}
             </div>
             <div className="border-t border-[#E6E6E6] overflow-hidden py-3"><div className="flex whitespace-nowrap animate-marquee text-[13px] font-medium uppercase tracking-[.08em]">
-              {[0, 1].map(k => <span key={k} className="flex">{Array.from({ length: 6 }).map((_, i) => <span key={i} className="mx-10">✦ Free Shipping&nbsp;&nbsp;✦ Easy Returns&nbsp;&nbsp;✦ Secure Payment</span>)}</span>)}
+              {[0, 1].map(k => <span key={k} className="flex">{Array.from({ length: 6 }).map((_, i) => <span key={i} className="mx-10">✦ Free Shipping Over ৳5,000&nbsp;&nbsp;✦ Easy Returns&nbsp;&nbsp;✦ Secure Payment</span>)}</span>)}
             </div></div>
           </motion.div>
         )}
@@ -282,7 +284,7 @@ export function Footer() {
         ))}
         <div className="md:col-span-3">
           <h4 className="font-serif-d uppercase text-[24px] mb-5">Contact Us</h4>
-          <p className="text-[15px] font-normal uppercase leading-[2.2]">23 Main Street 2, Apt 18 New York<br />United States<br />+1 555-123-4567<br />hello@example.com</p>
+          <p className="text-[15px] font-normal uppercase leading-[2.2]">Dhaka<br />Bangladesh<br />+880 1XXX-XXXXXX<br />hello@example.com</p>
           <button className="mt-5 bg-white text-black text-[13px] font-semibold uppercase tracking-[.08em] px-7 py-3 hover:bg-beige transition">Find Us</button>
         </div>
       </div>
@@ -291,8 +293,8 @@ export function Footer() {
         className="font-display uppercase text-center leading-[0.8] whitespace-nowrap select-none">Tannora</motion.h2>
       <div className="border-t border-white/15 px-5 md:px-8 pt-5 pb-8 flex flex-wrap gap-4 items-center justify-between text-[13px] font-medium uppercase">
         <span>© 2026 Tannora. All rights reserved.</span>
-        <span className="flex items-center gap-3"><span>United Kingdom</span><span className="text-white/40">|</span><span>GBP £ ⌄</span><span className="text-white/40">|</span><span>English ⌄</span></span>
-        <span className="flex flex-wrap gap-2">{['VISA', 'Mastercard', 'AMEX', 'PayPal', 'Diners', 'Discover'].map(pay => <span key={pay} className="bg-white text-black text-[10px] font-bold px-2 py-1">{pay}</span>)}</span>
+        <span className="flex items-center gap-3"><span>Bangladesh</span><span className="text-white/40">|</span><span>BDT ৳ ⌄</span><span className="text-white/40">|</span><span>English ⌄</span></span>
+        <span className="flex flex-wrap gap-2">{['bKash', 'Nagad', 'COD', 'VISA', 'Mastercard', 'AMEX'].map(pay => <span key={pay} className="bg-white text-black text-[10px] font-bold px-2 py-1">{pay}</span>)}</span>
       </div>
     </footer>
   );
@@ -340,7 +342,7 @@ function QuickView() {
                   : <button onClick={() => add(quick, qty, quick.swatches[qColor], qSize)} className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.1em] rounded-full hover:bg-black/80 transition">Add to Cart</button>}
               </div>
               <Link href={`/products/${productSlug(quick)}`} onClick={closeQuick} className="text-[13px] font-semibold uppercase tracking-[.08em] link-underline self-start mt-6">View Full Details</Link>
-              <p className="text-[13px] text-[#666] mt-4">Free shipping over £900 · 30-day returns</p>
+              <p className="text-[13px] text-[#666] mt-4">Free shipping over ৳5,000 · 30-day returns</p>
             </div>
           </motion.div>
         </motion.div>

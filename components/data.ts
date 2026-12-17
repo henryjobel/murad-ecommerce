@@ -8,26 +8,26 @@ export type Product = {
 };
 
 export const products: Product[] = [
-  { id:'p1', name:'Mini Bolide Women Bag', price:200, img:p(8396731), img2:p(8006405), swatches:['#8a6f5c','#111','#d8ccbc'], desc:'Structured mini bowler in smooth leather with a soft sheen and a surprisingly roomy interior for daily essentials.' },
-  { id:'p2', name:'Chain Bowler Bag', price:160, img:u('1548036328-c9fa89d128fa'), img2:p(19354497), swatches:['#5b2a2a','#111'], desc:'An everyday bowler finished with chain detail, made to carry you from desk to dinner.' },
-  { id:'p3', name:'Camel Suede Medium Flap', price:383, img:p(8006405), img2:p(8989582), swatches:['#c19a6b','#efe6da'], desc:'Camel suede flap bag with a plush hand-feel, magnetic closure and a softly structured silhouette.' },
-  { id:'p4', name:'Lambskin Belt Bag', price:200, img:p(27835299), img2:p(8396731), swatches:['#fff','#e8dccb','#111'], desc:'Feather-light lambskin belt bag for hands-free days, with a fine-grain finish.' },
-  { id:'p5', name:'Drawstring Tassel Bag', price:479, img:p(5689076), img2:p(1152077), swatches:['#f4f2ef','#cdbba4'], desc:'Soft drawstring silhouette finished with hand-knotted tassels and a suede-lined interior.' },
-  { id:'p6', name:'Scott Tan Leather Bag', price:399, img:p(5717985), img2:p(33475810), swatches:['#b07d4f','#111'], desc:'Sculpted saddle shape in vegetable-tanned leather that deepens beautifully with wear.' },
-  { id:'p7', name:'Gold Hardware Bag', price:343, compare:399, badge:'14% OFF', countdown:true, img:p(33475810), img2:p(5717985), swatches:['#d8b48f','#111','#fff'], desc:'A generous carry-all with polished gold hardware, interior pocket and suede lining.' },
-  { id:'p8', name:'Chain Around Hobo', price:335, compare:439, badge:'24% OFF', img:u('1590739225287-bd31519780c3'), img2:p(23440284), swatches:['#efe6da','#111'], desc:'Slouchy hobo wrapped in a delicate chain strap, relaxed yet refined.' },
-  { id:'p9', name:'Shearling Check Flap Bag', price:280, img:p(8989582), img2:p(8006405), swatches:['#e6c9b8','#111'], desc:'Cozy shearling check with a structured top handle and magnetic flap.' },
-  { id:'p10', name:'Classic Jumbo Flap Bag', price:272, countdown:true, img:p(19354620), img2:p(19354497), swatches:['#f3d9d7','#fff','#111'], desc:'Quilted jumbo flap — an icon for every wardrobe, day to evening.' },
-  { id:'p11', name:'Light Pink Chain Flap', price:240, img:u('1566150905458-1bf1fc113f0d'), img2:p(8762159), swatches:['#f6d7da','#efe6da'], desc:'Blush chain flap with turn-lock detail and a soft, padded body.' },
-  { id:'p12', name:'Leather Palladium Bag', price:256, img:u('1590874103328-eac38a683ce7'), img2:p(1152077), swatches:['#8a6f5c','#111'], desc:'Minimal palladium-finish bag with clean architectural lines.' },
-  { id:'p13', name:'Hoop Handle Cream Bag', price:310, img:u('1606522754091-a3bbf9ad4cb3'), img2:p(8396731), swatches:['#efe6da','#111'], desc:'Cream top-handle bag with sculptural hardware and a clean, modern profile.' },
-  { id:'p14', name:'Diamond Box Bag', price:365, img:p(6044266), img2:u('1548036328-c9fa89d128fa'), swatches:['#2a211c','#8a6f5c'], desc:'Structured evening box bag with a polished frame handle.' },
-  { id:'p15', name:'Floral Top Handle Bag', price:295, img:u('1591561954557-26941169b49e'), img2:p(8989582), swatches:['#e8dccb','#a63a2e'], desc:'Romantic floral top-handle bag, finished with polished clasp detail.' },
-  { id:'p16', name:'Printed Flap Bag', price:275, img:u('1591561954555-607968c989ab'), img2:p(8006405), swatches:['#d8ccbc','#111'], desc:'Artful printed flap with a statement ring clasp.' },
-  { id:'p17', name:'Evercolor Tote Bag', price:420, img:u('1614179689702-355944cd0918'), img2:p(5999943), swatches:['#111','#8a6f5c'], desc:'Architectural tote that holds a laptop, notebook and everything in between.' },
-  { id:'p18', name:'Lime Mini Bag', price:180, soldOut:true, badge:'SOLD OUT', img:u('1587467512961-120760940315'), img2:p(27835299), swatches:['#c9d66b','#fff'], desc:'A playful mini in fresh lime — join the waitlist for the next drop.' },
-  { id:'p19', name:'Ruby Top Handle Bag', price:290, compare:360, badge:'19% OFF', img:u('1584917865442-de89df76afd3'), img2:p(23440284), swatches:['#a63a2e','#111'], desc:'A confident top-handle silhouette in rich ruby leather.' },
-  { id:'p20', name:'Tannora Gift Card', price:100, giftCard:true, img:p(9218538), img2:p(8396731), swatches:['#111','#d8ccbc'], desc:'Give the gift of choice — delivered by email, redeemable on any piece.' },
+  { id:'p1', name:'Mini Bolide Women Bag', price:2000, img:p(8396731), img2:p(8006405), swatches:['#8a6f5c','#111','#d8ccbc'], desc:'Structured mini bowler in smooth leather with a soft sheen and a surprisingly roomy interior for daily essentials.' },
+  { id:'p2', name:'Chain Bowler Bag', price:1600, img:u('1548036328-c9fa89d128fa'), img2:p(19354497), swatches:['#5b2a2a','#111'], desc:'An everyday bowler finished with chain detail, made to carry you from desk to dinner.' },
+  { id:'p3', name:'Camel Suede Medium Flap', price:3850, img:p(8006405), img2:p(8989582), swatches:['#c19a6b','#efe6da'], desc:'Camel suede flap bag with a plush hand-feel, magnetic closure and a softly structured silhouette.' },
+  { id:'p4', name:'Lambskin Belt Bag', price:2000, img:p(27835299), img2:p(8396731), swatches:['#fff','#e8dccb','#111'], desc:'Feather-light lambskin belt bag for hands-free days, with a fine-grain finish.' },
+  { id:'p5', name:'Drawstring Tassel Bag', price:4800, img:p(5689076), img2:p(1152077), swatches:['#f4f2ef','#cdbba4'], desc:'Soft drawstring silhouette finished with hand-knotted tassels and a suede-lined interior.' },
+  { id:'p6', name:'Scott Tan Leather Bag', price:4000, img:p(5717985), img2:p(33475810), swatches:['#b07d4f','#111'], desc:'Sculpted saddle shape in vegetable-tanned leather that deepens beautifully with wear.' },
+  { id:'p7', name:'Gold Hardware Bag', price:3450, compare:4000, badge:'14% OFF', countdown:true, img:p(33475810), img2:p(5717985), swatches:['#d8b48f','#111','#fff'], desc:'A generous carry-all with polished gold hardware, interior pocket and suede lining.' },
+  { id:'p8', name:'Chain Around Hobo', price:3350, compare:4400, badge:'24% OFF', img:u('1590739225287-bd31519780c3'), img2:p(23440284), swatches:['#efe6da','#111'], desc:'Slouchy hobo wrapped in a delicate chain strap, relaxed yet refined.' },
+  { id:'p9', name:'Shearling Check Flap Bag', price:2800, img:p(8989582), img2:p(8006405), swatches:['#e6c9b8','#111'], desc:'Cozy shearling check with a structured top handle and magnetic flap.' },
+  { id:'p10', name:'Classic Jumbo Flap Bag', price:2700, countdown:true, img:p(19354620), img2:p(19354497), swatches:['#f3d9d7','#fff','#111'], desc:'Quilted jumbo flap — an icon for every wardrobe, day to evening.' },
+  { id:'p11', name:'Light Pink Chain Flap', price:2400, img:u('1566150905458-1bf1fc113f0d'), img2:p(8762159), swatches:['#f6d7da','#efe6da'], desc:'Blush chain flap with turn-lock detail and a soft, padded body.' },
+  { id:'p12', name:'Leather Palladium Bag', price:2550, img:u('1590874103328-eac38a683ce7'), img2:p(1152077), swatches:['#8a6f5c','#111'], desc:'Minimal palladium-finish bag with clean architectural lines.' },
+  { id:'p13', name:'Hoop Handle Cream Bag', price:3100, img:u('1606522754091-a3bbf9ad4cb3'), img2:p(8396731), swatches:['#efe6da','#111'], desc:'Cream top-handle bag with sculptural hardware and a clean, modern profile.' },
+  { id:'p14', name:'Diamond Box Bag', price:3650, img:p(6044266), img2:u('1548036328-c9fa89d128fa'), swatches:['#2a211c','#8a6f5c'], desc:'Structured evening box bag with a polished frame handle.' },
+  { id:'p15', name:'Floral Top Handle Bag', price:2950, img:u('1591561954557-26941169b49e'), img2:p(8989582), swatches:['#e8dccb','#a63a2e'], desc:'Romantic floral top-handle bag, finished with polished clasp detail.' },
+  { id:'p16', name:'Printed Flap Bag', price:2750, img:u('1591561954555-607968c989ab'), img2:p(8006405), swatches:['#d8ccbc','#111'], desc:'Artful printed flap with a statement ring clasp.' },
+  { id:'p17', name:'Evercolor Tote Bag', price:4200, img:u('1614179689702-355944cd0918'), img2:p(5999943), swatches:['#111','#8a6f5c'], desc:'Architectural tote that holds a laptop, notebook and everything in between.' },
+  { id:'p18', name:'Lime Mini Bag', price:1800, soldOut:true, badge:'SOLD OUT', img:u('1587467512961-120760940315'), img2:p(27835299), swatches:['#c9d66b','#fff'], desc:'A playful mini in fresh lime — join the waitlist for the next drop.' },
+  { id:'p19', name:'Ruby Top Handle Bag', price:2900, compare:3600, badge:'19% OFF', img:u('1584917865442-de89df76afd3'), img2:p(23440284), swatches:['#a63a2e','#111'], desc:'A confident top-handle silhouette in rich ruby leather.' },
+  { id:'p20', name:'Tannora Gift Card', price:1000, giftCard:true, img:p(9218538), img2:p(8396731), swatches:['#111','#d8ccbc'], desc:'Give the gift of choice — delivered by email, redeemable on any piece.' },
 ];
 
 export const handpickedIds = ['p8','p3','p1','p7','p5','p6','p2','p10','p9','p11','p12','p13','p14','p15','p18','p19','p20'];
@@ -79,7 +79,7 @@ export const articles = [
 export const slugify = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const productSlug = (p: Product) => slugify(p.name);
 export const productBySlug = (slug: string) => products.find(p => productSlug(p) === slug);
-export const money = (n: number) => `£${n.toFixed(2)}`;
+export const money = (n: number) => `৳${Math.round(n).toLocaleString('en-US')}`;
 export const colorNames: Record<string, string> = {
   '#111': 'Black', '#fff': 'White', '#8a6f5c': 'Taupe', '#d8ccbc': 'Beige', '#5b2a2a': 'Burgundy',
   '#c19a6b': 'Camel', '#efe6da': 'Cream', '#e8dccb': 'Sand', '#f4f2ef': 'Ivory', '#cdbba4': 'Stone',

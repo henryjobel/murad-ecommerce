@@ -7,7 +7,7 @@ White / beige editorial design with Didone serif typography, animated hero, caro
 > Change the brand name, product names, prices and images before launching the real bag business.
 
 Images are Unsplash direct URLs (images.unsplash.com), not copied from the reference theme.
-Prices shown in GBP (£) like the reference.
+Prices shown in Bangladeshi Taka (BDT ৳). Free standard shipping over ৳5,000; standard ৳120, express ৳240.
 
 ## Run
 ```bash

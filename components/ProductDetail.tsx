@@ -107,7 +107,7 @@ export default function ProductDetail({ product }: { product: Product }) {
             )}
 
             <div className="grid grid-cols-3 gap-3 mt-9 text-center">
-              {[['✦', 'Free Shipping', 'Over £900'], ['⬢', 'Secure Payment', '256-bit SSL'], ['↩', 'Easy Returns', '30 days']].map(([icon, h, s]) => (
+              {[['✦', 'Free Shipping', 'Over ৳5,000'], ['⬢', 'Secure Payment', '256-bit SSL'], ['↩', 'Easy Returns', '30 days']].map(([icon, h, s]) => (
                 <div key={h} className="border border-line py-4 px-2">
                   <p className="text-[18px]">{icon}</p>
                   <p className="text-[12px] font-semibold uppercase tracking-[.06em] mt-1">{h}</p>
@@ -124,7 +124,7 @@ export default function ProductDetail({ product }: { product: Product }) {
             <div className="mt-9 divide-y divide-line border-y border-line">
               {[
                 ['Description', `${product.desc} Premium full-grain leather, suede-lined interior with zip pocket, magnetic closure and detachable shoulder strap. Designed in our atelier for everyday luxury.`],
-                ['Shipping & Returns', 'Orders ship within 1–2 business days. Standard delivery £12 (free over £900), Express £24. 30-day returns on unused items with original packaging.'],
+                ['Shipping & Returns', 'Orders ship within 1–2 business days. Standard delivery ৳120 (free over ৳5,000), Express ৳240. Cash on Delivery available across Bangladesh. 30-day returns on unused items with original packaging.'],
                 ['Care', 'Wipe with a soft dry cloth. Condition leather every few months, store in the dust bag away from direct sunlight, and keep away from water and perfume.'],
               ].map(([h, body], i) => (
                 <div key={h}>

@@ -3,14 +3,14 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { colorName, money, productSlug, products } from '../../components/data';
-import { FREE_SHIPPING_THRESHOLD, PageShell, ProductCard, SectionTitle, cartKey, ease, itemProduct, useShop } from '../../components/shop';
+import { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING, PageShell, ProductCard, SectionTitle, cartKey, ease, itemProduct, useShop } from '../../components/shop';
 
 export default function CartPage() {
   const { cart, count, subtotal, updateQty, removeItem, discount, discountAmount, applyDiscount } = useShop();
   const [note, setNote] = useState('');
   const [code, setCode] = useState('');
   const [codeMsg, setCodeMsg] = useState('');
-  const shipping = cart.length === 0 || subtotal - discountAmount >= FREE_SHIPPING_THRESHOLD ? 0 : 12;
+  const shipping = cart.length === 0 || subtotal - discountAmount >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING;
   const total = subtotal - discountAmount + shipping;
   const related = products.filter(p => !cart.some(i => i.id === p.id) && !p.soldOut).slice(0, 4);
 
@@ -99,7 +99,7 @@ export default function CartPage() {
                     <div className="flex justify-between"><dt>Shipping</dt><dd className="font-semibold">{shipping === 0 ? 'Free' : money(shipping)}</dd></div>
                     <div className="flex justify-between border-t border-line pt-4 text-[18px]"><dt className="font-semibold uppercase text-[14px] tracking-[.06em]">Total</dt><dd className="font-bold">{money(total)}</dd></div>
                   </dl>
-                  <p className="text-[12px] text-[#666] mt-3">Free standard shipping on orders over £900. Taxes included.</p>
+                  <p className="text-[12px] text-[#666] mt-3">Free standard shipping on orders over ৳5,000. Prices in Bangladeshi Taka (BDT).</p>
                   <Link href="/checkout" className="block text-center bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] py-4 mt-7 hover:bg-black/80 transition">Check Out</Link>
                   <p className="text-center text-[12px] font-medium uppercase tracking-[.06em] text-[#666] mt-4">Secure Payment · 30-Day Returns</p>
                 </div>

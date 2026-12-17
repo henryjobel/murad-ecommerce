@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { colorName, money, productSlug } from '../../components/data';
-import { FREE_SHIPPING_THRESHOLD, cartKey, ease, itemProduct, useShop } from '../../components/shop';
+import { EXPRESS_SHIPPING, FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING, cartKey, ease, itemProduct, useShop } from '../../components/shop';
 
 type Order = { number: string; total: number; email: string; items: { name: string; qty: number; price: number; variant: string }[] };
 
@@ -13,16 +13,16 @@ const labelCls = 'block text-[12px] font-semibold uppercase tracking-[.1em] mb-2
 export default function CheckoutPage() {
   const { cart, count, subtotal, discount, discountAmount, applyDiscount, clearCart } = useShop();
   const [delivery, setDelivery] = useState<'standard' | 'express'>('standard');
-  const [payment, setPayment] = useState<'card' | 'cod'>('card');
+  const [payment, setPayment] = useState<'card' | 'cod'>('cod');
   const [code, setCode] = useState('');
   const [codeMsg, setCodeMsg] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [order, setOrder] = useState<Order | null>(null);
   const [placing, setPlacing] = useState(false);
-  const [form, setForm] = useState({ email: '', first: '', last: '', address: '', city: '', postcode: '', country: 'United Kingdom', phone: '', card: '', expiry: '', cvc: '', cardName: '' });
+  const [form, setForm] = useState({ email: '', first: '', last: '', address: '', city: '', postcode: '', country: 'Bangladesh', phone: '', card: '', expiry: '', cvc: '', cardName: '' });
 
   const freeStandard = subtotal - discountAmount >= FREE_SHIPPING_THRESHOLD;
-  const shipping = delivery === 'express' ? 24 : freeStandard ? 0 : 12;
+  const shipping = delivery === 'express' ? EXPRESS_SHIPPING : freeStandard ? 0 : STANDARD_SHIPPING;
   const total = subtotal - discountAmount + shipping;
   const set = (k: string, v: string) => { setForm(f => ({ ...f, [k]: v })); setErrors(e => ({ ...e, [k]: '' })); };
 
@@ -32,7 +32,7 @@ export default function CheckoutPage() {
   const validate = () => {
     const e: Record<string, string> = {};
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Enter a valid email address.';
-    (['first', 'last', 'address', 'city', 'postcode', 'phone'] as const).forEach(k => { if (!form[k].trim()) e[k] = 'Required.'; });
+    (['first', 'last', 'address', 'city', 'phone'] as const).forEach(k => { if (!form[k].trim()) e[k] = 'Required.'; });
     if (payment === 'card') {
       if (form.card.replace(/\s/g, '').length < 16) e.card = 'Enter the 16-digit card number.';
       if (!/^\d{2}\/\d{2}$/.test(form.expiry)) e.expiry = 'MM/YY';
@@ -116,20 +116,20 @@ export default function CheckoutPage() {
               <div><label className={labelCls}>First Name</label><input value={form.first} onChange={e => set('first', e.target.value)} className={inputCls} />{errors.first && <p className="text-sale text-[13px] mt-2">{errors.first}</p>}</div>
               <div><label className={labelCls}>Last Name</label><input value={form.last} onChange={e => set('last', e.target.value)} className={inputCls} />{errors.last && <p className="text-sale text-[13px] mt-2">{errors.last}</p>}</div>
               <div className="sm:col-span-2"><label className={labelCls}>Address</label><input value={form.address} onChange={e => set('address', e.target.value)} placeholder="Street address" className={inputCls} />{errors.address && <p className="text-sale text-[13px] mt-2">{errors.address}</p>}</div>
-              <div><label className={labelCls}>City</label><input value={form.city} onChange={e => set('city', e.target.value)} className={inputCls} />{errors.city && <p className="text-sale text-[13px] mt-2">{errors.city}</p>}</div>
-              <div><label className={labelCls}>Postcode</label><input value={form.postcode} onChange={e => set('postcode', e.target.value)} className={inputCls} />{errors.postcode && <p className="text-sale text-[13px] mt-2">{errors.postcode}</p>}</div>
+              <div><label className={labelCls}>District / City</label><input value={form.city} onChange={e => set('city', e.target.value)} placeholder="e.g. Dhaka" className={inputCls} />{errors.city && <p className="text-sale text-[13px] mt-2">{errors.city}</p>}</div>
+              <div><label className={labelCls}>Postcode (Optional)</label><input value={form.postcode} onChange={e => set('postcode', e.target.value)} placeholder="e.g. 1207" className={inputCls} /></div>
               <div><label className={labelCls}>Country</label>
                 <select value={form.country} onChange={e => set('country', e.target.value)} className={inputCls}>
-                  {['United Kingdom', 'United States', 'Canada', 'Australia', 'Bangladesh', 'India', 'Germany', 'France'].map(c => <option key={c}>{c}</option>)}
+                  {['Bangladesh'].map(c => <option key={c}>{c}</option>)}
                 </select></div>
-              <div><label className={labelCls}>Phone</label><input value={form.phone} onChange={e => set('phone', e.target.value)} placeholder="+44 ..." className={inputCls} />{errors.phone && <p className="text-sale text-[13px] mt-2">{errors.phone}</p>}</div>
+              <div><label className={labelCls}>Phone</label><input value={form.phone} onChange={e => set('phone', e.target.value)} placeholder="+8801XXXXXXXXX" className={inputCls} />{errors.phone && <p className="text-sale text-[13px] mt-2">{errors.phone}</p>}</div>
             </div>
 
             <h2 className="font-serif-d uppercase text-[22px] mt-12 mb-5">Delivery Method</h2>
             <div className="space-y-3">
               {([
-                ['standard', 'Standard Delivery', '3–5 business days', freeStandard ? 'Free' : money(12)],
-                ['express', 'Express Delivery', '1–2 business days', money(24)],
+                ['standard', 'Standard Delivery', '2–4 business days · Free over ৳5,000', freeStandard ? 'Free' : money(STANDARD_SHIPPING)],
+                ['express', 'Express Delivery', '1–2 business days', money(EXPRESS_SHIPPING)],
               ] as const).map(([v, h, s, price]) => (
                 <label key={v} className={`flex items-center gap-4 border px-5 py-4 cursor-pointer transition ${delivery === v ? 'border-black' : 'border-line hover:border-black/50'}`}>
                   <input type="radio" name="delivery" checked={delivery === v} onChange={() => setDelivery(v)} className="accent-black w-4 h-4" />
@@ -142,11 +142,15 @@ export default function CheckoutPage() {
             <h2 className="font-serif-d uppercase text-[22px] mt-12 mb-2">Payment</h2>
             <p className="text-[13px] text-[#666] mb-5">Demo checkout — no real payment is processed.</p>
             <div className="space-y-3">
+              <label className={`flex items-center gap-4 border-2 px-5 py-5 cursor-pointer transition ${payment === 'cod' ? 'border-black' : 'border-line hover:border-black/50'}`}>
+                <input type="radio" name="payment" checked={payment === 'cod'} onChange={() => setPayment('cod')} className="accent-black w-4 h-4" />
+                <span className="flex-1"><span className="block text-[15px] font-semibold uppercase tracking-[.04em]">Cash on Delivery</span><span className="text-[13px] text-[#666]">Pay in cash when your order arrives — available all over Bangladesh</span></span><span className="bg-black text-white text-[10px] font-bold uppercase tracking-[.08em] px-2 py-1">Recommended</span>
+              </label>
               <label className={`block border px-5 py-4 cursor-pointer transition ${payment === 'card' ? 'border-black' : 'border-line hover:border-black/50'}`}>
                 <span className="flex items-center gap-4">
                   <input type="radio" name="payment" checked={payment === 'card'} onChange={() => setPayment('card')} className="accent-black w-4 h-4" />
                   <span className="flex-1 text-[15px] font-semibold uppercase tracking-[.04em]">Credit / Debit Card</span>
-                  <span className="flex gap-1.5">{['VISA', 'MC', 'AMEX'].map(p => <span key={p} className="border border-line text-[9px] font-bold px-1.5 py-0.5">{p}</span>)}</span>
+                  <span className="flex gap-1.5">{['bKash', 'Nagad', 'VISA', 'MC'].map(p => <span key={p} className="border border-line text-[9px] font-bold px-1.5 py-0.5">{p}</span>)}</span>
                 </span>
                 {payment === 'card' && (
                   <span className="grid sm:grid-cols-2 gap-4 mt-5" onClick={e => e.preventDefault()}>
@@ -164,10 +168,6 @@ export default function CheckoutPage() {
                       {errors.cardName && <span className="text-sale text-[13px] mt-2 block">{errors.cardName}</span>}</span>
                   </span>
                 )}
-              </label>
-              <label className={`flex items-center gap-4 border px-5 py-4 cursor-pointer transition ${payment === 'cod' ? 'border-black' : 'border-line hover:border-black/50'}`}>
-                <input type="radio" name="payment" checked={payment === 'cod'} onChange={() => setPayment('cod')} className="accent-black w-4 h-4" />
-                <span className="flex-1"><span className="block text-[15px] font-semibold uppercase tracking-[.04em]">Cash on Delivery</span><span className="text-[13px] text-[#666]">Pay when your order arrives</span></span>
               </label>
             </div>
 
@@ -206,7 +206,7 @@ export default function CheckoutPage() {
                 <div className="flex justify-between"><dt>Subtotal</dt><dd className="font-semibold">{money(subtotal)}</dd></div>
                 {discountAmount > 0 && <div className="flex justify-between text-[#1E7B34]"><dt>Discount (TANNORA10)</dt><dd className="font-semibold">−{money(discountAmount)}</dd></div>}
                 <div className="flex justify-between"><dt>Shipping ({delivery})</dt><dd className="font-semibold">{shipping === 0 ? 'Free' : money(shipping)}</dd></div>
-                <div className="flex justify-between border-t border-line pt-4"><dt className="font-semibold uppercase text-[14px] tracking-[.06em]">Total (GBP)</dt><dd className="text-[20px] font-bold">{money(total)}</dd></div>
+                <div className="flex justify-between border-t border-line pt-4"><dt className="font-semibold uppercase text-[14px] tracking-[.06em]">Total (BDT)</dt><dd className="text-[20px] font-bold">{money(total)}</dd></div>
               </dl>
               <p className="text-center text-[12px] font-medium uppercase tracking-[.06em] text-[#666] mt-6">✦ Secure Checkout · 30-Day Returns ✦</p>
             </div>
