@@ -7,14 +7,14 @@ export type Product = {
 };
 
 export const products: Product[] = [
-  { id:'p1', name:'Mini Bolide Women Bag', price:200, compare:260, badge:'23% OFF', img:p(8396731), img2:p(8006405), swatches:['#8a6f5c','#111','#d8ccbc'], desc:'Structured mini bowler in smooth leather with a soft sheen and roomy interior.' },
+  { id:'p1', name:'Mini Bolide Women Bag', price:200, img:p(8396731), img2:p(8006405), swatches:['#8a6f5c','#111','#d8ccbc'], desc:'Structured mini bowler in smooth leather with a soft sheen and roomy interior.' },
   { id:'p2', name:'Chain Bowler Bag', price:160, img:u('1548036328-c9fa89d128fa'), img2:p(19354497), swatches:['#5b2a2a','#111'], desc:'Everyday bowler with chain detail, made to carry from desk to dinner.' },
-  { id:'p3', name:'Camel Suede Medium Flap', price:384, compare:480, badge:'SALE', img:p(8006405), img2:p(8989582), swatches:['#c19a6b','#efe6da'], desc:'Camel suede flap bag with a plush finish and magnetic closure.' },
+  { id:'p3', name:'Camel Suede Medium Flap', price:383, compare:479, badge:'20% OFF', img:p(8006405), img2:p(8989582), swatches:['#c19a6b','#efe6da'], desc:'Camel suede flap bag with a plush finish and magnetic closure.' },
   { id:'p4', name:'Lambskin Belt Bag', price:200, compare:240, badge:'17% OFF', img:p(27835299), img2:p(8396731), swatches:['#fff','#e8dccb','#111'], desc:'Feather-light lambskin belt bag for hands-free days.' },
-  { id:'p5', name:'Drawstring Tassel Bag', price:480, img:p(5689076), img2:p(33475810), swatches:['#f4f2ef','#cdbba4'], desc:'Soft drawstring silhouette finished with hand-knotted tassels.' },
-  { id:'p6', name:'Tan Leather Saddle Bag', price:400, img:p(5717985), img2:p(1152077), swatches:['#b07d4f','#111'], desc:'Sculpted saddle shape in vegetable-tanned leather.' },
-  { id:'p7', name:'Gold Hardware Tote', price:344, compare:460, badge:'25% OFF', countdown:true, img:p(33475810), img2:p(5689076), swatches:['#d8b48f','#111','#fff'], desc:'Generous tote with polished gold hardware and suede lining.' },
-  { id:'p8', name:'Chain Around Hobo', price:256, compare:320, badge:'SALE', img:u('1590739225287-bd31519780c3'), img2:p(23440284), swatches:['#efe6da','#111'], desc:'Slouchy hobo wrapped in a delicate chain strap.' },
+  { id:'p5', name:'Drawstring Tassel Bag', price:479, img:p(5689076), img2:p(33475810), swatches:['#f4f2ef','#cdbba4'], desc:'Soft drawstring silhouette finished with hand-knotted tassels.' },
+  { id:'p6', name:'Scott Tan Leather Bag', price:399, img:p(5717985), img2:p(1152077), swatches:['#b07d4f','#111'], desc:'Sculpted saddle shape in vegetable-tanned leather.' },
+  { id:'p7', name:'Gold Hardware Bag', price:343, compare:399, badge:'14% OFF', countdown:true, img:p(33475810), img2:p(5689076), swatches:['#d8b48f','#111','#fff'], desc:'Generous tote with polished gold hardware and suede lining.' },
+  { id:'p8', name:'Chain Around Hobo', price:256, compare:320, badge:'20% OFF', img:u('1590739225287-bd31519780c3'), img2:p(23440284), swatches:['#efe6da','#111'], desc:'Slouchy hobo wrapped in a delicate chain strap.' },
   { id:'p9', name:'Shearling Check Flap Bag', price:280, img:p(8989582), img2:p(8006405), swatches:['#e6c9b8','#111'], desc:'Cozy shearling check with a structured top handle.' },
   { id:'p10', name:'Classic Jumbo Flap Bag', price:272, countdown:true, img:p(19354620), img2:p(19354497), swatches:['#f3d9d7','#fff','#111'], desc:'Quilted jumbo flap, an icon for every wardrobe.' },
   { id:'p11', name:'Light Pink Chain Flap', price:240, img:u('1566150905458-1bf1fc113f0d'), img2:p(8762159), swatches:['#f6d7da','#efe6da'], desc:'Blush chain flap with turn-lock detail.' },
