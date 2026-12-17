@@ -7,14 +7,14 @@ export const metadata = { title: 'Journal — AESTY', description: 'Style inspir
 export default function BlogPage() {
   return (
     <PageShell>
-      <section className="bg-[#EFEBE4] px-5 md:px-8 py-16 md:py-20 text-center">
+      <section className="bg-[#EFEBE4] px-4 md:px-8 py-12 md:py-20 text-center">
         <nav className="text-[12px] font-semibold uppercase tracking-[.14em] text-[#666] flex justify-center gap-2">
           <Link href="/" className="hover:text-black">Home</Link><span>/</span><span className="text-black">Journal</span>
         </nav>
         <h1 className="h2 mt-5">The Art of Handbags</h1>
         <p className="text-[13px] font-semibold uppercase tracking-[.28em] text-[#666] mt-4">Where aesthetic meets everyday</p>
       </section>
-      <div className="px-5 md:px-8 py-16 max-w-[1500px] mx-auto w-full grid sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-14">
+      <div className="px-4 md:px-8 py-12 md:py-16 max-w-[1500px] mx-auto w-full grid sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-14">
         {articles.map(a => (
           <article key={a.slug} className="group">
             <Link href={`/blog/${a.slug}`} className="block overflow-hidden">

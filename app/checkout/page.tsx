@@ -7,7 +7,7 @@ import { EXPRESS_SHIPPING, FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING, cartKey, 
 
 type Order = { number: string; total: number; email: string; items: { name: string; qty: number; price: number; variant: string }[] };
 
-const inputCls = 'w-full border border-line px-4 py-3.5 outline-none focus:border-black text-[15px] font-normal bg-white';
+const inputCls = 'w-full border border-line px-4 py-3.5 outline-none focus:border-black text-[16px] md:text-[15px] font-normal bg-white min-h-[52px]';
 const labelCls = 'block text-[12px] font-semibold uppercase tracking-[.1em] mb-2';
 
 export default function CheckoutPage() {
@@ -65,9 +65,9 @@ export default function CheckoutPage() {
     <main className="overflow-x-clip bg-white text-ink min-h-screen">
       {/* Simplified checkout header */}
       <header className="border-b border-[#E6E6E6]">
-        <div className="max-w-[1300px] mx-auto px-5 md:px-8 h-[72px] flex items-center justify-between">
-          <Link href="/" className="leading-none"><span className="font-display uppercase text-[30px] md:text-[32px] tracking-[.08em] block">Aesty</span><span className="text-[9px] font-semibold uppercase tracking-[.24em] text-[#666] block mt-1">Where aesthetic meets everyday</span></Link>
-          <Link href="/cart" aria-label="Cart" className="relative">
+        <div className="max-w-[1300px] mx-auto px-4 md:px-8 h-[64px] md:h-[72px] flex items-center justify-between gap-3">
+          <Link href="/" className="leading-none"><span className="font-display uppercase text-[26px] md:text-[32px] tracking-[.08em] block">Aesty</span><span className="hidden sm:block text-[9px] font-semibold uppercase tracking-[.24em] text-[#666] mt-1">Where aesthetic meets everyday</span></Link>
+          <Link href="/cart" aria-label="Cart" className="relative w-11 h-11 grid place-items-center shrink-0">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>
             {count > 0 && <span className="absolute -top-2 -right-2 bg-black text-white text-[10px] font-bold w-[18px] h-[18px] rounded-full grid place-items-center">{count}</span>}
           </Link>
@@ -75,7 +75,7 @@ export default function CheckoutPage() {
       </header>
 
       {order ? (
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }} className="max-w-[760px] mx-auto px-5 py-20 text-center">
+        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }} className="max-w-[760px] mx-auto px-4 py-20 text-center">
           <div className="w-[76px] h-[76px] rounded-full bg-black text-white grid place-items-center mx-auto text-[30px]">✓</div>
           <h1 className="h2 mt-9">Thank You</h1>
           <p className="text-[16px] font-normal text-[#444] mt-4 leading-relaxed">
@@ -94,7 +94,7 @@ export default function CheckoutPage() {
           <Link href="/shop" className="inline-block bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] px-10 py-4 mt-10 hover:bg-black/80 transition">Continue Shopping</Link>
         </motion.div>
       ) : cart.length === 0 ? (
-        <div className="max-w-[640px] mx-auto px-5 py-24 text-center">
+        <div className="max-w-[640px] mx-auto px-4 py-24 text-center">
           <h1 className="h2">Checkout</h1>
           <p className="font-serif-d uppercase text-[24px] mt-10">Your cart is empty</p>
           <p className="text-[15px] text-[#666] mt-3">Add a bag first, then come back to checkout.</p>
@@ -102,16 +102,16 @@ export default function CheckoutPage() {
         </div>
       ) : (
         <motion.form onSubmit={placeOrder} noValidate initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }}
-          className="max-w-[1300px] mx-auto px-5 md:px-8 py-12 grid lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-7">
+          className="max-w-[1300px] mx-auto px-4 md:px-8 py-8 md:py-12 grid lg:grid-cols-12 gap-10 lg:gap-12">
+          <div className="lg:col-span-7 order-2 lg:order-1">
             <h1 className="h2">Checkout</h1>
 
-            <h2 className="font-serif-d uppercase text-[22px] mt-12 mb-5">Contact</h2>
+            <h2 className="font-serif-d uppercase text-[20px] md:text-[22px] mt-9 md:mt-12 mb-5">Contact</h2>
             <label className={labelCls} htmlFor="email">Email</label>
             <input id="email" type="email" value={form.email} onChange={e => set('email', e.target.value)} placeholder="Your email address" className={inputCls} />
             {errors.email && <p className="text-sale text-[13px] mt-2">{errors.email}</p>}
 
-            <h2 className="font-serif-d uppercase text-[22px] mt-12 mb-5">Shipping Address</h2>
+            <h2 className="font-serif-d uppercase text-[20px] md:text-[22px] mt-9 md:mt-12 mb-5">Shipping Address</h2>
             <div className="grid sm:grid-cols-2 gap-4">
               <div><label className={labelCls}>First Name</label><input value={form.first} onChange={e => set('first', e.target.value)} className={inputCls} />{errors.first && <p className="text-sale text-[13px] mt-2">{errors.first}</p>}</div>
               <div><label className={labelCls}>Last Name</label><input value={form.last} onChange={e => set('last', e.target.value)} className={inputCls} />{errors.last && <p className="text-sale text-[13px] mt-2">{errors.last}</p>}</div>
@@ -125,13 +125,13 @@ export default function CheckoutPage() {
               <div><label className={labelCls}>Phone</label><input value={form.phone} onChange={e => set('phone', e.target.value)} placeholder="01XXXXXXXXX" className={inputCls} />{errors.phone && <p className="text-sale text-[13px] mt-2">{errors.phone}</p>}</div>
             </div>
 
-            <h2 className="font-serif-d uppercase text-[22px] mt-12 mb-5">Delivery Method</h2>
+            <h2 className="font-serif-d uppercase text-[20px] md:text-[22px] mt-9 md:mt-12 mb-5">Delivery Method</h2>
             <div className="space-y-3">
               {([
                 ['standard', 'Standard Delivery', '2–4 business days · Free over ৳5,000', freeStandard ? 'Free' : money(STANDARD_SHIPPING)],
                 ['express', 'Express Delivery', '1–2 business days', money(EXPRESS_SHIPPING)],
               ] as const).map(([v, h, s, price]) => (
-                <label key={v} className={`flex items-center gap-4 border px-5 py-4 cursor-pointer transition ${delivery === v ? 'border-black' : 'border-line hover:border-black/50'}`}>
+                <label key={v} className={`flex items-center gap-4 border px-4 py-4 cursor-pointer transition ${delivery === v ? 'border-black' : 'border-line hover:border-black/50'}`}>
                   <input type="radio" name="delivery" checked={delivery === v} onChange={() => setDelivery(v)} className="accent-black w-4 h-4" />
                   <span className="flex-1"><span className="block text-[15px] font-semibold uppercase tracking-[.04em]">{h}</span><span className="text-[13px] text-[#666]">{s}</span></span>
                   <span className="font-bold">{price}</span>
@@ -139,18 +139,18 @@ export default function CheckoutPage() {
               ))}
             </div>
 
-            <h2 className="font-serif-d uppercase text-[22px] mt-12 mb-2">Payment</h2>
+            <h2 className="font-serif-d uppercase text-[20px] md:text-[22px] mt-9 md:mt-12 mb-2">Payment</h2>
             <p className="text-[13px] text-[#666] mb-5">Cash on Delivery is available nationwide. Card payment will be confirmed by our team after you place the order.</p>
             <div className="space-y-3">
-              <label className={`flex items-center gap-4 border-2 px-5 py-5 cursor-pointer transition ${payment === 'cod' ? 'border-black' : 'border-line hover:border-black/50'}`}>
+              <label className={`flex items-center gap-4 border-2 px-4 py-5 cursor-pointer transition ${payment === 'cod' ? 'border-black' : 'border-line hover:border-black/50'}`}>
                 <input type="radio" name="payment" checked={payment === 'cod'} onChange={() => setPayment('cod')} className="accent-black w-4 h-4" />
                 <span className="flex-1"><span className="block text-[15px] font-semibold uppercase tracking-[.04em]">Cash on Delivery</span><span className="text-[13px] text-[#666]">Pay in cash when your order arrives — available all over Bangladesh</span></span><span className="bg-black text-white text-[10px] font-bold uppercase tracking-[.08em] px-2 py-1">Recommended</span>
               </label>
-              <label className={`block border px-5 py-4 cursor-pointer transition ${payment === 'card' ? 'border-black' : 'border-line hover:border-black/50'}`}>
+              <label className={`block border px-4 py-4 cursor-pointer transition ${payment === 'card' ? 'border-black' : 'border-line hover:border-black/50'}`}>
                 <span className="flex items-center gap-4">
                   <input type="radio" name="payment" checked={payment === 'card'} onChange={() => setPayment('card')} className="accent-black w-4 h-4" />
                   <span className="flex-1 text-[15px] font-semibold uppercase tracking-[.04em]">Credit / Debit Card</span>
-                  <span className="flex gap-1.5">{['bKash', 'Nagad', 'VISA', 'MC'].map(p => <span key={p} className="border border-line text-[9px] font-bold px-1.5 py-0.5">{p}</span>)}</span>
+                  <span className="hidden sm:flex gap-1.5">{['bKash', 'Nagad', 'VISA', 'MC'].map(p => <span key={p} className="border border-line text-[9px] font-bold px-1.5 py-0.5">{p}</span>)}</span>
                 </span>
                 {payment === 'card' && (
                   <span className="grid sm:grid-cols-2 gap-4 mt-5" onClick={e => e.preventDefault()}>
@@ -171,14 +171,14 @@ export default function CheckoutPage() {
               </label>
             </div>
 
-            <button disabled={placing} className="w-full bg-black text-white text-[14px] font-semibold uppercase tracking-[.14em] py-5 mt-10 hover:bg-black/80 transition disabled:opacity-60">
+            <button disabled={placing} className="w-full bg-black text-white text-[14px] font-semibold uppercase tracking-[.14em] min-h-[60px] py-5 mt-10 hover:bg-black/80 transition disabled:opacity-60">
               {placing ? 'Placing Order…' : `Place Order — ${money(total)}`}
             </button>
             <Link href="/cart" className="text-[13px] font-semibold uppercase tracking-[.1em] link-underline inline-block mt-6">← Return to Cart</Link>
           </div>
 
-          <aside className="lg:col-span-5">
-            <div className="bg-backdrop border border-line p-7 lg:sticky lg:top-8">
+          <aside className="lg:col-span-5 order-1 lg:order-2">
+            <div className="bg-backdrop border border-line p-5 md:p-7 lg:sticky lg:top-8">
               <h2 className="font-serif-d uppercase text-[22px]">Order Summary ({count})</h2>
               <div className="mt-6 space-y-5">
                 {summary.map(({ item, p }) => (

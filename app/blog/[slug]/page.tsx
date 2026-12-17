@@ -17,7 +17,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const more = articles.filter(x => x.slug !== a.slug).slice(0, 3);
   return (
     <PageShell>
-      <article className="px-5 md:px-8 pt-14 pb-20 max-w-[820px] mx-auto w-full">
+      <article className="px-4 md:px-8 pt-14 pb-20 max-w-[820px] mx-auto w-full">
         <nav className="text-[12px] font-semibold uppercase tracking-[.14em] text-[#666] flex gap-2">
           <Link href="/" className="hover:text-black">Home</Link><span>/</span>
           <Link href="/blog" className="hover:text-black">Journal</Link>
@@ -34,9 +34,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <Link href="/shop" className="inline-block bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] px-12 py-4 hover:bg-black/80 transition">Shop the Collection</Link>
         </div>
       </article>
-      <section className="px-5 md:px-8 pb-24 max-w-[1300px] mx-auto w-full">
+      <section className="px-4 md:px-8 pb-24 max-w-[1300px] mx-auto w-full">
         <h2 className="h2 text-center">More from the Journal</h2>
-        <div className="grid sm:grid-cols-3 gap-x-5 gap-y-12 mt-12">
+        <div className="grid sm:grid-cols-3 gap-x-3 gap-y-9 md:gap-x-5 md:gap-y-12 mt-12">
           {more.map(m => (
             <article key={m.slug} className="group">
               <Link href={`/blog/${m.slug}`} className="block overflow-hidden">

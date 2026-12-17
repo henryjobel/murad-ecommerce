@@ -60,22 +60,22 @@ function ShopInner() {
     <div className="space-y-9">
       <div>
         <h3 className="text-[13px] font-semibold uppercase tracking-[.12em] mb-4">Collection</h3>
-        <button onClick={() => { setCollection('all'); resetVisible(); }} className={`block py-1.5 text-[15px] ${collection === 'all' ? 'font-bold underline underline-offset-4' : 'hover:opacity-60'}`}>All Bags ({products.length})</button>
+        <button onClick={() => { setCollection('all'); resetVisible(); }} className={`flex items-center min-h-[44px] md:min-h-0 md:py-1.5 text-[15px] ${collection === 'all' ? 'font-bold underline underline-offset-4' : 'hover:opacity-60'}`}>All Bags ({products.length})</button>
         {collections.map(c => (
-          <button key={c.slug} onClick={() => { setCollection(c.slug); resetVisible(); }} className={`block py-1.5 text-[15px] text-left ${collection === c.slug ? 'font-bold underline underline-offset-4' : 'hover:opacity-60'}`}>{c.name} ({collectionCount(c.slug)})</button>
+          <button key={c.slug} onClick={() => { setCollection(c.slug); resetVisible(); }} className={`flex items-center min-h-[44px] md:min-h-0 md:py-1.5 text-[15px] text-left ${collection === c.slug ? 'font-bold underline underline-offset-4' : 'hover:opacity-60'}`}>{c.name} ({collectionCount(c.slug)})</button>
         ))}
       </div>
       <div>
         <h3 className="text-[13px] font-semibold uppercase tracking-[.12em] mb-4">Style</h3>
-        <button onClick={() => { setStyle('all'); resetVisible(); }} className={`block py-1.5 text-[15px] ${style === 'all' ? 'font-bold underline underline-offset-4' : 'hover:opacity-60'}`}>All Styles</button>
+        <button onClick={() => { setStyle('all'); resetVisible(); }} className={`flex items-center min-h-[44px] md:min-h-0 md:py-1.5 text-[15px] ${style === 'all' ? 'font-bold underline underline-offset-4' : 'hover:opacity-60'}`}>All Styles</button>
         {styles.filter(s => styleCount(s.slug) > 0).map(s => (
-          <button key={s.slug} onClick={() => { setStyle(s.slug); resetVisible(); }} className={`block py-1.5 text-[15px] ${style === s.slug ? 'font-bold underline underline-offset-4' : 'hover:opacity-60'}`}>{s.name} ({styleCount(s.slug)})</button>
+          <button key={s.slug} onClick={() => { setStyle(s.slug); resetVisible(); }} className={`flex items-center min-h-[44px] md:min-h-0 md:py-1.5 text-[15px] ${style === s.slug ? 'font-bold underline underline-offset-4' : 'hover:opacity-60'}`}>{s.name} ({styleCount(s.slug)})</button>
         ))}
       </div>
       <div>
         <h3 className="text-[13px] font-semibold uppercase tracking-[.12em] mb-4">Price</h3>
         {PRICE_RANGES.map(([k]) => (
-          <label key={k} className="flex items-center gap-3 py-1.5 text-[15px] cursor-pointer">
+          <label key={k} className="flex items-center gap-3 min-h-[44px] md:min-h-0 md:py-1.5 text-[15px] cursor-pointer">
             <input type="radio" name="price" checked={priceRange === k} onChange={() => { setPriceRange(k); resetVisible(); }} className="accent-black w-4 h-4" />{rangeLabel(k)}
           </label>
         ))}
@@ -102,7 +102,7 @@ function ShopInner() {
   return (
     <div>
       {/* Header band */}
-      <section className="bg-[#EFEBE4] px-5 md:px-8 py-16 md:py-20 text-center">
+      <section className="bg-[#EFEBE4] px-4 md:px-8 py-12 md:py-20 text-center">
         <nav className="text-[12px] font-semibold uppercase tracking-[.14em] text-[#666] flex justify-center gap-2">
           <Link href="/" className="hover:text-black">Home</Link><span>/</span><span className="text-black">Shop</span>
         </nav>
@@ -111,21 +111,21 @@ function ShopInner() {
         {activeCollection && <p className="text-[16px] font-normal text-[#444] mt-4 max-w-xl mx-auto">{activeCollection.desc}</p>}
       </section>
 
-      <div className="px-5 md:px-8 py-12 max-w-[1500px] mx-auto w-full grid lg:grid-cols-[240px_1fr] gap-12">
+      <div className="px-4 md:px-8 py-8 md:py-12 max-w-[1500px] mx-auto w-full grid lg:grid-cols-[240px_1fr] gap-8 lg:gap-12">
         <aside className="hidden lg:block"><div className="sticky top-24">{filterPanel}</div></aside>
 
         <div>
           {/* Toolbar */}
-          <div className="flex flex-wrap items-center gap-4 border-y border-line py-4">
+          <div className="flex flex-wrap items-center gap-3 md:gap-4 border-y border-line py-4">
             <p className="text-[13px] font-semibold uppercase tracking-[.08em]">{list.length} {list.length === 1 ? 'Product' : 'Products'}</p>
-            <div className="flex-1 min-w-[180px] max-w-sm ml-auto relative">
+            <div className="order-3 w-full sm:order-none sm:w-auto sm:flex-1 sm:min-w-[180px] sm:max-w-sm sm:ml-auto relative">
               <input value={query} onChange={e => { setQuery(e.target.value); resetVisible(); }} placeholder="Search bags..."
-                className="w-full border border-line px-4 py-2.5 pr-10 outline-none focus:border-black text-[14px] font-normal bg-white" />
+                className="w-full border border-line px-4 py-3 pr-11 outline-none focus:border-black text-[16px] md:text-[14px] font-normal bg-white min-h-[48px]" />
               {query && <button aria-label="Clear search" onClick={() => setQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2">✕</button>}
             </div>
-            <button onClick={() => setFiltersOpen(!filtersOpen)} className="lg:hidden border border-black text-[12px] font-semibold uppercase tracking-[.1em] px-5 py-2.5">Filters {filtersOpen ? '−' : '+'}</button>
-            <label className="flex items-center gap-2 text-[13px] font-semibold uppercase">Sort
-              <select value={sort} onChange={e => setSort(e.target.value as Sort)} className="border border-line px-3 py-2.5 outline-none focus:border-black text-[13px] font-medium uppercase bg-white">
+            <button onClick={() => setFiltersOpen(!filtersOpen)} className="lg:hidden ml-auto sm:ml-0 border border-black text-[12px] font-semibold uppercase tracking-[.1em] px-5 min-h-[48px]">Filters {filtersOpen ? '−' : '+'}</button>
+            <label className="order-4 w-full sm:order-none sm:w-auto flex items-center gap-2 text-[13px] font-semibold uppercase">Sort
+              <select value={sort} onChange={e => setSort(e.target.value as Sort)} className="flex-1 sm:flex-none border border-line px-3 min-h-[48px] outline-none focus:border-black text-[16px] md:text-[13px] font-medium uppercase bg-white">
                 <option value="featured">Featured</option>
                 <option value="newest">Newest</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -144,7 +144,7 @@ function ShopInner() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 xl:grid-cols-4 gap-x-5 gap-y-12 mt-12">
+              <div className="grid grid-cols-2 xl:grid-cols-4 gap-x-3 gap-y-9 md:gap-x-5 md:gap-y-12 mt-8 md:mt-12">
                 {list.slice(0, visible).map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}
               </div>
               {visible < list.length && (

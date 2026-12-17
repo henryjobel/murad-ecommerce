@@ -3,7 +3,10 @@
 @tailwind components;
 @tailwind utilities;
 html{scroll-behavior:smooth}
-body{background:#fff;color:#111;font-family:'Jost',sans-serif;font-weight:500;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html,body{overflow-x:clip;max-width:100%}
+body{background:#fff;color:#111;font-family:'Jost',sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%}
+@media(max-width:767px){input,select,textarea{font-size:16px!important}.h2{font-size:30px}.sub{font-size:12px;line-height:1.7}}
 ::selection{background:#111;color:#fff}
 .font-serif-d{font-family:'Playfair Display',serif}
 .font-display{font-family:'Italiana','Playfair Display',serif}
