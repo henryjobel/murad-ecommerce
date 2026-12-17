@@ -1,23 +1,17 @@
-# Murad Ecommerce — Bags Store
+# TANNORA — Luxury Handbags Ecommerce
 
-Premium bags ecommerce homepage built with Next.js (App Router) + Tailwind CSS.
-Dark navy/black design with orange accents, inspired by a reference layout.
+Premium handbag ecommerce homepage built with Next.js (App Router), Tailwind CSS and Framer Motion.
+White / beige editorial design with Didone serif typography, animated hero, carousels, quick view and cart drawer.
 
-## Features
-- Hero with featured product, featured duffle row, value split section
-- Product grids with category filter tabs, ratings, color dots, sale prices
-- Categories, classic wallet section, testimonial, articles, newsletter + footer
-- Working cart drawer (add/remove/quantity, live count & total)
-- Responsive mobile menu
+> Note: "TANNORA" is a placeholder brand name matching the reference theme Henry asked to replicate.
+> Change the brand name, product names, prices and images before launching the real bag business.
 
-## Run locally
+Images are Unsplash direct URLs (images.unsplash.com), not copied from the reference theme.
+Prices shown in GBP (£) like the reference.
+
+## Run
 ```bash
 npm install
 npm run dev
 ```
-
-## Build
-```bash
-npm run build
-npm start
-```
+Build check: `npm run build`
