@@ -23,6 +23,7 @@ function ProductsInner() {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [form, setForm] = useState<Any>({ ...emptyForm });
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(0); const [dragOver, setDragOver] = useState(false); const [urlInput, setUrlInput] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
 
   const showToast = (m: string) => { setToast(m); setTimeout(() => setToast(''), 3500); };
@@ -78,6 +79,23 @@ function ProductsInner() {
     if (res.ok) load();
   };
   const set = (k: string, v: Any) => setForm((f: Any) => ({ ...f, [k]: v, ...(k === 'name' && !editingId ? { slug: slugify(v) } : {}) }));
+  const photoList: string[] = [form.image_url, ...String(form.gallery||'').split('\n')].map((x:string)=>x.trim()).filter(Boolean);
+  const setPhotos = (list: string[]) => setForm((f: Any) => ({ ...f, image_url: list[0] || '', gallery: list.slice(1).join('\n') }));
+  const uploadFiles = async (files: FileList | File[]) => {
+    const imgs = Array.from(files).filter(f => f.type.startsWith('image/'));
+    if (!imgs.length) { showToast('Please choose image files.'); return; }
+    setUploading(n => n + imgs.length);
+    const urls: string[] = [];
+    for (const f of imgs) {
+      try { const fd = new FormData(); fd.append('file', f);
+        const r = await fetch('/api/admin/upload', { method: 'POST', body: fd });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.url) urls.push(d.url); else showToast(d.error || `Upload failed: ${f.name}`);
+      } catch { showToast(`Upload failed: ${f.name}`); }
+      setUploading(n => Math.max(0, n - 1));
+    }
+    if (urls.length) { setPhotos([...photoList, ...urls]); showToast(`${urls.length} photo(s) uploaded.`); }
+  };
   const badge = (s: string) => s === 'active' ? 'bg-emerald-100 text-emerald-800' : s === 'draft' ? 'bg-amber-100 text-amber-800' : 'bg-gray-200 text-gray-700';
 
   return (
@@ -203,12 +221,44 @@ function ProductsInner() {
                   </label>
                 ))}
               </div>
-              <div className="sm:col-span-2"><label className="a-label">Main Image URL</label>
-                <div className="flex gap-3 items-start"><input className="a-input" value={form.image_url} onChange={e => set('image_url', e.target.value)} placeholder="https://… or upload →" />
-                <label className="a-btn-ghost cursor-pointer shrink-0">⬆ Upload<input type="file" accept="image/*" className="hidden" onChange={async e => { const f=e.target.files?.[0]; if(!f) return; const fd=new FormData(); fd.append('file',f); const r=await fetch('/api/admin/upload',{method:'POST',body:fd}); const d=await r.json().catch(()=>({})); if(r.ok){set('image_url',d.url);showToast('Image uploaded.');} else showToast(d.error||'Upload failed'); }} /></label>
-                {form.image_url && <img src={form.image_url} alt="" className="w-14 h-14 rounded-[10px] object-contain bg-white border" style={{ borderColor: 'var(--a-line)' }} />}</div></div>
-              <div className="sm:col-span-2"><label className="a-label">Gallery Image URLs (one per line)</label>
-                <textarea className="a-input" rows={3} value={form.gallery} onChange={e => set('gallery', e.target.value)} /></div>
+              <div className="sm:col-span-2">
+                <label className="a-label">Product Photos</label>
+                <div
+                  onDragOver={e => { e.preventDefault(); setDragOver(true); }}
+                  onDragLeave={() => setDragOver(false)}
+                  onDrop={e => { e.preventDefault(); setDragOver(false); uploadFiles(e.dataTransfer.files); }}
+                  className="rounded-[16px] border-2 border-dashed p-6 text-center transition"
+                  style={{ borderColor: dragOver ? 'var(--a-teal)' : 'var(--a-line)', background: dragOver ? 'rgba(13,148,136,.08)' : 'transparent' }}>
+                  <div className="text-[40px] leading-none mb-2">🖼️</div>
+                  <p className="font-bold text-[16px] mb-1">Drag &amp; drop product photos here</p>
+                  <p className="text-[13px] mb-4" style={{ color: 'var(--a-muted)' }}>Main photo + gallery — select multiple photos at once. First photo is the main photo.</p>
+                  <label className="a-btn cursor-pointer !px-8 !py-3.5 !text-[16px] inline-block">
+                    {uploading ? `Uploading ${uploading} photo(s)…` : '⬆ Upload Photos'}
+                    <input type="file" accept="image/*" multiple className="hidden" onChange={e => { if (e.target.files) uploadFiles(e.target.files); e.target.value=''; }} />
+                  </label>
+                </div>
+                {photoList.length > 0 && (
+                  <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 mt-4">
+                    {photoList.map((src, i) => (
+                      <div key={src + i} className="relative group">
+                        <img src={src} alt="" className="w-full h-24 rounded-[12px] object-cover bg-white border" style={{ borderColor: i===0 ? 'var(--a-teal)' : 'var(--a-line)', borderWidth: i===0 ? 2 : 1 }} />
+                        {i === 0
+                          ? <span className="absolute top-1.5 left-1.5 text-white text-[10px] font-bold px-2 py-0.5 rounded-full" style={{ background: 'var(--a-teal)' }}>MAIN</span>
+                          : <button type="button" title="Make main photo" onClick={() => setPhotos([src, ...photoList.filter((_, j) => j !== i)])} className="absolute bottom-1.5 left-1.5 bg-black/70 text-white text-[10px] font-bold px-2 py-0.5 rounded-full opacity-0 group-hover:opacity-100">Make main</button>}
+                        <button type="button" title="Remove photo" onClick={() => setPhotos(photoList.filter((_, j) => j !== i))}
+                          className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-red-600 text-white text-[13px] font-bold leading-none shadow">✕</button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <details className="mt-3">
+                  <summary className="text-[13px] font-semibold cursor-pointer" style={{ color: 'var(--a-muted)' }}>Or add photo by URL (optional)</summary>
+                  <div className="flex gap-2 mt-2">
+                    <input className="a-input" value={urlInput} onChange={e => setUrlInput(e.target.value)} placeholder="https://…" />
+                    <button type="button" className="a-btn-ghost shrink-0" onClick={() => { if (urlInput.trim()) { setPhotos([...photoList, urlInput.trim()]); setUrlInput(''); } }}>Add URL</button>
+                  </div>
+                </details>
+              </div>
               <div><label className="a-label">Colors (hex, comma separated)</label><input className="a-input" value={form.colors} onChange={e => set('colors', e.target.value)} placeholder="#111,#d8ccbc" /></div>
               <div><label className="a-label">Sizes (comma separated)</label><input className="a-input" value={form.sizes} onChange={e => set('sizes', e.target.value)} placeholder="S,M,L" /></div>
               <div className="sm:col-span-2"><label className="a-label">Description</label>
