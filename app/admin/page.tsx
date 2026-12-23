@@ -49,14 +49,17 @@ export default function Dashboard() {
   const max = Math.max(1, ...days.map((d: { total: number }) => Number(d.total)));
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
-        <div><h1 className="text-[26px] font-bold">Dashboard</h1><p style={{ color: 'var(--a-muted)' }}>Real data from your MySQL database.</p></div>
-        <Link href="/admin/products?new=1" className="a-btn">+ Add Product</Link>
+      <div className="rounded-[22px] p-6 sm:p-8 mb-6 text-white flex flex-wrap items-end justify-between gap-4" style={{ background: 'linear-gradient(120deg,#0b7a6e,#065f56 55%,#043f3a)', boxShadow: '0 24px 44px -22px rgba(6,95,86,.75)' }}>
+        <div><p className="text-[11px] font-bold uppercase tracking-[.24em] text-teal-100/80 mb-2">AESTY Lifestyle Store</p>
+        <h1 className="text-[30px] sm:text-[36px] font-bold leading-tight">Dashboard</h1>
+        <p className="text-teal-50/85 mt-1">Sales, orders and products — live from your store.</p></div>
+        <div className="flex gap-2"><Link href="/admin/orders" className="a-btn-ghost !border-white/30 !bg-white/10 !text-white">View Orders</Link>
+        <Link href="/admin/products?new=1" className="a-btn !bg-white !text-teal-900" style={{ background: '#fff' }}>+ Add Product</Link></div>
       </div>
       <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4 mb-6">
         {cards.map(([label, value, icon]) => (
-          <div key={label} className="a-card p-5 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-[12px] grid place-items-center text-[20px]" style={{ background: 'rgba(13,122,111,.12)' }}>{icon}</div>
+          <div key={label} className="a-card a-stat p-5 flex items-center gap-4">
+            <div className="w-12 h-12 rounded-[12px] grid place-items-center text-[20px]" style={{ background: 'linear-gradient(135deg,rgba(14,154,138,.18),rgba(6,95,86,.10))' }}>{icon}</div>
             <div><div className="text-[12px] uppercase tracking-[.08em] font-bold" style={{ color: 'var(--a-muted)' }}>{label}</div>
             <div className="text-[24px] font-bold leading-tight">{value}</div></div>
           </div>

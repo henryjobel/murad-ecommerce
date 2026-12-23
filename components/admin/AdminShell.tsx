@@ -3,11 +3,11 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 
-const NAV: [string, string, string][] = [
-  ['Dashboard', '/admin', '▦'], ['Products', '/admin/products', '👜'], ['Categories', '/admin/categories', '▤'],
-  ['Brands', '/admin/brands', '◆'], ['Inventory', '/admin/inventory', '▥'], ['Orders', '/admin/orders', '🧾'],
-  ['Customers', '/admin/customers', '👥'], ['Sellers', '/admin/sellers', '🏪'], ['Coupons', '/admin/coupons', '🎟'],
-  ['Banners', '/admin/banners', '🖼'], ['Messages', '/admin/messages', '✉'], ['Newsletter', '/admin/subscribers', '📧'], ['Settings', '/admin/settings', '⚙'],
+const GROUPS: [string, [string, string, string][]][] = [
+  ['Overview', [['Dashboard', '/admin', '▦']]],
+  ['Catalog', [['Products', '/admin/products', '👜'], ['Categories', '/admin/categories', '▤'], ['Brands', '/admin/brands', '◆'], ['Inventory', '/admin/inventory', '▥']]],
+  ['Sales', [['Orders', '/admin/orders', '🧾'], ['Customers', '/admin/customers', '👥'], ['Coupons', '/admin/coupons', '🎟']]],
+  ['Store', [['Sellers', '/admin/sellers', '🏪'], ['Banners', '/admin/banners', '🖼'], ['Messages', '/admin/messages', '✉'], ['Newsletter', '/admin/subscribers', '📧'], ['Settings', '/admin/settings', '⚙']]],
 ];
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
@@ -23,40 +23,48 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
   const sidebar = (
     <div className="flex flex-col h-full">
-      <Link href="/admin" className="px-5 py-5 border-b" style={{ borderColor: 'var(--a-line)' }}>
-        <div className="font-display text-[26px] tracking-[.08em]">AESTY</div>
-        <div className="text-[11px] uppercase tracking-[.14em]" style={{ color: 'var(--a-muted)' }}>Super Admin</div>
+      <Link href="/admin" className="px-6 pt-7 pb-6">
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 rounded-[14px] grid place-items-center font-display text-[22px] text-white shrink-0" style={{ background: 'linear-gradient(135deg,#0e9a8a,#065f56)' }}>A</div>
+          <div><div className="font-display text-[26px] leading-none tracking-[.08em] text-white">AESTY</div>
+          <div className="text-[10px] uppercase tracking-[.22em] mt-1" style={{ color: '#8fc4bc' }}>Super Admin</div></div>
+        </div>
       </Link>
-      <nav className="flex-1 overflow-y-auto p-3 space-y-1">
-        {NAV.map(([label, href, icon]) => {
-          const active = href === '/admin' ? pathname === '/admin' : pathname.startsWith(href);
-          return (
-            <Link key={href} href={href} onClick={() => setOpen(false)}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-[14px] font-semibold transition"
-              style={active ? { background: 'var(--a-teal)', color: '#fff' } : { color: 'var(--a-text)' }}>
-              <span className="w-5 text-center">{icon}</span>{label}
-            </Link>
-          );
-        })}
+      <nav className="flex-1 overflow-y-auto px-3 pb-3">
+        {GROUPS.map(([group, items]) => (
+          <div key={group} className="mb-4">
+            <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[.2em]" style={{ color: '#6fa79e' }}>{group}</div>
+            <div className="space-y-1">
+              {items.map(([label, href, icon]) => {
+                const active = href === '/admin' ? pathname === '/admin' : pathname.startsWith(href);
+                return (
+                  <Link key={href} href={href} onClick={() => setOpen(false)} className={`a-navlink ${active ? 'active' : ''}`}>
+                    <span className="w-5 text-center">{icon}</span>{label}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </nav>
-      <div className="p-3 border-t space-y-1" style={{ borderColor: 'var(--a-line)' }}>
-        <Link href="/" className="flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-[14px] font-semibold">↗ View Store</Link>
-        <button onClick={logout} className="w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-[14px] font-semibold text-red-600">⏻ Logout</button>
+      <div className="p-3 border-t border-white/10 space-y-1">
+        <Link href="/" className="a-navlink">↗ View Store</Link>
+        <button onClick={logout} className="a-navlink w-full text-left !text-red-300">⏻ Logout</button>
       </div>
     </div>
   );
 
   return (
     <div className={`admin ${dark ? 'dark' : ''}`}>
-      <aside className="hidden lg:block fixed inset-y-0 left-0 w-[248px] z-40" style={{ background: 'var(--a-card)', borderRight: '1px solid var(--a-line)' }}>{sidebar}</aside>
+      <aside className="a-sidebar hidden lg:block fixed inset-y-0 left-0 w-[258px] z-40">{sidebar}</aside>
       {open && (
         <div className="lg:hidden fixed inset-0 z-50">
           <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-[260px]" style={{ background: 'var(--a-card)' }}>{sidebar}</aside>
+          <aside className="a-sidebar absolute inset-y-0 left-0 w-[270px]">{sidebar}</aside>
         </div>
       )}
-      <div className="lg:pl-[248px]">
-        <header className="sticky top-0 z-30 flex items-center gap-3 px-4 sm:px-6 h-[64px] border-b backdrop-blur"
+      <div className="lg:pl-[258px]">
+        <header className="sticky top-0 z-30 flex items-center gap-3 px-4 sm:px-6 h-[70px] border-b backdrop-blur"
           style={{ background: 'color-mix(in srgb, var(--a-card) 92%, transparent)', borderColor: 'var(--a-line)' }}>
           <button className="lg:hidden a-btn-ghost !px-3" onClick={() => setOpen(true)} aria-label="Open menu">☰</button>
           <form className="flex-1 max-w-md" onSubmit={e => { e.preventDefault(); router.push(`/admin/products?q=${encodeURIComponent(search)}`); }}>
