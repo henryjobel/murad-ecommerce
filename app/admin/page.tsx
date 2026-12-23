@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { adminFetch } from '../../lib/adminFetch';
 
 const money = (n: number) => `৳${Math.round(n).toLocaleString('en-US')}`;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -9,11 +10,10 @@ export default function Dashboard() {
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
   useEffect(() => {
-    fetch('/api/admin/dashboard').then(async r => {
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok) setError(d.error || 'Could not load dashboard.');
-      setData(d);
-    }).catch(() => setError('Could not load dashboard.'));
+    adminFetch('/api/admin/dashboard').then(({ ok, data: d }) => {
+      if (!ok) setError(d.error || 'Could not load dashboard.');
+      setData(d && Object.keys(d).length ? d : { configured: false });
+    });
   }, []);
 
   if (!data) return <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">{[...Array(8)].map((_, i) => <div key={i} className="a-card h-[110px] animate-pulse" />)}</div>;

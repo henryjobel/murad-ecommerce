@@ -1,5 +1,6 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { adminFetch } from '../../lib/adminFetch';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any=any;
 const money=(n:Any)=>`৳${Math.round(Number(n||0)).toLocaleString('en-US')}`;
@@ -27,16 +28,19 @@ export default function ModulePage({module}:{module:string}){
  const [form,setForm]=useState<Any>(null); const [detail,setDetail]=useState<Any>(null);
  const [settings,setSettings]=useState<Record<string,string>>({});
  const show=(m:string)=>{setToast(m);setTimeout(()=>setToast(''),3500);};
+ const seq=useRef(0);
  const load=useCallback(async()=>{
-   setLoading(true);
+   const my=++seq.current; setLoading(true);
    const url=module==='orders'?`/api/admin/orders?q=${encodeURIComponent(q)}&status=${status}`
      :`/api/admin/modules?module=${module}&q=${encodeURIComponent(q)}&status=${status}`;
-   const r=await fetch(url); const d=await r.json().catch(()=>({})); setLoading(false);
-   if(!r.ok){setError(d.error||'Could not load.');setItems([]);return;}
-   setError(''); setItems(d.items||[]); setHistory(d.history||[]);
+   const {ok,data:d}=await adminFetch(url);
+   if(my!==seq.current) return;
+   setLoading(false);
+   if(!ok){setError(d.error||'Could not load.');setItems([]);return;}
+   setError(''); setItems(Array.isArray(d.items)?d.items:[]); setHistory(Array.isArray(d.history)?d.history:[]);
    if(module==='settings'){const s:Record<string,string>={};(d.items||[]).forEach((r:Any)=>s[r.setting_key]=r.setting_value||'');setSettings(s);}
  },[module,q,status]);
- useEffect(()=>{load();},[load]);
+ useEffect(()=>{const t=setTimeout(load,q?400:0);return ()=>clearTimeout(t);},[load,q]);
 
  const saveForm=async(e:React.FormEvent)=>{e.preventDefault();
    const r=await fetch('/api/admin/modules',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({module,...form})});
@@ -67,7 +71,7 @@ export default function ModulePage({module}:{module:string}){
    <p style={{color:'var(--a-muted)'}}>{module==='settings'?'Store, shipping and payment settings (real DB)':`${items.length} records · real database data`}</p></div>
    {cfg&&module!=='messages'&&<button className="a-btn" onClick={()=>setForm({})}>+ Add</button>}
   </div>
-  {error&&<div className="a-card p-6 mb-4"><h2 className="font-bold mb-2">Database problem</h2><p>{error}</p></div>}
+  {error&&<div className="a-card p-6 mb-4"><h2 className="font-bold mb-2">Could not load</h2><p className="mb-3">{error}</p><button className="a-btn" onClick={load}>Retry</button></div>}
 
   {module==='settings'?(
    <div className="a-card p-5 sm:p-6 max-w-[760px]">

@@ -37,12 +37,14 @@ export async function GET(req: Request) {
     if (stock === 'out') where.push('p.stock <= 0');
     if (stock === 'in') where.push('p.stock > 0');
     const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : '';
-    const totalRows = await query<{ total: number }>(`SELECT COUNT(*) AS total FROM products p ${whereSql}`, params);
+    const [totalRows, items, alerts] = await Promise.all([
+      query<{ total: number }>(`SELECT COUNT(*) AS total FROM products p ${whereSql}`, params),
+      query(`${SELECT} ${whereSql} ORDER BY ${sort} LIMIT :limit OFFSET :offset`,
+        { ...params, limit: perPage, offset: (page - 1) * perPage }),
+      query<{ low: number; out: number }>(
+        "SELECT SUM(stock>0 AND stock<=low_stock_threshold) AS `low`, SUM(stock<=0) AS `out` FROM products WHERE status='active'").catch(() => []),
+    ]);
     const total = Number(totalRows[0]?.total || 0);
-    const items = await query(`${SELECT} ${whereSql} ORDER BY ${sort} LIMIT :limit OFFSET :offset`,
-      { ...params, limit: perPage, offset: (page - 1) * perPage });
-    const alerts = await query<{ low: number; out: number }>(
-      "SELECT SUM(stock>0 AND stock<=low_stock_threshold) AS `low`, SUM(stock<=0) AS `out` FROM products WHERE status='active'");
     return NextResponse.json({ items, total, page, perPage, pages: Math.max(1, Math.ceil(total / perPage)), alerts: alerts[0] || { low: 0, out: 0 } });
   } catch (e) { return NextResponse.json({ error: dbError(e) }, { status: 500 }); }
 }

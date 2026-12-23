@@ -14,7 +14,13 @@ export function getPool(): mysql.Pool {
       user: process.env.DB_USER,
       password: process.env.DB_PASSWORD,
       waitForConnections: true,
-      connectionLimit: 10,
+      connectionLimit: 5,
+      maxIdle: 5,
+      idleTimeout: 60000,
+      queueLimit: 50,
+      connectTimeout: 5000,
+      enableKeepAlive: true,
+      keepAliveInitialDelay: 10000,
       namedPlaceholders: true,
       decimalNumbers: true,
     });
@@ -24,12 +30,12 @@ export function getPool(): mysql.Pool {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function query<T = any>(sql: string, params: Record<string, unknown> | unknown[] = {}): Promise<T[]> {
-  const [rows] = await getPool().query(sql, params as never);
+  const [rows] = await getPool().query({ sql, timeout: 8000 }, params as never);
   return rows as T[];
 }
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function execute(sql: string, params: Record<string, unknown> | unknown[] = {}): Promise<any> {
-  const [result] = await getPool().execute(sql, params as never);
+  const [result] = await getPool().execute({ sql, timeout: 8000 }, params as never);
   return result;
 }
 export async function dbHealthy(): Promise<boolean> {

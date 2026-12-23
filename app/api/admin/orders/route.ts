@@ -8,8 +8,9 @@ export async function GET(req:Request){
  if(q){where.push('(order_number LIKE :q OR customer_name LIKE :q OR customer_phone LIKE :q OR customer_email LIKE :q)');params.q=`%${q}%`;}
  if(status){where.push('status=:status');params.status=status;}
  try{
-  const items=await query(`SELECT * FROM orders ${where.length?'WHERE '+where.join(' AND '):''} ORDER BY id DESC LIMIT 200`,params);
-  const counts=await query("SELECT status,COUNT(*) AS c FROM orders GROUP BY status").catch(()=>[]);
+  const [items,counts]=await Promise.all([
+   query(`SELECT * FROM orders ${where.length?'WHERE '+where.join(' AND '):''} ORDER BY id DESC LIMIT 200`,params),
+   query("SELECT status,COUNT(*) AS c FROM orders GROUP BY status").catch(()=>[])]);
   return NextResponse.json({items,counts});
  }catch(e){return NextResponse.json({error:dbError(e)},{status:500})}
 }

@@ -1,6 +1,7 @@
 'use client';
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { adminFetch } from '../../../lib/adminFetch';
 
 const money = (n: number) => `৳${Math.round(Number(n)).toLocaleString('en-US')}`;
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -25,17 +26,18 @@ function ProductsInner() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   const showToast = (m: string) => { setToast(m); setTimeout(() => setToast(''), 3500); };
+  const seq = useRef(0);
   const load = useCallback(async () => {
-    setLoading(true);
+    const my = ++seq.current; setLoading(true);
     const u = new URLSearchParams({ page: String(page), perPage: '20', q, category, status, stock: stockFilter, sort });
-    const res = await fetch(`/api/admin/products?${u}`);
-    const d = await res.json().catch(() => ({}));
+    const { ok, data: d } = await adminFetch(`/api/admin/products?${u}`);
+    if (my !== seq.current) return;
     setLoading(false);
-    if (!res.ok) { setError(d.error || 'Could not load products.'); setItems([]); return; }
-    setError(''); setItems(d.items); setTotal(d.total); setPages(d.pages); setAlerts(d.alerts || { low: 0, out: 0 });
+    if (!ok) { setError(d.error || 'Could not load products.'); setItems([]); return; }
+    setError(''); setItems(Array.isArray(d.items) ? d.items : []); setTotal(Number(d.total || 0)); setPages(Number(d.pages || 1)); setAlerts(d.alerts || { low: 0, out: 0 });
   }, [page, q, category, status, stockFilter, sort]);
-  useEffect(() => { load(); }, [load]);
-  useEffect(() => { fetch('/api/admin/meta').then(r => r.json()).then(setMeta).catch(() => {}); }, []);
+  useEffect(() => { const t = setTimeout(load, q ? 400 : 0); return () => clearTimeout(t); }, [load, q]);
+  useEffect(() => { adminFetch('/api/admin/meta').then(({ ok, data }) => { if (ok) setMeta({ categories: data.categories || [], brands: data.brands || [], sellers: data.sellers || [] }); }); }, []);
 
   const openNew = () => { setEditingId(null); setForm({ ...emptyForm }); setFormOpen(true); };
   const openEdit = async (id: number) => {
@@ -97,8 +99,8 @@ function ProductsInner() {
           <button className="underline ml-2" onClick={() => { setStockFilter('out'); setPage(1); }}>View out</button>
         </div>
       )}
-      {error && <div className="a-card p-6 mb-4"><h2 className="font-bold text-[17px] mb-2">Database not connected</h2><p className="text-[15px]">{error}</p>
-        <p className="mt-2 text-[14px]" style={{ color: 'var(--a-muted)' }}>Steps are on the Dashboard setup card. Products will appear here after cPanel MySQL is connected and schema + seed are imported.</p></div>}
+      {error && <div className="a-card p-6 mb-4"><h2 className="font-bold text-[17px] mb-2">Could not load products</h2><p className="text-[15px] mb-3">{error}</p>
+        <button className="a-btn" onClick={load}>Retry</button></div>}
 
       <div className="a-card p-4 mb-4 grid sm:grid-cols-2 xl:grid-cols-5 gap-3">
         <input className="a-input" placeholder="Search name / SKU…" value={q} onChange={e => { setQ(e.target.value); setPage(1); }} />
