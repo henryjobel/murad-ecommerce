@@ -43,3 +43,5 @@ UPDATE products p JOIN categories c ON c.slug='shoes' SET p.category_id=c.id,p.c
  WHERE p.style IN ('heels','shoes');
 UPDATE products p JOIN categories c ON c.slug='perfume' SET p.category_id=c.id,p.collection='perfume'
  WHERE p.style IN ('perfume');
+
+UPDATE products SET description=REPLACE(description,'Sample preview product. ','') WHERE description LIKE '%Sample preview product%';
