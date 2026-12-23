@@ -8,9 +8,9 @@ import { PageShell, ProductCard, ease } from './shop';
 
 type Sort = 'featured' | 'newest' | 'price-asc' | 'price-desc' | 'name';
 const PRICE_RANGES: [string, number, number][] = [
-  ['all', 0, Infinity], ['under-2000', 0, 2000], ['2000-3000', 2000, 3000], ['3000-4000', 3000, 4000], ['over-4000', 4000, Infinity],
+  ['all', 0, Infinity], ['under-1000', 0, 1000], ['1000-2000', 1000, 2000], ['2000-3500', 2000, 3500], ['over-3500', 3500, Infinity],
 ];
-const rangeLabel = (k: string) => k === 'all' ? 'All Prices' : k === 'under-2000' ? 'Under ৳2,000' : k === 'over-4000' ? 'Over ৳4,000' : `৳${k.split('-')[0]} – ৳${k.split('-')[1]}`;
+const rangeLabel = (k: string) => k === 'all' ? 'All Prices' : k === 'under-1000' ? 'Under ৳1,000' : k === 'over-3500' ? 'Over ৳3,500' : `৳${Number(k.split('-')[0]).toLocaleString()} – ৳${Number(k.split('-')[1]).toLocaleString()}`;
 
 
 function ShopInner({ products }: { products: Product[] }) {
@@ -29,8 +29,8 @@ function ShopInner({ products }: { products: Product[] }) {
 
   const activeCollection = collection !== 'all' ? collectionBySlug(collection) : undefined;
   const heading = activeCollection ? activeCollection.name
-    : style !== 'all' ? (styles.find(s => s.slug === style)?.name || 'Shop All Bags')
-    : saleOnly ? 'Sale' : bestsellerOnly ? 'Best Sellers' : sort === 'newest' ? 'New Arrivals' : 'Shop All Bags';
+    : style !== 'all' ? (styles.find(s => s.slug === style)?.name || 'Shop All')
+    : saleOnly ? 'Sale' : bestsellerOnly ? 'Best Sellers' : sort === 'newest' ? 'New Arrivals' : 'Shop All';
 
   const list = useMemo(() => {
     const [, lo, hi] = PRICE_RANGES.find(r => r[0] === priceRange) || PRICE_RANGES[0];
@@ -59,17 +59,17 @@ function ShopInner({ products }: { products: Product[] }) {
   const filterPanel = (
     <div className="space-y-9">
       <div>
-        <h3 className="text-[13px] font-semibold uppercase tracking-[.12em] mb-4">Collection</h3>
-        <button onClick={() => { setCollection('all'); resetVisible(); }} className={`flex items-center min-h-[44px] md:min-h-0 md:py-1.5 text-[15px] ${collection === 'all' ? 'font-bold underline underline-offset-4' : 'hover:opacity-60'}`}>All Bags ({products.length})</button>
+        <h3 className="text-[13px] font-semibold uppercase tracking-[.12em] mb-4">Category</h3>
+        <button onClick={() => { setCollection('all'); resetVisible(); }} className={`flex items-center min-h-[44px] md:min-h-0 md:py-1.5 text-[15px] ${collection === 'all' ? 'font-bold underline underline-offset-4' : 'hover:opacity-60'}`}>All Products ({products.length})</button>
         {collections.map(c => (
           <button key={c.slug} onClick={() => { setCollection(c.slug); resetVisible(); }} className={`flex items-center min-h-[44px] md:min-h-0 md:py-1.5 text-[15px] text-left ${collection === c.slug ? 'font-bold underline underline-offset-4' : 'hover:opacity-60'}`}>{c.name} ({products.filter(p => p.collection === c.slug).length})</button>
         ))}
       </div>
       <div>
-        <h3 className="text-[13px] font-semibold uppercase tracking-[.12em] mb-4">Style</h3>
-        <button onClick={() => { setStyle('all'); resetVisible(); }} className={`flex items-center min-h-[44px] md:min-h-0 md:py-1.5 text-[15px] ${style === 'all' ? 'font-bold underline underline-offset-4' : 'hover:opacity-60'}`}>All Styles</button>
-        {styles.filter(s => products.filter(p => p.category === s.slug).length > 0).map(s => (
-          <button key={s.slug} onClick={() => { setStyle(s.slug); resetVisible(); }} className={`flex items-center min-h-[44px] md:min-h-0 md:py-1.5 text-[15px] ${style === s.slug ? 'font-bold underline underline-offset-4' : 'hover:opacity-60'}`}>{s.name} ({products.filter(p => p.category === s.slug).length})</button>
+        <h3 className="text-[13px] font-semibold uppercase tracking-[.12em] mb-4">Type</h3>
+        <button onClick={() => { setStyle('all'); resetVisible(); }} className={`flex items-center min-h-[44px] md:min-h-0 md:py-1.5 text-[15px] ${style === 'all' ? 'font-bold underline underline-offset-4' : 'hover:opacity-60'}`}>All Types</button>
+        {styles.filter(s => products.filter(p => p.category === s.slug && (collection === 'all' || p.collection === collection)).length > 0).map(s => (
+          <button key={s.slug} onClick={() => { setStyle(s.slug); resetVisible(); }} className={`flex items-center min-h-[44px] md:min-h-0 md:py-1.5 text-[15px] ${style === s.slug ? 'font-bold underline underline-offset-4' : 'hover:opacity-60'}`}>{s.name} ({products.filter(p => p.category === s.slug && (collection === 'all' || p.collection === collection)).length})</button>
         ))}
       </div>
       <div>
@@ -115,11 +115,17 @@ function ShopInner({ products }: { products: Product[] }) {
         <aside className="hidden lg:block"><div className="sticky top-24">{filterPanel}</div></aside>
 
         <div>
+          <div className="flex gap-2 overflow-x-auto no-scrollbar pb-4 -mx-4 px-4 md:mx-0 md:px-0">
+            <button onClick={() => { setCollection('all'); setStyle('all'); resetVisible(); }} className={`shrink-0 border px-4 min-h-[44px] text-[12px] font-semibold uppercase tracking-[.08em] transition ${collection === 'all' ? 'bg-black text-white border-black' : 'border-line hover:border-black'}`}>All</button>
+            {collections.map(c => (
+              <button key={c.slug} onClick={() => { setCollection(c.slug); setStyle('all'); resetVisible(); }} className={`shrink-0 border px-4 min-h-[44px] text-[12px] font-semibold uppercase tracking-[.08em] transition ${collection === c.slug ? 'bg-black text-white border-black' : 'border-line hover:border-black'}`}>{c.name}</button>
+            ))}
+          </div>
           {/* Toolbar */}
           <div className="flex flex-wrap items-center gap-3 md:gap-4 border-y border-line py-4">
             <p className="text-[13px] font-semibold uppercase tracking-[.08em]">{list.length} {list.length === 1 ? 'Product' : 'Products'}</p>
             <div className="order-3 w-full sm:order-none sm:w-auto sm:flex-1 sm:min-w-[180px] sm:max-w-sm sm:ml-auto relative">
-              <input value={query} onChange={e => { setQuery(e.target.value); resetVisible(); }} placeholder="Search bags..."
+              <input value={query} onChange={e => { setQuery(e.target.value); resetVisible(); }} placeholder="Search saree, jewellery, lipstick..."
                 className="w-full border border-line px-4 py-3 pr-11 outline-none focus:border-black text-[16px] md:text-[14px] font-normal bg-white min-h-[48px]" />
               {query && <button aria-label="Clear search" onClick={() => setQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2">✕</button>}
             </div>
@@ -138,8 +144,8 @@ function ShopInner({ products }: { products: Product[] }) {
 
           {list.length === 0 ? (
             <div className="text-center py-24">
-              <p className="font-serif-d uppercase text-[28px]">No bags match your filters</p>
-              <p className="text-[15px] text-[#666] mt-3">Try a different collection, style or price range.</p>
+              <p className="font-serif-d uppercase text-[28px]">No products match your filters</p>
+              <p className="text-[15px] text-[#666] mt-3">Try a different category, type or price range.</p>
               <button onClick={clear} className="bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] px-10 py-4 mt-8 hover:bg-black/80 transition">Clear Filters</button>
             </div>
           ) : (
@@ -163,5 +169,5 @@ function ShopInner({ products }: { products: Product[] }) {
 }
 
 export default function ShopClient({ products }: { products: Product[] }) {
-  return <PageShell><Suspense fallback={<div className="py-32 text-center font-serif-d uppercase text-[24px]">Loading bags…</div>}><ShopInner products={products} /></Suspense></PageShell>;
+  return <PageShell><Suspense fallback={<div className="py-32 text-center font-serif-d uppercase text-[24px]">Loading products…</div>}><ShopInner products={products} /></Suspense></PageShell>;
 }

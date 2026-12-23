@@ -36,7 +36,7 @@ export default function ProductDetail({ product, allProducts }: { product: Produ
         <nav className="text-[13px] font-medium uppercase tracking-[.04em] text-[#666] flex flex-wrap gap-2">
           <Link href="/" className="hover:text-black">Home</Link><span>/</span>
           <Link href="/shop" className="hover:text-black">Shop</Link><span>/</span>
-          <Link href={`/shop?collection=${product.collection}`} className="hover:text-black">{collectionBySlug(product.collection)?.name}</Link><span>/</span>
+          <Link href={`/shop?category=${product.collection}`} className="hover:text-black">{collectionBySlug(product.collection)?.name}</Link><span>/</span>
           <span className="text-black">{product.name}</span>
         </nav>
 
@@ -70,7 +70,7 @@ export default function ProductDetail({ product, allProducts }: { product: Produ
           <div>
             <p className="text-[13px] font-semibold uppercase tracking-[.14em] text-[#666]">Aesty</p>
             <h1 className="font-serif-d uppercase text-[28px] sm:text-[34px] md:text-[42px] leading-tight mt-2">{product.name}</h1>
-            <p className="mt-3 text-[13px] font-semibold uppercase tracking-[.12em] text-[#666]">{styles.find(st => st.slug === product.category)?.name} · Premium Leather</p>
+            <p className="mt-3 text-[13px] font-semibold uppercase tracking-[.12em] text-[#666]">{styles.find(st => st.slug === product.category)?.name} · Aesty Lifestyle</p>
             <p className="mt-5 flex items-center gap-3 flex-wrap">
               <span className="text-[26px] font-bold">{money(product.price)}</span>
               {product.compare && <span className="text-[#888] line-through text-[20px]">{money(product.compare)}</span>}
@@ -101,7 +101,7 @@ export default function ProductDetail({ product, allProducts }: { product: Produ
                 <button className="px-4 py-4" onClick={() => setQty(qty + 1)} aria-label="Increase quantity">+</button>
               </div>
               {product.soldOut
-                ? <Link href={`/shop?collection=${product.collection}`} className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] hover:bg-black/80 transition grid place-items-center">Sold Out — Shop Similar</Link>
+                ? <Link href={`/shop?category=${product.collection}`} className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] hover:bg-black/80 transition grid place-items-center">Sold Out — Shop Similar</Link>
                 : <button onClick={() => add(product, qty, product.swatches[color], size)} className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] hover:bg-black/80 transition">Add to Cart — {money(product.price * qty)}</button>}
             </div>
             {!product.soldOut && (
@@ -120,7 +120,7 @@ export default function ProductDetail({ product, allProducts }: { product: Produ
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-7 text-[13px] font-medium uppercase">
               <button onClick={share} className="link-underline">{copied ? 'Link Copied ✓' : 'Share'}</button>
-              <span className="text-[#666] normal-case tracking-normal">SKU: AES-{product.id.toUpperCase()} · Type: Handbag · Tags: Leather, Luxury</span>
+              <span className="text-[#666] normal-case tracking-normal">SKU: AES-{product.id.toUpperCase()} · Category: {collectionBySlug(product.collection)?.name}</span>
             </div>
 
             <div className="mt-9 divide-y divide-line border-y border-line">
@@ -153,7 +153,7 @@ export default function ProductDetail({ product, allProducts }: { product: Produ
           {related.map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}
         </div>
         <Reveal className="text-center mt-14">
-          <Link href="/shop" className="text-[13px] font-semibold uppercase tracking-[.1em] link-underline">View All Bags</Link>
+          <Link href="/shop" className="text-[13px] font-semibold uppercase tracking-[.1em] link-underline">View All Products</Link>
         </Reveal>
       </section>
     </PageShell>

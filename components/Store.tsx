@@ -27,8 +27,8 @@ export default function Store() {
   }, []);
   const closeNewsletter = () => { setNewsletter(false); sessionStorage.setItem('tannora-news-closed', '1'); };
   const heroSlides = [
-    { left: models.heroLeft, right: models.heroRight, product: byId('p6') },
-    { left: models.heroLeft2, right: models.heroRight2, product: byId('p1') },
+    { left: models.heroLeft, right: models.heroRight, product: byId('s1') },
+    { left: models.heroLeft2, right: models.heroRight2, product: byId('j1') },
   ];
   const lookRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: lookRef, offset: ['start end', 'end start'] });
@@ -41,8 +41,8 @@ export default function Store() {
       <section className="relative h-[100svh] min-h-[620px] lg:min-h-[760px] overflow-hidden bg-[#efedea]">
         <AnimatePresence mode="sync">
           <motion.div key={slide} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.1, ease }} className="absolute inset-0">
-            <motion.img src={heroSlides[slide].left} alt="Model with handbag" initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.15, ease }} className="absolute left-0 top-0 h-full w-1/2 object-cover object-top [filter:saturate(.82)_sepia(.12)_brightness(1.03)]" />
-            <motion.img src={heroSlides[slide].right} alt="Model with handbag" initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.3, ease }} className="absolute right-0 top-0 h-full w-1/2 object-cover object-top [filter:saturate(.82)_sepia(.12)_brightness(1.03)]" />
+            <motion.img src={heroSlides[slide].left} alt="Aesty lifestyle fashion" initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.15, ease }} className="absolute left-0 top-0 h-full w-1/2 object-cover object-top [filter:saturate(.82)_sepia(.12)_brightness(1.03)]" />
+            <motion.img src={heroSlides[slide].right} alt="Aesty lifestyle fashion" initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.3, ease }} className="absolute right-0 top-0 h-full w-1/2 object-cover object-top [filter:saturate(.82)_sepia(.12)_brightness(1.03)]" />
             <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[280px] bg-gradient-to-r from-transparent via-[#efedea]/55 to-transparent pointer-events-none" />
             <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.45, ease }}
               className="absolute left-1/2 -translate-x-1/2 top-[84px] sm:top-[96px] lg:top-[110px] w-[min(320px,78vw)] h-[400px] sm:h-[440px] lg:w-[464px] lg:h-[540px] bg-white cursor-pointer z-30 flex flex-col p-4 md:p-6 shadow-[0_24px_60px_rgba(0,0,0,0.10)]"
@@ -58,7 +58,7 @@ export default function Store() {
         </AnimatePresence>
         <p className="xl:hidden absolute top-[72px] inset-x-0 z-20 text-center text-[10px] font-semibold uppercase tracking-[.28em] text-[#333]">Where aesthetic meets everyday</p>
         <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.7, ease }} className="hidden xl:block absolute top-[110px] left-8 z-30 text-[11px] font-semibold uppercase tracking-[.32em] leading-[2.1] text-[#333]">Where aesthetic<br />meets everyday</motion.p>
-        <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.8, ease }} className="hidden xl:block absolute top-[110px] right-8 z-30 text-right text-[11px] font-semibold uppercase tracking-[.32em] leading-[2.1] text-[#333]">Luxury handbags<br />Dhaka, Bangladesh</motion.p>
+        <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.8, ease }} className="hidden xl:block absolute top-[110px] right-8 z-30 text-right text-[11px] font-semibold uppercase tracking-[.32em] leading-[2.1] text-[#333]">Lifestyle shop for women<br />Dhaka, Bangladesh</motion.p>
         <motion.h1 initial={{ y: '55%', opacity: 0.4 }} animate={{ y: '16%', opacity: 1 }} transition={{ duration: 1.15, ease }}
           style={{ fontSize: 'clamp(88px,27vw,520px)', letterSpacing: '-.02em' }}
           className="absolute bottom-0 left-0 right-0 text-center z-20 font-display uppercase leading-[0.8] whitespace-nowrap select-none pointer-events-none">Aesty</motion.h1>
@@ -67,9 +67,42 @@ export default function Store() {
         </div>
       </section>
 
-      {/* HANDPICKED — 17 products */}
+      {/* CATEGORY TILES — premium editorial mosaic */}
+      <section className="py-12 md:py-20 px-4 md:px-8 bg-[#FAF7F2]">
+        <SectionTitle title="Shop by Category" sub="Jewellery, bag, cosmetic, jama, saree — meyeder sob kichu ek jaygay" />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5 mt-9 md:mt-14 max-w-[1500px] mx-auto">
+          {categories.map((c, i) => (
+            <Reveal key={c.slug} delay={i * 0.06} className={i === 4 ? 'col-span-2 lg:col-span-2' : i >= 5 ? 'lg:col-span-1' : ''}>
+              <Link href={`/shop?category=${c.slug}`} className="group relative block overflow-hidden bg-[#EFEBE4]">
+                <img src={c.img} alt={c.name} loading="lazy" className={`w-full object-cover object-top group-hover:scale-105 transition duration-[1100ms] ${i === 4 ? 'aspect-[2/1] lg:aspect-auto lg:h-[520px]' : 'aspect-[3/4] lg:h-[520px] lg:aspect-auto'}`} />
+                <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                <span className="absolute top-4 left-4 bg-white/95 text-black text-[11px] font-bold uppercase tracking-[.14em] px-3 py-1.5">{c.items} items</span>
+                <span className="absolute inset-x-0 bottom-0 text-white p-5 md:p-7">
+                  <span className="font-serif-d uppercase text-[24px] md:text-[34px] leading-none block">{c.name}</span>
+                  <span className="hidden md:block text-[14px] font-normal text-white/85 mt-2 max-w-[320px]">{c.desc}</span>
+                  <span className="inline-flex items-center gap-2 mt-4 bg-white text-black text-[12px] font-bold uppercase tracking-[.12em] px-5 py-3 group-hover:bg-black group-hover:text-white transition">Shop Now <span aria-hidden>→</span></span>
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+          <Reveal delay={0.42}>
+            <Link href="/shop" className="group relative block overflow-hidden bg-black text-white h-full min-h-[240px]">
+              <span className="absolute inset-0 grid place-items-center text-center p-6">
+                <span>
+                  <span className="font-serif-d uppercase text-[26px] md:text-[34px] leading-tight block">Shop<br />Everything</span>
+                  <span className="text-[13px] uppercase tracking-[.14em] text-white/70 block mt-3">{products.length} products · BDT ৳</span>
+                  <span className="inline-flex mt-5 border border-white text-[12px] font-bold uppercase tracking-[.12em] px-5 py-3 group-hover:bg-white group-hover:text-black transition">View All →</span>
+                </span>
+              </span>
+            </Link>
+          </Reveal>
+        </div>
+        <p className="text-center text-[12px] font-medium uppercase tracking-[.1em] text-[#888] mt-8">Preview sample products — real photos &amp; prices coming soon</p>
+      </section>
+
+      {/* HANDPICKED — mixed categories */}
       <section id="shop" className="py-14 md:py-[96px] scroll-mt-[72px]">
-        <SectionTitle title="Handpicked Essentials" sub="Customer favorites you'll reach for every day" />
+        <SectionTitle title="Handpicked Essentials" sub="Saree, jewellery, bag, cosmetic and dress — customer favorites" />
         <div className="mt-8">
           <Carousel label="handpicked products">
             {handpickedIds.map((id, i) => { const p = byId(id); return <div key={id} className="w-[72vw] max-w-[320px] sm:w-[340px] lg:max-w-none lg:w-[calc((100%-60px)/4)] shrink-0 snap-start"><ProductCard p={p} index={i} /></div>; })}
@@ -83,12 +116,12 @@ export default function Store() {
           <Reveal className="md:col-span-3 overflow-hidden"><motion.img src={models.editorial1} alt="Editorial model" initial={{ scale: 1.12 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease }} className="w-full aspect-[3/4] object-cover object-top" /></Reveal>
           <Reveal delay={0.12} className="md:col-span-3 overflow-hidden"><motion.img src={models.editorial2} alt="Editorial model" initial={{ scale: 1.12 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease }} className="w-full aspect-[3/4] object-cover object-top" /></Reveal>
           <Reveal delay={0.2} className="col-span-2 md:col-span-6">
-            <p className="text-[13px] md:text-[15px] font-medium uppercase leading-[1.9] max-w-[520px] md:ml-auto md:text-right text-[#333]">Explore a curated collection of premium handbags crafted with exceptional attention to detail, designed for modern lifestyles. Each piece combines elegance, durability and functionality.</p>
+            <p className="text-[13px] md:text-[15px] font-medium uppercase leading-[1.9] max-w-[520px] md:ml-auto md:text-right text-[#333]">Explore Aesty lifestyle — jewellery, bags, cosmetics, dress and saree, curated for modern women in Bangladesh. One shop for her complete look, from everyday to festive.</p>
           </Reveal>
         </div>
         <div className="grid md:grid-cols-12 gap-5 items-end mt-10 md:mt-14">
           <Reveal className="md:col-span-6">
-            <h2 className="h2 max-w-[720px]">Experience the perfect blend of style, functionality, and timeless elegance luxury bags</h2>
+            <h2 className="h2 max-w-[720px]">One shop for her complete look — saree, jewellery, bag, makeup and dress</h2>
             <Link href="/about" className="text-[13px] font-medium uppercase tracking-[.08em] link-underline inline-block mt-8">Our Story</Link>
           </Reveal>
           <Reveal delay={0.15} className="md:col-span-6 overflow-hidden"><motion.img src={models.editorialTall} alt="Model with bag" initial={{ scale: 1.12 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease }} className="w-full aspect-[4/3] object-cover object-top" /></Reveal>
@@ -109,7 +142,7 @@ export default function Store() {
               : <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>}
           </button>
           <Reveal className="mt-10">
-            <p className="text-[13px] font-medium uppercase tracking-[.1em]">Behind every beautiful bag</p>
+            <p className="text-[13px] font-medium uppercase tracking-[.1em]">Behind every beautiful look</p>
             <h2 className="h2 mt-4 max-w-3xl">From thoughtful design to premium craftsmanship, discover the story</h2>
             <Link href="/blog" className="text-[13px] font-medium uppercase tracking-[.08em] link-underline inline-block mt-6">Explore More</Link>
           </Reveal>
@@ -118,7 +151,7 @@ export default function Store() {
 
       {/* CRAFTED — 14 products */}
       <section id="crafted" className="py-14 md:py-[96px] px-4 md:px-8 scroll-mt-[72px]">
-        <SectionTitle title="Crafted for Modern Women" sub="Make every outfit stand out with elegant handbags" />
+        <SectionTitle title="New Arrivals" sub="Fresh jewellery, cosmetics, saree, dress and bags" />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-9 md:gap-x-5 md:gap-y-12 mt-9 md:mt-12">
           {craftedIds.map((id, i) => <ProductCard key={id} p={byId(id)} index={i} />)}
         </div>
@@ -126,11 +159,11 @@ export default function Store() {
 
       {/* CATEGORIES */}
       <section id="journey" className="pb-14 md:pb-[96px] scroll-mt-[72px]">
-        <SectionTitle title="Designed for Every Journey" sub="From workdays to weekends, explore stylish bags" />
+        <SectionTitle title="Designed for Every Occasion" sub="Eid, Puja, wedding, office or everyday — shop by category" />
         <div className="mt-8">
           <Carousel label="categories" arrows={false}>
             {categories.map((c, i) => (
-              <motion.a key={c.name} href={`/shop?collection=${c.slug}`} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: i * 0.08, ease }} className="group shrink-0 w-[46vw] max-w-[220px] sm:w-[260px] lg:max-w-none lg:w-[calc((100%-100px)/6)] text-center snap-start">
+              <motion.a key={c.name} href={`/shop?category=${c.slug}`} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: i * 0.08, ease }} className="group shrink-0 w-[46vw] max-w-[220px] sm:w-[260px] lg:max-w-none lg:w-[calc((100%-100px)/6)] text-center snap-start">
                 <div className="bg-white aspect-square overflow-hidden p-5 md:p-8"><img src={c.img} alt={c.name} loading="lazy" draggable={false} className="w-full h-full object-contain bg-white group-hover:scale-105 transition duration-700" /></div>
                 <h3 className="font-serif-d uppercase text-[18px] mt-4 leading-tight">{c.name}</h3>
                 <p className="text-[13px] text-[#666] mt-1">{c.items} items</p>
@@ -144,7 +177,7 @@ export default function Store() {
       {/* LOOKBOOK */}
       <section ref={lookRef as any} className="pb-14 md:pb-[96px] overflow-hidden">
         <Reveal className="text-center px-4">
-          <h2 className="h2">Carry Confidence <img src={byId('p1').img} alt="" className="inline-block h-[0.85em] w-[1.4em] object-cover align-[-0.1em]" /> for the Modern Woman<br />The Modern Woman <img src={byId('p3').img} alt="" className="inline-block h-[0.85em] w-[1.4em] object-cover align-[-0.1em]" /> Iconic Handbags</h2>
+          <h2 className="h2">Complete Look <img src={byId('p1').img} alt="" className="inline-block h-[0.85em] w-[1.4em] object-cover align-[-0.1em]" /> for the Modern Woman<br />The Modern Woman <img src={byId('p3').img} alt="" className="inline-block h-[0.85em] w-[1.4em] object-cover align-[-0.1em]" /> Lifestyle Favourites</h2>
         </Reveal>
         <motion.div style={{ y: parallax }} className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5 mt-9 md:mt-12 px-4 md:px-8">
           {models.lookbook.map((src, i) => (
@@ -164,14 +197,14 @@ export default function Store() {
 
       {/* SHOPPABLE — 5 cards */}
       <section className="pb-14 md:pb-[96px]">
-        <SectionTitle title="Crafted for Every Journey" sub="Watch our featured bag from every angle" />
+        <SectionTitle title="Shop the Look" sub="Complete your outfit from head to toe" />
         <div className="mt-8">
-          <Carousel label="featured bags" arrows={false}>
+          <Carousel label="featured products" arrows={false}>
             {models.shoppable.map((src, i) => {
-              const p = [byId('p14'), byId('p2'), byId('p1'), byId('p3'), byId('p12')][i];
+              const p = [byId('s3'), byId('j2'), byId('c1'), byId('d2'), byId('p8')][i];
               return (
                 <div key={i} className="relative overflow-hidden group shrink-0 w-[72vw] max-w-[320px] sm:w-[320px] lg:max-w-none lg:w-[calc((100%-80px)/5)] snap-start">
-                  <img src={src} alt="Featured bag worn" loading="lazy" draggable={false} className="w-full aspect-[3/4] object-cover object-top group-hover:scale-105 transition duration-[1200ms]" />
+                  <img src={src} alt="Featured lifestyle look" loading="lazy" draggable={false} className="w-full aspect-[3/4] object-cover object-top group-hover:scale-105 transition duration-[1200ms]" />
                   <div className="absolute bottom-3 left-3 right-3 md:bottom-4 md:left-4 md:right-4">
                     <button onClick={() => add(p)} className="w-full bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] py-3 min-h-[44px] mb-2 opacity-100 lg:opacity-0 lg:translate-y-2 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 transition duration-300">Add to Cart</button>
                     <div className="bg-white flex items-center gap-3 p-2">
@@ -188,7 +221,7 @@ export default function Store() {
 
       {/* BLOG — 12 articles */}
       <section id="blog" className="pb-14 md:pb-[96px] scroll-mt-[72px]">
-        <SectionTitle title="The Art of Handbags" sub="Discover style inspiration, fashion tips" />
+        <SectionTitle title="The Aesty Lifestyle Journal" sub="Saree styling, makeup tips and fashion inspiration" />
         <div className="mt-8">
           <Carousel label="articles">
             {articles.map((a, i) => (

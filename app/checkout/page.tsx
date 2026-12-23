@@ -98,7 +98,7 @@ export default function CheckoutPage() {
           <h1 className="h2">Checkout</h1>
           <p className="font-serif-d uppercase text-[24px] mt-10">Your cart is empty</p>
           <p className="text-[15px] text-[#666] mt-3">Add a bag first, then come back to checkout.</p>
-          <Link href="/shop" className="inline-block bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] px-10 py-4 mt-8 hover:bg-black/80 transition">Shop All Bags</Link>
+          <Link href="/shop" className="inline-block bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] px-10 py-4 mt-8 hover:bg-black/80 transition">Continue Shopping</Link>
         </div>
       ) : (
         <motion.form onSubmit={placeOrder} noValidate initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }}

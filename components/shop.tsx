@@ -173,7 +173,7 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
   }, []);
   useEffect(() => { setMega(false); setSearch(false); setMobileMenu(false); }, [pathname]);
   const q = query.trim().toLowerCase();
-  const results = q ? products.filter(p => p.name.toLowerCase().includes(q) || 'aesty'.startsWith(q) || q === 'aesty').slice(0, 6) : [];
+  const results = q ? products.filter(p => p.name.toLowerCase().includes(q) || p.collection.includes(q) || p.category.includes(q) || p.desc.toLowerCase().includes(q)).slice(0, 6) : [];
   const solid = !transparent || scrolled || mega || search;
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 border-b border-[#E6E6E6] ${solid ? 'bg-white' : 'bg-transparent'}`} onMouseLeave={() => setMega(false)}>
@@ -201,11 +201,11 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
         {mega && !search && (
           <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35, ease }} className="hidden lg:block absolute top-full left-0 right-0 bg-white border-t border-[#E6E6E6] shadow-[0_30px_60px_rgba(0,0,0,0.08)] z-50">
             <div className="grid grid-cols-6 gap-0 px-8 py-10">
-              <div className="pr-8"><h4 className="font-serif-d uppercase text-[18px] mb-4">Shop by Style</h4>
-                <Link href="/shop" className="block text-[13px] font-medium uppercase tracking-[.02em] py-1.5 hover:opacity-60">All Bags ({products.length})</Link>
-                {styles.filter(st => styleCount(st.slug) > 0).map(st => <Link key={st.slug} href={`/shop?style=${st.slug}`} className="block text-[13px] font-medium uppercase tracking-[.02em] py-1.5 hover:opacity-60">{st.name} ({styleCount(st.slug)})</Link>)}</div>
-              <div className="border-l border-[#E6E6E6] pl-8"><h4 className="font-serif-d uppercase text-[18px] mb-4">Collections</h4>
-                {collections.map(c => <Link key={c.slug} href={`/shop?collection=${c.slug}`} className="block text-[13px] font-medium uppercase tracking-[.02em] py-1.5 hover:opacity-60">{c.name} ({collectionCount(c.slug)})</Link>)}</div>
+              <div className="pr-8"><h4 className="font-serif-d uppercase text-[18px] mb-4">Shop by Category</h4>
+                <Link href="/shop" className="block text-[13px] font-medium uppercase tracking-[.02em] py-1.5 hover:opacity-60">All Products ({products.length})</Link>
+                {collections.map(c => <Link key={c.slug} href={`/shop?category=${c.slug}`} className="block text-[13px] font-medium uppercase tracking-[.02em] py-1.5 hover:opacity-60">{c.name} ({collectionCount(c.slug)})</Link>)}</div>
+              <div className="border-l border-[#E6E6E6] pl-8"><h4 className="font-serif-d uppercase text-[18px] mb-4">Popular Types</h4>
+                {styles.filter(st => styleCount(st.slug) > 0).slice(0, 8).map(st => <Link key={st.slug} href={`/shop?style=${st.slug}`} className="block text-[13px] font-medium uppercase tracking-[.02em] py-1.5 hover:opacity-60">{st.name} ({styleCount(st.slug)})</Link>)}</div>
               <div className="border-l border-[#E6E6E6] pl-8"><h4 className="font-serif-d uppercase text-[18px] mb-4">Discover</h4>
                 <Link href="/shop?sort=newest" className="block text-[13px] font-medium uppercase tracking-[.02em] py-1.5 hover:opacity-60">New Arrivals</Link>
                 <Link href="/shop?filter=bestseller" className="block text-[13px] font-medium uppercase tracking-[.02em] py-1.5 hover:opacity-60">Best Sellers</Link>
@@ -233,7 +233,7 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
             </div>
             <p className="text-[13px] font-medium uppercase mt-7 text-[#555]">Popular Searches</p>
             <div className="flex flex-wrap gap-x-8 gap-y-2 mt-3">
-              {['Aesty', 'Tote', 'Shoulder', 'Crossbody', 'Clutch', 'Mini'].map(t => <button key={t} onClick={() => setQuery(t)} className="text-[15px] font-medium link-underline">{t}</button>)}
+              {['Saree', 'Jewellery', 'Lipstick', 'Dress', 'Bag', 'Perfume'].map(t => <button key={t} onClick={() => setQuery(t)} className="text-[15px] font-medium link-underline">{t}</button>)}
             </div>
             {query.trim() && (
               <div className="mt-7 divide-y divide-line border-t border-line">
@@ -251,9 +251,9 @@ export function Header({ transparent = false }: { transparent?: boolean }) {
         )}
         {mobileMenu && (
           <motion.nav initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="lg:hidden bg-white border-t border-line px-4 py-4 flex flex-col text-[16px] font-medium uppercase max-h-[calc(100svh-64px)] overflow-y-auto">
-            {[['Home','/'],['Shop All Bags','/shop'],['Collections','/collections'],['About','/about'],['Blog','/blog'],['Contact','/contact']].map(([l,href]) => <Link key={href} href={href} onClick={() => setMobileMenu(false)} className="flex items-center justify-between min-h-[52px] border-b border-line">{l}<span>→</span></Link>)}
-            <p className="text-[12px] font-semibold tracking-[.14em] text-[#666] mt-5 mb-1">Shop by Collection</p>
-            {collections.map(c => <Link key={c.slug} href={`/shop?collection=${c.slug}`} onClick={() => setMobileMenu(false)} className="flex items-center justify-between min-h-[48px] border-b border-line text-[15px] normal-case font-normal">{c.name}<span className="text-[#666]">({collectionCount(c.slug)})</span></Link>)}
+            {[['Home','/'],['Shop All','/shop'],['Categories','/collections'],['About','/about'],['Blog','/blog'],['Contact','/contact']].map(([l,href]) => <Link key={href} href={href} onClick={() => setMobileMenu(false)} className="flex items-center justify-between min-h-[52px] border-b border-line">{l}<span>→</span></Link>)}
+            <p className="text-[12px] font-semibold tracking-[.14em] text-[#666] mt-5 mb-1">Shop by Category</p>
+            {collections.map(c => <Link key={c.slug} href={`/shop?category=${c.slug}`} onClick={() => setMobileMenu(false)} className="flex items-center justify-between min-h-[48px] border-b border-line text-[15px] normal-case font-normal">{c.name}<span className="text-[#666]">({collectionCount(c.slug)})</span></Link>)}
             <Link href="/cart" onClick={() => setMobileMenu(false)} className="flex items-center justify-between min-h-[52px] mt-2">Cart ({count})<span>→</span></Link>
           </motion.nav>
         )}
@@ -277,7 +277,7 @@ export function Footer() {
               <button aria-label="Subscribe" className="text-[22px] w-11 h-11 grid place-items-center hover:translate-x-1 transition shrink-0">→</button>
             </form>)}
         </div>
-        {([['The Company', [['About Us', '/about'], ['Contact Us', '/contact'], ['FAQs', '/faq'], ['Privacy Policy', '/privacy'], ['Refund Policy', '/shipping-returns'], ['Terms of Service', '/terms']]], ['Shop', [['All Bags', '/shop'], ['Collections', '/collections'], ['New Arrivals', '/shop?sort=newest'], ['Best Sellers', '/shop?filter=bestseller'], ['Sale', '/shop?sale=1'], ['Gift Cards', '/shop?style=gift']]]] as [string, [string, string][]][]).map(([h, links]) => (
+        {([['The Company', [['About Us', '/about'], ['Contact Us', '/contact'], ['FAQs', '/faq'], ['Privacy Policy', '/privacy'], ['Refund Policy', '/shipping-returns'], ['Terms of Service', '/terms']]], ['Shop', [['All Products', '/shop'], ['Jewellery', '/shop?category=jewellery'], ['Bags', '/shop?category=bags'], ['Cosmetics', '/shop?category=cosmetics'], ['Dress & Jama', '/shop?category=dress'], ['Saree', '/shop?category=saree']]]] as [string, [string, string][]][]).map(([h, links]) => (
           <div key={h} className="md:col-span-2">
             <h4 className="font-serif-d uppercase text-[24px] mb-5">{h}</h4>
             {links.map(([l, href]) => <Link key={l} href={href} className="flex items-center min-h-[44px] md:min-h-0 text-[15px] font-normal uppercase md:leading-[2.2] text-white hover:opacity-60">{l}</Link>)}
@@ -328,7 +328,7 @@ function QuickView() {
             <Link href={`/products/${productSlug(quick)}`} onClick={closeQuick} className="bg-white h-[240px] sm:h-[320px] md:h-auto md:min-h-[320px] block"><img src={quick.img} alt={quick.name} className="w-full h-full object-contain bg-white p-5 md:p-10" /></Link>
             <div className="p-5 sm:p-7 md:p-10 flex flex-col justify-center">
               <h3 className="font-serif-d uppercase text-[24px] md:text-[32px] leading-tight pr-10">{quick.name}</h3>
-              <p className="mt-3 text-[13px] font-semibold uppercase tracking-[.12em] text-[#666]">Premium Leather · Crafted in Bangladesh</p>
+              <p className="mt-3 text-[13px] font-semibold uppercase tracking-[.12em] text-[#666]">Aesty Lifestyle · Dhaka, Bangladesh</p>
               <p className="mt-4"><span className="text-[20px] font-bold">{money(quick.price)}</span>{quick.compare && <span className="text-[#888] line-through ml-3 text-[17px]">{money(quick.compare)}</span>}</p>
               <p className="text-[15px] font-normal text-[#444] leading-relaxed mt-4">{quick.desc}</p>
               <p className="text-[13px] font-semibold uppercase tracking-[.1em] mt-7 mb-3">Color — {colorName(quick.swatches[qColor])}</p>

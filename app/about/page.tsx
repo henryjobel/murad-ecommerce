@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { models } from '../../components/data';
 import { H, InfoPage, P } from '../../components/info';
 
-export const metadata = { title: 'About — AESTY', description: 'Aesty: where aesthetic meets everyday. Luxury handbags crafted for modern women in Bangladesh.' };
+export const metadata = { title: 'About — AESTY', description: 'Aesty: where aesthetic meets everyday. Jewellery, bags, cosmetics, dress and saree for modern women in Bangladesh.' };
 
 export default function AboutPage() {
   return (
@@ -16,7 +16,7 @@ export default function AboutPage() {
       <H>Honest pricing in taka</H>
       <P>No imported markups, no mystery pricing. Every Aesty bag is priced in Bangladeshi taka, delivered nationwide with Cash on Delivery, free standard delivery over ৳5,000, and 30-day returns on unused items.</P>
       <div className="text-center mt-14">
-        <Link href="/shop" className="inline-block bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] px-12 py-4 hover:bg-black/80 transition">Shop All Bags</Link>
+        <Link href="/shop" className="inline-block bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] px-12 py-4 hover:bg-black/80 transition">Shop All</Link>
       </div>
     </InfoPage>
   );
