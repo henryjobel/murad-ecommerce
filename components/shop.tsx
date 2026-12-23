@@ -133,8 +133,8 @@ export function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
           <img src={p.img2} alt="" loading="lazy" draggable={false} className="absolute inset-0 w-full h-full object-contain bg-white p-5 sm:p-9 md:p-10 opacity-0 scale-[1.03] transition-all duration-300 md:group-hover:opacity-100 group-hover:scale-100" />
         </Link>
         {/* Henry's preferred quick-view bar */}
-        <button onClick={() => openQuick(p)}
-          className="absolute left-0 right-0 bottom-0 z-20 bg-black/95 text-white text-[12px] md:text-[13px] font-semibold uppercase tracking-[.14em] py-3 md:py-3.5 min-h-[44px] translate-y-0 lg:translate-y-full lg:group-hover:translate-y-0 transition-transform duration-300">
+        <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => openQuick(p)}
+          className="absolute left-0 right-0 bottom-0 z-20 bg-black/95 text-white text-[12px] md:text-[13px] font-semibold uppercase tracking-[.14em] py-3 md:py-3.5 min-h-[44px] translate-y-0 transition-transform duration-300">
           Quick View
         </button>
       </div>
@@ -143,12 +143,12 @@ export function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
         {p.soldOut ? (
           <span className="text-[13px] font-semibold uppercase whitespace-nowrap text-sale shrink-0 py-1.5">Sold Out</span>
         ) : (
-          <div className="relative md:h-6 md:min-w-[150px] md:text-right md:overflow-hidden shrink-0">
-            <div className="transition-transform duration-300 lg:group-hover:-translate-y-6">
+          <div className="relative md:min-w-[150px] md:text-right shrink-0 flex flex-col md:items-end">
+            <div className="">
               <span className="text-[15px] font-bold">{money(p.price)}</span>
               {p.compare && <span className="text-[14px] text-[#888] line-through ml-2">{money(p.compare)}</span>}
             </div>
-            <button type="button" onClick={() => add(p)} className="mt-1 min-h-[40px] text-left md:text-right text-[13px] md:text-[14px] font-semibold uppercase whitespace-nowrap md:absolute md:right-0 md:top-6 md:mt-0 md:min-h-0 transition-transform duration-300 lg:group-hover:-translate-y-6 hover:opacity-60">+ Add to Cart</button>
+            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => add(p)} className="mt-1 min-h-[44px] px-3 bg-black text-white text-left md:text-center text-[13px] md:text-[14px] font-semibold uppercase whitespace-nowrap hover:bg-black/80">+ Add to Cart</button>
           </div>
         )}
       </div>

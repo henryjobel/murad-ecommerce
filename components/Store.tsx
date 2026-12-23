@@ -206,7 +206,7 @@ export default function Store() {
                 <div key={i} className="relative overflow-hidden group shrink-0 w-[72vw] max-w-[320px] sm:w-[320px] lg:max-w-none lg:w-[calc((100%-80px)/5)] snap-start">
                   <img src={src} alt="Featured lifestyle look" loading="lazy" draggable={false} className="w-full aspect-[3/4] object-cover object-top group-hover:scale-105 transition duration-[1200ms]" />
                   <div className="absolute bottom-3 left-3 right-3 md:bottom-4 md:left-4 md:right-4">
-                    <button type="button" onClick={() => add(p)} className="w-full bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] py-3 min-h-[44px] mb-2 opacity-100 lg:opacity-0 lg:translate-y-2 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 transition duration-300">Add to Cart</button>
+                    <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => add(p)} className="w-full bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] py-3 min-h-[44px] mb-2 opacity-100 transition duration-300">Add to Cart</button>
                     <div className="bg-white flex items-center gap-3 p-2">
                       <img src={p.img} alt="" className="w-14 h-14 object-contain bg-white" />
                       <div className="flex-1 min-w-0"><p className="font-serif-d uppercase text-[14px] truncate">{p.name}</p><p className="text-[14px] font-bold">{money(p.price)}</p></div>
