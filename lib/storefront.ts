@@ -2,6 +2,35 @@ import { products as staticProducts, type Product } from '../components/data';
 import { isDbConfigured, query } from './db';
 
 /** Storefront product layer: MySQL when configured, built-in catalogue otherwise (Vercel keeps working). */
+
+// Sidebar/shop categories. Legacy bag rows carry collection values like
+// classic/timeless/premium/urban/iconic/evening (pre-lifestyle seed), which
+// never match 'bags' — normalize every DB row to a known collection slug.
+const KNOWN_COLLECTIONS = new Set(['jewellery', 'bags', 'cosmetics', 'dress', 'saree', 'shoes', 'perfume']);
+const COLLECTION_ALIASES: Record<string, string> = {
+  bag: 'bags', handbag: 'bags', handbags: 'bags',
+  jewelry: 'jewellery', jewelery: 'jewellery',
+  cosmetic: 'cosmetics', makeup: 'cosmetics',
+  jama: 'dress', dresses: 'dress', sarees: 'saree', shoe: 'shoes', perfumes: 'perfume',
+};
+const STYLE_TO_COLLECTION: Record<string, string> = {
+  necklace: 'jewellery', bracelet: 'jewellery', ring: 'jewellery', pendant: 'jewellery', earring: 'jewellery', earrings: 'jewellery',
+  tote: 'bags', shoulder: 'bags', crossbody: 'bags', 'top-handle': 'bags', flap: 'bags', mini: 'bags', clutch: 'bags', gift: 'bags',
+  makeup: 'cosmetics', lipstick: 'cosmetics', skincare: 'cosmetics',
+  gown: 'dress', midi: 'dress', wrap: 'dress', trousers: 'dress', kurti: 'dress',
+  jamdani: 'saree', silk: 'saree', festive: 'saree',
+  heels: 'shoes', perfume: 'perfume',
+};
+function normalizeCollection(r: { collection?: unknown; category_slug?: unknown; style?: unknown }): string {
+  for (const raw of [r.category_slug, r.collection]) {
+    const slug = String(raw || '').trim().toLowerCase();
+    if (KNOWN_COLLECTIONS.has(slug)) return slug;
+    if (COLLECTION_ALIASES[slug]) return COLLECTION_ALIASES[slug];
+  }
+  const style = String(r.style || r.category_slug || '').trim().toLowerCase();
+  return STYLE_TO_COLLECTION[style] || 'bags';
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapRow(r: any): Product {
   const parse = (v: unknown): string[] => {
@@ -16,7 +45,7 @@ function mapRow(r: any): Product {
     swatches: colors.length ? colors : ['#111'],
     desc: r.description || '',
     category: r.style || r.category_slug || 'shoulder',
-    collection: r.collection || 'classic',
+    collection: normalizeCollection(r),
     isNew: Boolean(r.is_new), bestseller: Boolean(r.bestseller),
     added: Number(r.id), soldOut: Number(r.stock) <= 0,
   };
