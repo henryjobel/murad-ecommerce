@@ -32,7 +32,7 @@ export default function ProductDetail({ product, allProducts }: { product: Produ
 
   return (
     <PageShell>
-      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }} className="px-4 md:px-8 pt-6 md:pt-8 pb-24 lg:pb-20 max-w-[1500px] mx-auto w-full">
+      <motion.div initial={{ y: 16 }} animate={{ y: 0 }} transition={{ duration: 0.7, ease }} className="px-4 md:px-8 pt-6 md:pt-8 pb-24 lg:pb-20 max-w-[1500px] mx-auto w-full">
         <nav className="text-[13px] font-medium uppercase tracking-[.04em] text-[#666] flex flex-wrap gap-2">
           <Link href="/" className="hover:text-black">Home</Link><span>/</span>
           <Link href="/shop" className="hover:text-black">Shop</Link><span>/</span>
@@ -102,10 +102,10 @@ export default function ProductDetail({ product, allProducts }: { product: Produ
               </div>
               {product.soldOut
                 ? <Link href={`/shop?category=${product.collection}`} className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] hover:bg-black/80 transition grid place-items-center">Sold Out — Shop Similar</Link>
-                : <button onClick={() => add(product, qty, product.swatches[color], size)} className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] hover:bg-black/80 transition">Add to Cart — {money(product.price * qty)}</button>}
+                : <button type="button" onClick={() => add(product, qty, product.swatches[color], size)} className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] hover:bg-black/80 transition">Add to Cart — {money(product.price * qty)}</button>}
             </div>
             {!product.soldOut && (
-              <button onClick={buyNow} className="w-full border border-black text-[13px] font-semibold uppercase tracking-[.12em] py-4 mt-3 hover:bg-black hover:text-white transition">Buy It Now</button>
+              <button type="button" onClick={buyNow} className="w-full border border-black text-[13px] font-semibold uppercase tracking-[.12em] py-4 mt-3 hover:bg-black hover:text-white transition">Buy It Now</button>
             )}
 
             <div className="grid grid-cols-3 gap-2 md:gap-3 mt-9 text-center">
@@ -144,7 +144,7 @@ export default function ProductDetail({ product, allProducts }: { product: Produ
       {!product.soldOut && (
         <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur border-t border-line px-4 py-3 flex items-center gap-3" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
           <div className="min-w-0"><p className="font-serif-d uppercase text-[13px] truncate">{product.name}</p><p className="text-[16px] font-bold">{money(product.price)}</p></div>
-          <button onClick={() => add(product, qty, product.swatches[color], size)} className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.1em] min-h-[52px]">Add to Cart</button>
+          <button type="button" onClick={() => add(product, qty, product.swatches[color], size)} className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.1em] min-h-[52px]">Add to Cart</button>
         </div>
       )}
       <section className="pb-14 md:pb-[96px] px-4 md:px-8 max-w-[1500px] mx-auto w-full">

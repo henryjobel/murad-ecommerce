@@ -163,7 +163,7 @@ export default function Store() {
         <div className="mt-8">
           <Carousel label="categories" arrows={false}>
             {categories.map((c, i) => (
-              <motion.a key={c.name} href={`/shop?category=${c.slug}`} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: i * 0.08, ease }} className="group shrink-0 w-[46vw] max-w-[220px] sm:w-[260px] lg:max-w-none lg:w-[calc((100%-100px)/6)] text-center snap-start">
+              <motion.a key={c.name} href={`/shop?category=${c.slug}`} initial={{ y: 20 }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: i * 0.08, ease }} className="group shrink-0 w-[46vw] max-w-[220px] sm:w-[260px] lg:max-w-none lg:w-[calc((100%-100px)/6)] text-center snap-start">
                 <div className="bg-white aspect-square overflow-hidden p-5 md:p-8"><img src={c.img} alt={c.name} loading="lazy" draggable={false} className="w-full h-full object-contain bg-white group-hover:scale-105 transition duration-700" /></div>
                 <h3 className="font-serif-d uppercase text-[18px] mt-4 leading-tight">{c.name}</h3>
                 <p className="text-[13px] text-[#666] mt-1">{c.items} items</p>
@@ -206,7 +206,7 @@ export default function Store() {
                 <div key={i} className="relative overflow-hidden group shrink-0 w-[72vw] max-w-[320px] sm:w-[320px] lg:max-w-none lg:w-[calc((100%-80px)/5)] snap-start">
                   <img src={src} alt="Featured lifestyle look" loading="lazy" draggable={false} className="w-full aspect-[3/4] object-cover object-top group-hover:scale-105 transition duration-[1200ms]" />
                   <div className="absolute bottom-3 left-3 right-3 md:bottom-4 md:left-4 md:right-4">
-                    <button onClick={() => add(p)} className="w-full bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] py-3 min-h-[44px] mb-2 opacity-100 lg:opacity-0 lg:translate-y-2 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 transition duration-300">Add to Cart</button>
+                    <button type="button" onClick={() => add(p)} className="w-full bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] py-3 min-h-[44px] mb-2 opacity-100 lg:opacity-0 lg:translate-y-2 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 transition duration-300">Add to Cart</button>
                     <div className="bg-white flex items-center gap-3 p-2">
                       <img src={p.img} alt="" className="w-14 h-14 object-contain bg-white" />
                       <div className="flex-1 min-w-0"><p className="font-serif-d uppercase text-[14px] truncate">{p.name}</p><p className="text-[14px] font-bold">{money(p.price)}</p></div>
@@ -225,7 +225,7 @@ export default function Store() {
         <div className="mt-8">
           <Carousel label="articles">
             {articles.map((a, i) => (
-              <motion.article key={a.title} initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.75, delay: (i % 3) * 0.1, ease }} className="group shrink-0 w-[82vw] max-w-[400px] sm:w-[400px] lg:max-w-none lg:w-[calc((100%-40px)/3)] snap-start">
+              <motion.article key={a.title} initial={{ y: 20 }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ duration: 0.75, delay: (i % 3) * 0.1, ease }} className="group shrink-0 w-[82vw] max-w-[400px] sm:w-[400px] lg:max-w-none lg:w-[calc((100%-40px)/3)] snap-start">
                 <Link href={`/blog/${a.slug}`} className="block overflow-hidden"><img src={a.img} alt={a.title} loading="lazy" draggable={false} className="w-full aspect-[4/3] object-cover object-top group-hover:scale-105 transition duration-[1100ms]" /></Link>
                 <h3 className="font-serif-d uppercase text-[18px] md:text-[20px] leading-snug mt-4 md:mt-5"><Link href={`/blog/${a.slug}`} className="hover:opacity-60">{a.title}</Link></h3>
                 <p className="text-[14px] font-normal text-[#666] leading-relaxed mt-3">{a.text}</p>

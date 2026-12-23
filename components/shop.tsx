@@ -43,7 +43,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem('tannora-cart');
-      if (raw) setCart(JSON.parse(raw).filter((i: CartItem) => products.some(p => p.id === i.id) || (i.name && typeof i.price === 'number')));
+      const parsed = raw ? JSON.parse(raw) : []; if (Array.isArray(parsed)) setCart(parsed.filter((i: CartItem) => products.some(p => p.id === i.id) || (i.name && typeof i.price === 'number')));
       const savedCode = localStorage.getItem('tannora-discount') || '';
       setDiscount(savedCode === 'TANNORA10' ? 'AESTY10' : savedCode);
     } catch {}
@@ -88,12 +88,12 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function Reveal({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
-  return <motion.div className={className} initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.85, delay, ease }}>{children}</motion.div>;
+  return <motion.div className={className} initial={{ y: 24 }} whileInView={{ y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.85, delay, ease }}>{children}</motion.div>;
 }
 export function SectionTitle({ title, sub }: { title: string; sub?: string }) {
   return (<div className="text-center px-4 overflow-hidden">
-    <motion.h2 initial={{ y: '110%' }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease }} className="h2">{title}</motion.h2>
-    {sub && <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="sub mt-3">{sub}</motion.p>}
+    <motion.h2 initial={{ y: '35%' }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease }} className="h2">{title}</motion.h2>
+    {sub && <motion.p initial={{ y: 10 }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="sub mt-3">{sub}</motion.p>}
   </div>);
 }
 export function Carousel({ children, className = '', arrows = true, label }: { children: React.ReactNode; className?: string; arrows?: boolean; label: string }) {
@@ -111,7 +111,7 @@ export function Carousel({ children, className = '', arrows = true, label }: { c
       <div ref={ref}
         className={`flex gap-3 md:gap-5 overflow-x-auto no-scrollbar px-4 md:px-8 cursor-grab snap-x snap-mandatory md:snap-none [touch-action:pan-x_pan-y] active:cursor-grabbing select-none ${className}`}
         onPointerDown={e => { drag.current = { x: e.clientX, sl: ref.current!.scrollLeft, moved: false }; }}
-        onPointerMove={e => { if (!drag.current || !ref.current) return; const dx = e.clientX - drag.current.x; if (Math.abs(dx) > 6) drag.current.moved = true; ref.current.scrollLeft = drag.current.sl - dx; }}
+        onPointerMove={e => { if (!drag.current || !ref.current) return; const dx = e.clientX - drag.current.x; if (Math.abs(dx) > 14) drag.current.moved = true; ref.current.scrollLeft = drag.current.sl - dx; }}
         onPointerUp={() => { setTimeout(() => { drag.current = null; }, 0); }}
         onPointerLeave={() => { drag.current = null; }}
         onClickCapture={e => { if (drag.current?.moved) { e.preventDefault(); e.stopPropagation(); } }}>
@@ -125,7 +125,7 @@ export function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
   const { add, openQuick } = useShop();
   const href = `/products/${productSlug(p)}`;
   return (
-    <motion.article initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-30px' }} transition={{ duration: 0.75, delay: (index % 4) * 0.09, ease }} className="group shrink-0 w-full">
+    <motion.article initial={{ y: 24 }} whileInView={{ y: 0 }} viewport={{ once: true, margin: '-30px' }} transition={{ duration: 0.75, delay: (index % 4) * 0.09, ease }} className="group shrink-0 w-full">
       <div className="relative bg-white aspect-square overflow-hidden">
         {p.badge && <span className="absolute top-0 left-0 z-10 bg-black text-white text-[12px] font-semibold px-2.5 py-1">{p.badge}</span>}
         <Link href={href} aria-label={p.name} className="absolute inset-0">
@@ -148,7 +148,7 @@ export function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
               <span className="text-[15px] font-bold">{money(p.price)}</span>
               {p.compare && <span className="text-[14px] text-[#888] line-through ml-2">{money(p.compare)}</span>}
             </div>
-            <button onClick={() => add(p)} className="mt-1 min-h-[40px] text-left md:text-right text-[13px] md:text-[14px] font-semibold uppercase whitespace-nowrap md:absolute md:right-0 md:top-6 md:mt-0 md:min-h-0 transition-transform duration-300 lg:group-hover:-translate-y-6 hover:opacity-60">+ Add to Cart</button>
+            <button type="button" onClick={() => add(p)} className="mt-1 min-h-[40px] text-left md:text-right text-[13px] md:text-[14px] font-semibold uppercase whitespace-nowrap md:absolute md:right-0 md:top-6 md:mt-0 md:min-h-0 transition-transform duration-300 lg:group-hover:-translate-y-6 hover:opacity-60">+ Add to Cart</button>
           </div>
         )}
       </div>
@@ -341,7 +341,7 @@ function QuickView() {
                 </div>
                 {quick.soldOut
                   ? <Link href="/shop" onClick={closeQuick} className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.1em] rounded-full hover:bg-black/80 transition grid place-items-center">Sold Out — Shop Similar</Link>
-                  : <button onClick={() => add(quick, qty, quick.swatches[qColor], qSize)} className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.1em] rounded-full hover:bg-black/80 transition">Add to Cart</button>}
+                  : <button type="button" onClick={() => add(quick, qty, quick.swatches[qColor], qSize)} className="flex-1 bg-black text-white text-[13px] font-semibold uppercase tracking-[.1em] rounded-full hover:bg-black/80 transition">Add to Cart</button>}
               </div>
               <Link href={`/products/${productSlug(quick)}`} onClick={closeQuick} className="text-[13px] font-semibold uppercase tracking-[.08em] link-underline self-start mt-6">View Full Details</Link>
               <p className="text-[13px] text-[#666] mt-4">Free shipping over ৳5,000 · 30-day returns</p>
@@ -410,7 +410,7 @@ function CartDrawer() {
                     <img src={p.img} alt={p.name} className="w-full aspect-square object-contain bg-white border border-line p-2" />
                     <p className="font-serif-d uppercase text-[12px] truncate mt-2">{p.name}</p>
                     <p className="text-[14px] font-bold mt-1">{money(p.price)}</p>
-                    <button onClick={() => add(p)} className="w-full border border-black text-[12px] font-semibold uppercase tracking-[.08em] py-2 mt-2 hover:bg-black hover:text-white transition">Add to Cart</button>
+                    <button type="button" onClick={() => add(p)} className="w-full border border-black text-[12px] font-semibold uppercase tracking-[.08em] py-2 mt-2 hover:bg-black hover:text-white transition">Add to Cart</button>
                   </div>))}
               </motion.div></div>
               <div className="mt-8 divide-y divide-line border-y border-line">
