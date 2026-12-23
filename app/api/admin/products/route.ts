@@ -42,7 +42,7 @@ export async function GET(req: Request) {
     const items = await query(`${SELECT} ${whereSql} ORDER BY ${sort} LIMIT :limit OFFSET :offset`,
       { ...params, limit: perPage, offset: (page - 1) * perPage });
     const alerts = await query<{ low: number; out: number }>(
-      `SELECT SUM(stock>0 AND stock<=low_stock_threshold) AS low, SUM(stock<=0) AS out FROM products WHERE status='active'`);
+      "SELECT SUM(stock>0 AND stock<=low_stock_threshold) AS `low`, SUM(stock<=0) AS `out` FROM products WHERE status='active'");
     return NextResponse.json({ items, total, page, perPage, pages: Math.max(1, Math.ceil(total / perPage)), alerts: alerts[0] || { low: 0, out: 0 } });
   } catch (e) { return NextResponse.json({ error: dbError(e) }, { status: 500 }); }
 }
