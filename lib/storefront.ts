@@ -16,7 +16,7 @@ function mapRow(r: any): Product {
     swatches: colors.length ? colors : ['#111'],
     desc: r.description || '',
     category: r.style || r.category_slug || 'shoulder',
-    collection: r.collection || 'classic',
+    collection: ['jewellery','bags','cosmetics','dress','saree','shoes','perfume'].includes(r.collection) ? r.collection : 'bags',
     isNew: Boolean(r.is_new), bestseller: Boolean(r.bestseller),
     added: Number(r.id), soldOut: Number(r.stock) <= 0,
   };
@@ -31,7 +31,14 @@ export async function getStorefrontProducts(): Promise<Product[]> {
   if (!isDbConfigured()) return staticProducts;
   try {
     const rows = await query(SQL);
-    return rows.length ? rows.map(mapRow) : staticProducts;
+    if (!rows.length) return staticProducts;
+    const dbProducts = rows.map(mapRow);
+    const dbNames = new Set(dbProducts.map(p => p.name.toLowerCase()));
+    // DB currently holds bags only; merge static lifestyle catalogue so
+    // jewellery/cosmetics/dress/saree appear in shop + product pages.
+    // Once seeded into DB (same names), static copies drop out automatically.
+    const extras = staticProducts.filter(p => !dbNames.has(p.name.toLowerCase()));
+    return [...dbProducts, ...extras];
   } catch { return staticProducts; }
 }
 export async function getStorefrontProduct(slug: string): Promise<Product | undefined> {
