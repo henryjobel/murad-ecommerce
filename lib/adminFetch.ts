@@ -1,7 +1,7 @@
 // Admin API fetch with hard timeout + one retry so a slow cPanel/Passenger
 // response can never leave the page on "Loading…" or crash the client.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export async function adminFetch(url: string, init: RequestInit = {}, timeoutMs = 15000): Promise<{ ok: boolean; status: number; data: any }> {
+export async function adminFetch(url: string, init: RequestInit = {}, timeoutMs = 9000): Promise<{ ok: boolean; status: number; data: any }> {
   let lastErr: unknown = null;
   for (let attempt = 0; attempt < 2; attempt++) {
     const ctrl = new AbortController();
@@ -12,6 +12,7 @@ export async function adminFetch(url: string, init: RequestInit = {}, timeoutMs 
       return { ok: res.ok, status: res.status, data };
     } catch (e) {
       lastErr = e;
+      if (e instanceof Error && e.name === "AbortError") break; // server already too slow: do not double the wait
       if (attempt === 0) await new Promise(r => setTimeout(r, 800));
     } finally {
       clearTimeout(timer);
