@@ -16,7 +16,7 @@ function mapRow(r: any): Product {
     swatches: colors.length ? colors : ['#111'],
     desc: r.description || '',
     category: r.style || r.category_slug || 'shoulder',
-    collection: ['jewellery','bags','cosmetics','dress','saree','shoes','perfume'].includes(r.collection) ? r.collection : 'bags',
+    collection: r.collection || 'classic',
     isNew: Boolean(r.is_new), bestseller: Boolean(r.bestseller),
     added: Number(r.id), soldOut: Number(r.stock) <= 0,
   };
@@ -31,17 +31,24 @@ export async function getStorefrontProducts(): Promise<Product[]> {
   if (!isDbConfigured()) return staticProducts;
   try {
     const rows = await query(SQL);
-    if (!rows.length) return staticProducts;
-    const dbProducts = rows.map(mapRow);
-    const dbNames = new Set(dbProducts.map(p => p.name.toLowerCase()));
-    // DB currently holds bags only; merge static lifestyle catalogue so
-    // jewellery/cosmetics/dress/saree appear in shop + product pages.
-    // Once seeded into DB (same names), static copies drop out automatically.
-    const extras = staticProducts.filter(p => !dbNames.has(p.name.toLowerCase()));
-    return [...dbProducts, ...extras];
+    return rows.length ? rows.map(mapRow) : staticProducts;
   } catch { return staticProducts; }
 }
+const slugifyName = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Legacy/shared slugs that do not match current product names.
+const SLUG_ALIASES: Record<string, string> = { 'jamdani-saree-dhakai': 'pink-jamdani-style-saree' };
 export async function getStorefrontProduct(slug: string): Promise<Product | undefined> {
   const all = await getStorefrontProducts();
-  return all.find(p => p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') === slug);
+  const target = SLUG_ALIASES[slug] || slug;
+  const exact = all.find(p => slugifyName(p.name) === target);
+  if (exact) return exact;
+  // Fallback: best unique token overlap (>=2 shared words) so renamed DB products still open.
+  const words = new Set(target.split('-').filter(w => w.length > 2));
+  let best: Product | undefined; let bestScore = 1; let tied = false;
+  for (const p of all) {
+    const score = slugifyName(p.name).split('-').filter(w => words.has(w)).length;
+    if (score > bestScore) { best = p; bestScore = score; tied = false; }
+    else if (score === bestScore && score > 1) tied = true;
+  }
+  return tied ? undefined : best;
 }
