@@ -26,14 +26,14 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       <Link href="/admin" className="px-6 pt-7 pb-6">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-[14px] grid place-items-center font-display text-[22px] text-white shrink-0" style={{ background: 'linear-gradient(135deg,#0e9a8a,#065f56)' }}>A</div>
-          <div><div className="font-display text-[26px] leading-none tracking-[.08em] text-white">AESTY</div>
-          <div className="text-[10px] uppercase tracking-[.22em] mt-1" style={{ color: '#8fc4bc' }}>Super Admin</div></div>
+          <div><div className="font-display text-[26px] leading-none tracking-[.08em]" style={{ color: '#0c2b27' }}>AESTY</div>
+          <div className="text-[10px] uppercase tracking-[.22em] mt-1" style={{ color: '#5d8a82' }}>Super Admin</div></div>
         </div>
       </Link>
-      <nav className="flex-1 overflow-y-auto px-3 pb-3">
+      <nav className="a-sidebar-nav flex-1 overflow-y-auto px-3 pb-3">
         {GROUPS.map(([group, items]) => (
           <div key={group} className="mb-4">
-            <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[.2em]" style={{ color: '#6fa79e' }}>{group}</div>
+            <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[.2em]" style={{ color: '#7a9a94' }}>{group}</div>
             <div className="space-y-1">
               {items.map(([label, href, icon]) => {
                 const active = href === '/admin' ? pathname === '/admin' : pathname.startsWith(href);
@@ -47,9 +47,9 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           </div>
         ))}
       </nav>
-      <div className="p-3 border-t border-white/10 space-y-1">
+      <div className="p-3 space-y-1" style={{ borderTop: '1px solid #dcebe5' }}>
         <Link href="/" className="a-navlink">↗ View Store</Link>
-        <button onClick={logout} className="a-navlink w-full text-left !text-red-300">⏻ Logout</button>
+        <button onClick={logout} className="a-navlink w-full text-left !text-red-600">⏻ Logout</button>
       </div>
     </div>
   );
