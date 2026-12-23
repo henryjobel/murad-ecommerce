@@ -97,7 +97,7 @@ export default function Store() {
             </Link>
           </Reveal>
         </div>
-        <p className="text-center text-[12px] font-medium uppercase tracking-[.1em] text-[#888] mt-8">Preview sample products — real photos &amp; prices coming soon</p>
+        <p className="text-center text-[12px] font-medium uppercase tracking-[.1em] text-[#888] mt-8">Jewellery · Bags · Cosmetics · Dress · Saree — Cash on Delivery nationwide</p>
       </section>
 
       {/* HANDPICKED — mixed categories */}
@@ -266,7 +266,7 @@ export default function Store() {
                 <h3 className="font-serif-d uppercase text-[30px] md:text-[36px] leading-tight">Sign Up and Save</h3>
                 <p className="text-[15px] font-normal mt-4 leading-relaxed">Join the Aesty list and use code AESTY10 for 10% off your order.</p>
                 {subscribed ? <p className="text-[18px] font-semibold uppercase mt-8">Thank you — use AESTY10 for 10% off.</p> : (
-                  <form onSubmit={e => { e.preventDefault(); setSubscribed(true); setTimeout(closeNewsletter, 1400); }} className="mt-8">
+                  <form onSubmit={async e => { e.preventDefault(); const email=(e.currentTarget.querySelector('input[type=email]') as HTMLInputElement)?.value||''; const r=await fetch('/api/newsletter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})}); if(r.ok){setSubscribed(true);setTimeout(closeNewsletter,1400);} }} className="mt-8">
                     <input required type="email" placeholder="Your email address" className="w-full border-b-2 border-black px-1 py-3.5 outline-none text-[16px] bg-transparent" />
                     <button className="w-full bg-black text-white text-[13px] font-semibold uppercase tracking-[.1em] py-4 mt-5 hover:bg-black/80 transition">Subscribe</button>
                   </form>)}

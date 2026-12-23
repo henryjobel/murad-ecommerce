@@ -7,7 +7,7 @@ const NAV: [string, string, string][] = [
   ['Dashboard', '/admin', '▦'], ['Products', '/admin/products', '👜'], ['Categories', '/admin/categories', '▤'],
   ['Brands', '/admin/brands', '◆'], ['Inventory', '/admin/inventory', '▥'], ['Orders', '/admin/orders', '🧾'],
   ['Customers', '/admin/customers', '👥'], ['Sellers', '/admin/sellers', '🏪'], ['Coupons', '/admin/coupons', '🎟'],
-  ['Banners', '/admin/banners', '🖼'], ['Settings', '/admin/settings', '⚙'],
+  ['Banners', '/admin/banners', '🖼'], ['Messages', '/admin/messages', '✉'], ['Newsletter', '/admin/subscribers', '📧'], ['Settings', '/admin/settings', '⚙'],
 ];
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {

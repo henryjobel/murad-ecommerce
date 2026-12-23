@@ -272,7 +272,7 @@ export function Footer() {
           <p className="text-[12px] font-semibold uppercase tracking-[.28em] mt-4 text-white/70">Where aesthetic meets everyday</p>
           <p className="text-[13px] font-medium uppercase tracking-[.08em] mt-3 text-white/80">Sign up to our newsletter</p>
           {subscribed ? <p className="mt-8 text-[18px] font-semibold uppercase">Thank you — welcome to Aesty.</p> : (
-            <form className="mt-8 flex items-center border-b border-white/50 pb-3" onSubmit={e => { e.preventDefault(); setSubscribed(true); }}>
+            <form className="mt-8 flex items-center border-b border-white/50 pb-3" onSubmit={async e => { e.preventDefault(); const email=(e.currentTarget.querySelector('input[type=email]') as HTMLInputElement)?.value||''; const r=await fetch('/api/newsletter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})}); if(r.ok) setSubscribed(true); }}>
               <input required type="email" placeholder="YOUR EMAIL ADDRESS" className="flex-1 bg-transparent outline-none text-[13px] font-medium uppercase tracking-[.08em] placeholder:text-white/60 min-w-0 py-3" />
               <button aria-label="Subscribe" className="text-[22px] w-11 h-11 grid place-items-center hover:translate-x-1 transition shrink-0">→</button>
             </form>)}

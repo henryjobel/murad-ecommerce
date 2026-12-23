@@ -8,6 +8,8 @@ const labelCls = 'block text-[12px] font-semibold uppercase tracking-[.1em] mb-2
 
 export default function ContactPage() {
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
+  const [sending, setSending] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', phone: '', topic: 'Order question', message: '' });
   const set = (k: string, v: string) => setForm(f => ({ ...f, [k]: v }));
 
@@ -30,7 +32,11 @@ export default function ContactPage() {
           <Link href="/shop" className="inline-block bg-black text-white text-[13px] font-semibold uppercase tracking-[.12em] px-10 py-4 mt-8 hover:bg-black/80 transition">Continue Shopping</Link>
         </div>
       ) : (
-        <form onSubmit={e => { e.preventDefault(); setSent(true); window.scrollTo({ top: 0 }); }} className="space-y-5">
+        <form onSubmit={async e => { e.preventDefault(); setSending(true); setError('');
+            const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) });
+            const d = await r.json().catch(() => ({})); setSending(false);
+            if (!r.ok) { setError(d.error || 'Could not send. Please try again.'); return; }
+            setSent(true); window.scrollTo({ top: 0 }); }} className="space-y-5">
           <div className="grid sm:grid-cols-2 gap-5">
             <div><label className={labelCls}>Your Name</label><input required value={form.name} onChange={e => set('name', e.target.value)} className={inputCls} /></div>
             <div><label className={labelCls}>Email</label><input required type="email" value={form.email} onChange={e => set('email', e.target.value)} className={inputCls} /></div>
@@ -42,7 +48,8 @@ export default function ContactPage() {
           </div>
           <div><label className={labelCls}>Message</label>
             <textarea required rows={6} value={form.message} onChange={e => set('message', e.target.value)} placeholder="How can we help?" className={`${inputCls} resize-y`} /></div>
-          <button className="w-full bg-black text-white text-[13px] font-semibold uppercase tracking-[.14em] py-5 hover:bg-black/80 transition">Send Message</button>
+          {error && <p className="text-sale text-[14px] font-semibold border border-red-200 bg-red-50 px-4 py-3">{error}</p>}
+          <button disabled={sending} className="w-full bg-black text-white text-[13px] font-semibold uppercase tracking-[.14em] py-5 hover:bg-black/80 transition disabled:opacity-60">{sending ? 'Sending…' : 'Send Message'}</button>
           <p className="text-[13px] text-[#666] text-center">For order questions, please include your order number (AES-XXXXXX).</p>
         </form>
       )}

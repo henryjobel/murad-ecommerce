@@ -202,7 +202,8 @@ function ProductsInner() {
                 ))}
               </div>
               <div className="sm:col-span-2"><label className="a-label">Main Image URL</label>
-                <div className="flex gap-3 items-start"><input className="a-input" value={form.image_url} onChange={e => set('image_url', e.target.value)} placeholder="https://…" />
+                <div className="flex gap-3 items-start"><input className="a-input" value={form.image_url} onChange={e => set('image_url', e.target.value)} placeholder="https://… or upload →" />
+                <label className="a-btn-ghost cursor-pointer shrink-0">⬆ Upload<input type="file" accept="image/*" className="hidden" onChange={async e => { const f=e.target.files?.[0]; if(!f) return; const fd=new FormData(); fd.append('file',f); const r=await fetch('/api/admin/upload',{method:'POST',body:fd}); const d=await r.json().catch(()=>({})); if(r.ok){set('image_url',d.url);showToast('Image uploaded.');} else showToast(d.error||'Upload failed'); }} /></label>
                 {form.image_url && <img src={form.image_url} alt="" className="w-14 h-14 rounded-[10px] object-contain bg-white border" style={{ borderColor: 'var(--a-line)' }} />}</div></div>
               <div className="sm:col-span-2"><label className="a-label">Gallery Image URLs (one per line)</label>
                 <textarea className="a-input" rows={3} value={form.gallery} onChange={e => set('gallery', e.target.value)} /></div>

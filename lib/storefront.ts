@@ -22,7 +22,11 @@ const STYLE_TO_COLLECTION: Record<string, string> = {
   heels: 'shoes', perfume: 'perfume',
 };
 function normalizeCollection(r: { collection?: unknown; category_slug?: unknown; style?: unknown }): string {
-  for (const raw of [r.category_slug, r.collection]) {
+  // Style is authoritative: legacy seed shifted category_id by one (jewellery
+  // products pointed at the Bags category), so trust style before category.
+  const styleFirst = String(r.style || '').trim().toLowerCase();
+  if (STYLE_TO_COLLECTION[styleFirst]) return STYLE_TO_COLLECTION[styleFirst];
+  for (const raw of [r.collection, r.category_slug]) {
     const slug = String(raw || '').trim().toLowerCase();
     if (KNOWN_COLLECTIONS.has(slug)) return slug;
     if (COLLECTION_ALIASES[slug]) return COLLECTION_ALIASES[slug];
